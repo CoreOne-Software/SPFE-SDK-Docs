@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+      <title>Referencia de clases | SPFE SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Referencia de clases | SPFE SDK ">
+      
+      <meta name="description" content="Gu&#237;a de acceso a la API de SPFE SDK, los contratos UBL y el adaptador de Verifactu.">
+      <link rel="icon" href="logo.svg">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="En esta p&#225;gina">
+      <meta name="loc:searchResultsCount" content="{count} resultados para &#171;{query}&#187;">
+      <meta name="loc:searchNoResults" content="Sin resultados para &#171;{query}&#187;">
+      <meta name="loc:tocFilter" content="Filtrar por t&#237;tulo">
+      <meta name="loc:nextArticle" content="Siguiente">
+      <meta name="loc:prevArticle" content="Anterior">
+      <meta name="loc:themeLight" content="Claro">
+      <meta name="loc:themeDark" content="Oscuro">
+      <meta name="loc:themeAuto" content="Autom&#225;tico">
+      <meta name="loc:changeTheme" content="Cambiar tema">
+      <meta name="loc:copy" content="Copiar">
+      <meta name="loc:downloadPdf" content="Descargar PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="index.html">
+            <img id="logo" class="svg" src="logo.svg" alt="SPFE SDK 1.0.0">
+            SPFE SDK 1.0.0
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Buscar" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="referencia-de-clases">Referencia de clases</h1>
+
+<p>SPFE SDK <strong>1.0.0</strong> · API pública de .NET 8</p>
+<p>Para validar una factura que ya tienes en XML, empieza por <a class="xref" href="api/SPFESDK.SPFEManager.html">SPFEManager</a>.
+Si vas a construirla, utiliza <a class="xref" href="api/SPFESDK.Factura.html">Factura</a> desde .NET o COM.
+Para trabajar con todos los campos de UBL 2.5, abre <a class="xref" href="api/SPFESDK.Invoice.html">Invoice</a>.</p>
+<h2 id="clases-por-tarea">Clases por tarea</h2>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Tipos principales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Construir la factura</td>
+<td><a class="xref" href="api/SPFESDK.Factura.html">Factura</a>, <a class="xref" href="api/SPFESDK.ParteFactura.html">ParteFactura</a>, <a class="xref" href="api/SPFESDK.LineaFactura.html">LineaFactura</a> y <a class="xref" href="api/SPFESDK.LineasFactura.html">LineasFactura</a></td>
+</tr>
+<tr>
+<td>Validar y localizar incidencias</td>
+<td><a class="xref" href="api/SPFESDK.Validation.ValidadorSpfe.html">ValidadorSpfe</a>, <a class="xref" href="api/SPFESDK.Validation.ResultadoValidacion.html">ResultadoValidacion</a> y <a class="xref" href="api/SPFESDK.Validation.DiagnosticoValidacion.html">DiagnosticoValidacion</a></td>
+</tr>
+<tr>
+<td>Remitir y revisar la admisión</td>
+<td><a class="xref" href="api/SPFESDK.RemesaFacturas.html">RemesaFacturas</a>, <a class="xref" href="api/SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a> y <a class="xref" href="api/SPFESDK.ResultadoFactura.html">ResultadoFactura</a></td>
+</tr>
+<tr>
+<td>Consultar, descargar o comunicar estados</td>
+<td><a class="xref" href="api/SPFESDK.FiltroFacturas.html">FiltroFacturas</a>, <a class="xref" href="api/SPFESDK.SolicitudFacturas.html">SolicitudFacturas</a>, <a class="xref" href="api/SPFESDK.ReferenciaSolicitud.html">ReferenciaSolicitud</a> e <a class="xref" href="api/SPFESDK.IdentidadFactura.html">IdentidadFactura</a></td>
+</tr>
+<tr>
+<td>Preparar una corrección</td>
+<td><a class="xref" href="api/SPFESDK.FlujosFactura.html">FlujosFactura</a> y <a class="xref" href="api/SPFESDK.SupuestoCorreccion.html">SupuestoCorreccion</a></td>
+</tr>
+<tr>
+<td>Leer y escribir XML</td>
+<td><a class="xref" href="api/SPFESDK.UblXml.html">UblXml</a>, <a class="xref" href="api/SPFESDK.Invoice.html">Invoice</a>, <a class="xref" href="api/SPFESDK.ApplicationResponse.html">ApplicationResponse</a> y <a class="xref" href="api/SPFESDK.DocumentStatus.html">DocumentStatus</a></td>
+</tr>
+<tr>
+<td>Simular el transporte</td>
+<td><a class="xref" href="api/SPFESDK.Transport.ISPFETransport.html">ISPFETransport</a>, <a class="xref" href="api/SPFESDK.Transport.SpfeWireRequest.html">SpfeWireRequest</a> y <a class="xref" href="api/SPFESDK.Transport.SpfeWireResponse.html">SpfeWireResponse</a></td>
+</tr>
+<tr>
+<td>Convertir un alta de Verifactu</td>
+<td><a class="xref" href="api/SPFESDK.Verifactu.AdaptadorVerifactu.html">AdaptadorVerifactu</a>, <a class="xref" href="api/SPFESDK.Verifactu.DatosComercialesVerifactu.html">DatosComercialesVerifactu</a> y <a class="xref" href="api/SPFESDK.Verifactu.ResultadoConversionVerifactu.html">ResultadoConversionVerifactu</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="validar-un-archivo-local">Validar un archivo local</h2>
+<p>Este ejemplo de C# lee los bytes del archivo para respetar su codificación. La validación se realiza en el equipo, sin configurar un certificado ni remitir la factura.</p>
+<pre><code class="lang-csharp">using System;
+using System.IO;
+using SPFESDK.Validation;
+
+var resultado = new ValidadorSpfe().ValidarFactura(File.ReadAllBytes(&quot;factura.xml&quot;));
+foreach (var aviso in resultado.Diagnosticos)
+{
+    Console.WriteLine($&quot;{aviso.Severidad} {aviso.Codigo} {aviso.RutaXml} {aviso.Mensaje}&quot;);
+}
+Console.WriteLine(resultado.EsValida ? &quot;Validación local correcta&quot; : &quot;Revisa los errores&quot;);
+</code></pre>
+<h2 id="interpretar-los-resultados">Interpretar los resultados</h2>
+<ul>
+<li><strong>Validación.</strong> En COM, comprueba <code>Count</code> antes de llamar a <code>Item(1)</code>. En .NET puedes recorrer los diagnósticos con <code>foreach</code>.</li>
+<li><strong>Remisión.</strong> Comprueba la admisión de cada factura en <code>ResultadoOperacion.Resultados</code>. Si <code>RequiereConciliacion</code> es verdadero, consulta las identidades pendientes antes de repetir la operación.</li>
+<li><strong>Conversión.</strong> Revisa <code>PuedeRemitirse</code>, <code>Incidencias</code> y <code>Validacion.EsValida</code> en la propuesta del adaptador.</li>
+<li><strong>UBL.</strong> La cardinalidad de los elementos procede del XSD. El perfil puede exigir datos adicionales. Sigue el enlace al tipo base para localizar propiedades heredadas como <code>Value</code>.</li>
+</ul>
+<h2 id="espacios-de-nombres">Espacios de nombres</h2>
+<p><a class="xref" href="api/SPFESDK.html">SPFESDK</a> · <a class="xref" href="api/SPFESDK.Validation.html">Validación</a> · <a class="xref" href="api/SPFESDK.Transport.html">Transporte</a> · <a class="xref" href="api/SPFESDK.Verifactu.html">Verifactu</a></p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          CoreOne · SPFE SDK 1.0.0 · Referencia de clases
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

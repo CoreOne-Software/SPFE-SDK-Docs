@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+      <title>Clase SpfeWireRequest
+ | SPFE SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Clase SpfeWireRequest
+ | SPFE SDK ">
+      
+      <meta name="description" content="Petici&#243;n preparada con destino, certificado, identificadores de correlaci&#243;n y cuerpo.">
+      <link rel="icon" href="../logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="En esta p&#225;gina">
+      <meta name="loc:searchResultsCount" content="{count} resultados para &#171;{query}&#187;">
+      <meta name="loc:searchNoResults" content="Sin resultados para &#171;{query}&#187;">
+      <meta name="loc:tocFilter" content="Filtrar por t&#237;tulo">
+      <meta name="loc:nextArticle" content="Siguiente">
+      <meta name="loc:prevArticle" content="Anterior">
+      <meta name="loc:themeLight" content="Claro">
+      <meta name="loc:themeDark" content="Oscuro">
+      <meta name="loc:themeAuto" content="Autom&#225;tico">
+      <meta name="loc:changeTheme" content="Cambiar tema">
+      <meta name="loc:copy" content="Copiar">
+      <meta name="loc:downloadPdf" content="Descargar PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="SPFE SDK 1.0.0">
+            SPFE SDK 1.0.0
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Buscar" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="SPFESDK.Transport.SpfeWireRequest">
+
+
+
+  <h1 id="SPFESDK_Transport_SpfeWireRequest" data-uid="SPFESDK.Transport.SpfeWireRequest" class="text-break">
+Clase SpfeWireRequest
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Espacio de nombres</dt><dd><a class="xref" href="SPFESDK.html">SPFESDK</a>.<a class="xref" href="SPFESDK.Transport.html">Transport</a></dd></dl>
+  <dl><dt>Ensamblado</dt><dd>SPFESDK.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Petición preparada con destino, certificado, identificadores de correlación y cuerpo.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public sealed class SpfeWireRequest</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Herencia</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">SpfeWireRequest</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Miembros heredados</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Propiedades
+</h2>
+
+
+  <a id="SPFESDK_Transport_SpfeWireRequest_Body_" data-uid="SPFESDK.Transport.SpfeWireRequest.Body*"></a>
+
+  <h3 id="SPFESDK_Transport_SpfeWireRequest_Body" data-uid="SPFESDK.Transport.SpfeWireRequest.Body">
+  Body
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Cuerpo del mensaje HTTP en bytes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] Body { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Transport_SpfeWireRequest_Certificate_" data-uid="SPFESDK.Transport.SpfeWireRequest.Certificate*"></a>
+
+  <h3 id="SPFESDK_Transport_SpfeWireRequest_Certificate" data-uid="SPFESDK.Transport.SpfeWireRequest.Certificate">
+  Certificate
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Certificado de cliente de la conexión TLS.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public X509Certificate2 Certificate { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.security.cryptography.x509certificates.x509certificate2">X509Certificate2</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Transport_SpfeWireRequest_ContentType_" data-uid="SPFESDK.Transport.SpfeWireRequest.ContentType*"></a>
+
+  <h3 id="SPFESDK_Transport_SpfeWireRequest_ContentType" data-uid="SPFESDK.Transport.SpfeWireRequest.ContentType">
+  ContentType
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tipo de contenido HTTP con sus parámetros.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ContentType { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Transport_SpfeWireRequest_ConversationId_" data-uid="SPFESDK.Transport.SpfeWireRequest.ConversationId*"></a>
+
+  <h3 id="SPFESDK_Transport_SpfeWireRequest_ConversationId" data-uid="SPFESDK.Transport.SpfeWireRequest.ConversationId">
+  ConversationId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identificador de la conversación ebMS.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ConversationId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Transport_SpfeWireRequest_EbmsAction_" data-uid="SPFESDK.Transport.SpfeWireRequest.EbmsAction*"></a>
+
+  <h3 id="SPFESDK_Transport_SpfeWireRequest_EbmsAction" data-uid="SPFESDK.Transport.SpfeWireRequest.EbmsAction">
+  EbmsAction
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Acción de mensajería ebMS.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string EbmsAction { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Transport_SpfeWireRequest_EbmsService_" data-uid="SPFESDK.Transport.SpfeWireRequest.EbmsService*"></a>
+
+  <h3 id="SPFESDK_Transport_SpfeWireRequest_EbmsService" data-uid="SPFESDK.Transport.SpfeWireRequest.EbmsService">
+  EbmsService
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identificador de servicio ebMS.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string EbmsService { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Transport_SpfeWireRequest_Endpoint_" data-uid="SPFESDK.Transport.SpfeWireRequest.Endpoint*"></a>
+
+  <h3 id="SPFESDK_Transport_SpfeWireRequest_Endpoint" data-uid="SPFESDK.Transport.SpfeWireRequest.Endpoint">
+  Endpoint
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Dirección de destino seleccionada por el gestor.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Uri Endpoint { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Uri</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Transport_SpfeWireRequest_MessageId_" data-uid="SPFESDK.Transport.SpfeWireRequest.MessageId*"></a>
+
+  <h3 id="SPFESDK_Transport_SpfeWireRequest_MessageId" data-uid="SPFESDK.Transport.SpfeWireRequest.MessageId">
+  MessageId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identificador del mensaje para correlación y conciliación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string MessageId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Transport_SpfeWireRequest_Operation_" data-uid="SPFESDK.Transport.SpfeWireRequest.Operation*"></a>
+
+  <h3 id="SPFESDK_Transport_SpfeWireRequest_Operation" data-uid="SPFESDK.Transport.SpfeWireRequest.Operation">
+  Operation
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Operación para la que se preparó el mensaje.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SpfeOperation Operation { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.Transport.SpfeOperation.html">SpfeOperation</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Transport_SpfeWireRequest_ServiceName_" data-uid="SPFESDK.Transport.SpfeWireRequest.ServiceName*"></a>
+
+  <h3 id="SPFESDK_Transport_SpfeWireRequest_ServiceName" data-uid="SPFESDK.Transport.SpfeWireRequest.ServiceName">
+  ServiceName
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Nombre del servicio de destino.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ServiceName { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Transport_SpfeWireRequest_SoapAction_" data-uid="SPFESDK.Transport.SpfeWireRequest.SoapAction*"></a>
+
+  <h3 id="SPFESDK_Transport_SpfeWireRequest_SoapAction" data-uid="SPFESDK.Transport.SpfeWireRequest.SoapAction">
+  SoapAction
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Acción SOAP de la petición.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string SoapAction { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Transport_SpfeWireRequest_Timeout_" data-uid="SPFESDK.Transport.SpfeWireRequest.Timeout*"></a>
+
+  <h3 id="SPFESDK_Transport_SpfeWireRequest_Timeout" data-uid="SPFESDK.Transport.SpfeWireRequest.Timeout">
+  Timeout
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tiempo máximo asignado a la comunicación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeSpan Timeout { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          CoreOne · SPFE SDK 1.0.0 · Referencia de clases
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

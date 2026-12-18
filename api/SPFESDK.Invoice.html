@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+      <title>Clase Invoice
+ | SPFE SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Clase Invoice
+ | SPFE SDK ">
+      
+      <meta name="description" content="Factura UBL 2.5. Consulta los campos heredados en la clase base de cada componente y usa arrays para elementos repetibles.">
+      <link rel="icon" href="../logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="En esta p&#225;gina">
+      <meta name="loc:searchResultsCount" content="{count} resultados para &#171;{query}&#187;">
+      <meta name="loc:searchNoResults" content="Sin resultados para &#171;{query}&#187;">
+      <meta name="loc:tocFilter" content="Filtrar por t&#237;tulo">
+      <meta name="loc:nextArticle" content="Siguiente">
+      <meta name="loc:prevArticle" content="Anterior">
+      <meta name="loc:themeLight" content="Claro">
+      <meta name="loc:themeDark" content="Oscuro">
+      <meta name="loc:themeAuto" content="Autom&#225;tico">
+      <meta name="loc:changeTheme" content="Cambiar tema">
+      <meta name="loc:copy" content="Copiar">
+      <meta name="loc:downloadPdf" content="Descargar PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="SPFE SDK 1.0.0">
+            SPFE SDK 1.0.0
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Buscar" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="SPFESDK.Invoice">
+
+
+
+  <h1 id="SPFESDK_Invoice" data-uid="SPFESDK.Invoice" class="text-break">
+Clase Invoice
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Espacio de nombres</dt><dd><a class="xref" href="SPFESDK.html">SPFESDK</a></dd></dl>
+  <dl><dt>Ensamblado</dt><dd>SPFESDK.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Factura UBL 2.5. Consulta los campos heredados en la clase base de cada componente y usa arrays para elementos repetibles.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class Invoice</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Herencia</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">Invoice</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Miembros heredados</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructores
+</h2>
+
+
+  <a id="SPFESDK_Invoice__ctor_" data-uid="SPFESDK.Invoice.#ctor*"></a>
+
+  <h3 id="SPFESDK_Invoice__ctor" data-uid="SPFESDK.Invoice.#ctor">
+  Invoice()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Invoice()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Propiedades
+</h2>
+
+
+  <a id="SPFESDK_Invoice_AccountingCost_" data-uid="SPFESDK.Invoice.AccountingCost*"></a>
+
+  <h3 id="SPFESDK_Invoice_AccountingCost" data-uid="SPFESDK.Invoice.AccountingCost">
+  AccountingCost
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:AccountingCost en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccountingCostType AccountingCost { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.AccountingCostType.html">AccountingCostType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_AccountingCostCode_" data-uid="SPFESDK.Invoice.AccountingCostCode*"></a>
+
+  <h3 id="SPFESDK_Invoice_AccountingCostCode" data-uid="SPFESDK.Invoice.AccountingCostCode">
+  AccountingCostCode
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:AccountingCostCode en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccountingCostCodeType AccountingCostCode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.AccountingCostCodeType.html">AccountingCostCodeType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_AccountingCustomerParty_" data-uid="SPFESDK.Invoice.AccountingCustomerParty*"></a>
+
+  <h3 id="SPFESDK_Invoice_AccountingCustomerParty" data-uid="SPFESDK.Invoice.AccountingCustomerParty">
+  AccountingCustomerParty
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:AccountingCustomerParty en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CustomerPartyType AccountingCustomerParty { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.CustomerPartyType.html">CustomerPartyType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_AccountingSupplierParty_" data-uid="SPFESDK.Invoice.AccountingSupplierParty*"></a>
+
+  <h3 id="SPFESDK_Invoice_AccountingSupplierParty" data-uid="SPFESDK.Invoice.AccountingSupplierParty">
+  AccountingSupplierParty
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:AccountingSupplierParty en InvoiceType según el XSD de UBL 2.5. Obligatorio, una sola vez.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SupplierPartyType AccountingSupplierParty { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.SupplierPartyType.html">SupplierPartyType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_AdditionalAttributes_" data-uid="SPFESDK.Invoice.AdditionalAttributes*"></a>
+
+  <h3 id="SPFESDK_Invoice_AdditionalAttributes" data-uid="SPFESDK.Invoice.AdditionalAttributes">
+  AdditionalAttributes
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public XmlAttribute[]? AdditionalAttributes { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><span class="xref">XmlAttribute</span>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_AdditionalDocumentReference_" data-uid="SPFESDK.Invoice.AdditionalDocumentReference*"></a>
+
+  <h3 id="SPFESDK_Invoice_AdditionalDocumentReference" data-uid="SPFESDK.Invoice.AdditionalDocumentReference">
+  AdditionalDocumentReference
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:AdditionalDocumentReference en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentReferenceType[] AdditionalDocumentReference { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.DocumentReferenceType.html">DocumentReferenceType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_AllowanceCharge_" data-uid="SPFESDK.Invoice.AllowanceCharge*"></a>
+
+  <h3 id="SPFESDK_Invoice_AllowanceCharge" data-uid="SPFESDK.Invoice.AllowanceCharge">
+  AllowanceCharge
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:AllowanceCharge en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AllowanceChargeType[] AllowanceCharge { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.AllowanceChargeType.html">AllowanceChargeType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_Annotation_" data-uid="SPFESDK.Invoice.Annotation*"></a>
+
+  <h3 id="SPFESDK_Invoice_Annotation" data-uid="SPFESDK.Invoice.Annotation">
+  Annotation
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:Annotation en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AnnotationType[] Annotation { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.AnnotationType.html">AnnotationType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_BeneficiaryParty_" data-uid="SPFESDK.Invoice.BeneficiaryParty*"></a>
+
+  <h3 id="SPFESDK_Invoice_BeneficiaryParty" data-uid="SPFESDK.Invoice.BeneficiaryParty">
+  BeneficiaryParty
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:BeneficiaryParty en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PartyType[] BeneficiaryParty { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.PartyType.html">PartyType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_BillingReference_" data-uid="SPFESDK.Invoice.BillingReference*"></a>
+
+  <h3 id="SPFESDK_Invoice_BillingReference" data-uid="SPFESDK.Invoice.BillingReference">
+  BillingReference
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:BillingReference en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BillingReferenceType[] BillingReference { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.BillingReferenceType.html">BillingReferenceType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_BuyerAssignedReference_" data-uid="SPFESDK.Invoice.BuyerAssignedReference*"></a>
+
+  <h3 id="SPFESDK_Invoice_BuyerAssignedReference" data-uid="SPFESDK.Invoice.BuyerAssignedReference">
+  BuyerAssignedReference
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:BuyerAssignedReference en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BuyerAssignedReferenceType[] BuyerAssignedReference { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.BuyerAssignedReferenceType.html">BuyerAssignedReferenceType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_BuyerCustomerParty_" data-uid="SPFESDK.Invoice.BuyerCustomerParty*"></a>
+
+  <h3 id="SPFESDK_Invoice_BuyerCustomerParty" data-uid="SPFESDK.Invoice.BuyerCustomerParty">
+  BuyerCustomerParty
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:BuyerCustomerParty en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CustomerPartyType BuyerCustomerParty { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.CustomerPartyType.html">CustomerPartyType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_BuyerReference_" data-uid="SPFESDK.Invoice.BuyerReference*"></a>
+
+  <h3 id="SPFESDK_Invoice_BuyerReference" data-uid="SPFESDK.Invoice.BuyerReference">
+  BuyerReference
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:BuyerReference en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BuyerReferenceType BuyerReference { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.BuyerReferenceType.html">BuyerReferenceType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_CollectionInvoiceLine_" data-uid="SPFESDK.Invoice.CollectionInvoiceLine*"></a>
+
+  <h3 id="SPFESDK_Invoice_CollectionInvoiceLine" data-uid="SPFESDK.Invoice.CollectionInvoiceLine">
+  CollectionInvoiceLine
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:CollectionInvoiceLine en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public InvoiceLineType[] CollectionInvoiceLine { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.InvoiceLineType.html">InvoiceLineType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_ContractDocumentReference_" data-uid="SPFESDK.Invoice.ContractDocumentReference*"></a>
+
+  <h3 id="SPFESDK_Invoice_ContractDocumentReference" data-uid="SPFESDK.Invoice.ContractDocumentReference">
+  ContractDocumentReference
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:ContractDocumentReference en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentReferenceType[] ContractDocumentReference { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.DocumentReferenceType.html">DocumentReferenceType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_CopyIndicator_" data-uid="SPFESDK.Invoice.CopyIndicator*"></a>
+
+  <h3 id="SPFESDK_Invoice_CopyIndicator" data-uid="SPFESDK.Invoice.CopyIndicator">
+  CopyIndicator
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:CopyIndicator en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CopyIndicatorType CopyIndicator { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.CopyIndicatorType.html">CopyIndicatorType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_CustomizationID_" data-uid="SPFESDK.Invoice.CustomizationID*"></a>
+
+  <h3 id="SPFESDK_Invoice_CustomizationID" data-uid="SPFESDK.Invoice.CustomizationID">
+  CustomizationID
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:CustomizationID en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CustomizationIDType CustomizationID { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.CustomizationIDType.html">CustomizationIDType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_DefaultLanguageCode_" data-uid="SPFESDK.Invoice.DefaultLanguageCode*"></a>
+
+  <h3 id="SPFESDK_Invoice_DefaultLanguageCode" data-uid="SPFESDK.Invoice.DefaultLanguageCode">
+  DefaultLanguageCode
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:DefaultLanguageCode en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DefaultLanguageCodeType DefaultLanguageCode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.DefaultLanguageCodeType.html">DefaultLanguageCodeType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_Delivery_" data-uid="SPFESDK.Invoice.Delivery*"></a>
+
+  <h3 id="SPFESDK_Invoice_Delivery" data-uid="SPFESDK.Invoice.Delivery">
+  Delivery
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:Delivery en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DeliveryType[] Delivery { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.DeliveryType.html">DeliveryType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_DeliveryNoteDocumentReference_" data-uid="SPFESDK.Invoice.DeliveryNoteDocumentReference*"></a>
+
+  <h3 id="SPFESDK_Invoice_DeliveryNoteDocumentReference" data-uid="SPFESDK.Invoice.DeliveryNoteDocumentReference">
+  DeliveryNoteDocumentReference
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:DeliveryNoteDocumentReference en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentReferenceType[] DeliveryNoteDocumentReference { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.DocumentReferenceType.html">DocumentReferenceType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_DeliveryTerms_" data-uid="SPFESDK.Invoice.DeliveryTerms*"></a>
+
+  <h3 id="SPFESDK_Invoice_DeliveryTerms" data-uid="SPFESDK.Invoice.DeliveryTerms">
+  DeliveryTerms
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:DeliveryTerms en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DeliveryTermsType DeliveryTerms { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.DeliveryTermsType.html">DeliveryTermsType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_DespatchDocumentReference_" data-uid="SPFESDK.Invoice.DespatchDocumentReference*"></a>
+
+  <h3 id="SPFESDK_Invoice_DespatchDocumentReference" data-uid="SPFESDK.Invoice.DespatchDocumentReference">
+  DespatchDocumentReference
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:DespatchDocumentReference en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentReferenceType[] DespatchDocumentReference { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.DocumentReferenceType.html">DocumentReferenceType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_DocumentCurrencyCode_" data-uid="SPFESDK.Invoice.DocumentCurrencyCode*"></a>
+
+  <h3 id="SPFESDK_Invoice_DocumentCurrencyCode" data-uid="SPFESDK.Invoice.DocumentCurrencyCode">
+  DocumentCurrencyCode
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:DocumentCurrencyCode en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentCurrencyCodeType DocumentCurrencyCode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.DocumentCurrencyCodeType.html">DocumentCurrencyCodeType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_DueDate_" data-uid="SPFESDK.Invoice.DueDate*"></a>
+
+  <h3 id="SPFESDK_Invoice_DueDate" data-uid="SPFESDK.Invoice.DueDate">
+  DueDate
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:DueDate en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DueDateType DueDate { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.DueDateType.html">DueDateType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_HasXmlSignature_" data-uid="SPFESDK.Invoice.HasXmlSignature*"></a>
+
+  <h3 id="SPFESDK_Invoice_HasXmlSignature" data-uid="SPFESDK.Invoice.HasXmlSignature">
+  HasXmlSignature
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Indicates that XML Signature markup is present. It does not verify the signature.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasXmlSignature { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_ID_" data-uid="SPFESDK.Invoice.ID*"></a>
+
+  <h3 id="SPFESDK_Invoice_ID" data-uid="SPFESDK.Invoice.ID">
+  ID
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:ID en InvoiceType según el XSD de UBL 2.5. Obligatorio, una sola vez.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IDType ID { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.IDType.html">IDType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_InvoiceLine_" data-uid="SPFESDK.Invoice.InvoiceLine*"></a>
+
+  <h3 id="SPFESDK_Invoice_InvoiceLine" data-uid="SPFESDK.Invoice.InvoiceLine">
+  InvoiceLine
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:InvoiceLine en InvoiceType según el XSD de UBL 2.5. Se requiere al menos una aparición.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public InvoiceLineType[] InvoiceLine { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.InvoiceLineType.html">InvoiceLineType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_InvoicePeriod_" data-uid="SPFESDK.Invoice.InvoicePeriod*"></a>
+
+  <h3 id="SPFESDK_Invoice_InvoicePeriod" data-uid="SPFESDK.Invoice.InvoicePeriod">
+  InvoicePeriod
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:InvoicePeriod en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PeriodType[] InvoicePeriod { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.PeriodType.html">PeriodType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_InvoiceTypeCode_" data-uid="SPFESDK.Invoice.InvoiceTypeCode*"></a>
+
+  <h3 id="SPFESDK_Invoice_InvoiceTypeCode" data-uid="SPFESDK.Invoice.InvoiceTypeCode">
+  InvoiceTypeCode
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:InvoiceTypeCode en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public InvoiceTypeCodeType InvoiceTypeCode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.InvoiceTypeCodeType.html">InvoiceTypeCodeType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_IssueDate_" data-uid="SPFESDK.Invoice.IssueDate*"></a>
+
+  <h3 id="SPFESDK_Invoice_IssueDate" data-uid="SPFESDK.Invoice.IssueDate">
+  IssueDate
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:IssueDate en InvoiceType según el XSD de UBL 2.5. Obligatorio, una sola vez.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IssueDateType IssueDate { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.IssueDateType.html">IssueDateType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_IssueTime_" data-uid="SPFESDK.Invoice.IssueTime*"></a>
+
+  <h3 id="SPFESDK_Invoice_IssueTime" data-uid="SPFESDK.Invoice.IssueTime">
+  IssueTime
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:IssueTime en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IssueTimeType IssueTime { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.IssueTimeType.html">IssueTimeType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_LegalMonetaryTotal_" data-uid="SPFESDK.Invoice.LegalMonetaryTotal*"></a>
+
+  <h3 id="SPFESDK_Invoice_LegalMonetaryTotal" data-uid="SPFESDK.Invoice.LegalMonetaryTotal">
+  LegalMonetaryTotal
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:LegalMonetaryTotal en InvoiceType según el XSD de UBL 2.5. Obligatorio, una sola vez.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MonetaryTotalType LegalMonetaryTotal { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.MonetaryTotalType.html">MonetaryTotalType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_LineCountNumeric_" data-uid="SPFESDK.Invoice.LineCountNumeric*"></a>
+
+  <h3 id="SPFESDK_Invoice_LineCountNumeric" data-uid="SPFESDK.Invoice.LineCountNumeric">
+  LineCountNumeric
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:LineCountNumeric en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LineCountNumericType LineCountNumeric { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.LineCountNumericType.html">LineCountNumericType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_NamespaceDeclarations_" data-uid="SPFESDK.Invoice.NamespaceDeclarations*"></a>
+
+  <h3 id="SPFESDK_Invoice_NamespaceDeclarations" data-uid="SPFESDK.Invoice.NamespaceDeclarations">
+  NamespaceDeclarations
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public XmlSerializerNamespaces? NamespaceDeclarations { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><span class="xref">XmlSerializerNamespaces</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_Note_" data-uid="SPFESDK.Invoice.Note*"></a>
+
+  <h3 id="SPFESDK_Invoice_Note" data-uid="SPFESDK.Invoice.Note">
+  Note
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:Note en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NoteType[] Note { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.NoteType.html">NoteType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_OrderReference_" data-uid="SPFESDK.Invoice.OrderReference*"></a>
+
+  <h3 id="SPFESDK_Invoice_OrderReference" data-uid="SPFESDK.Invoice.OrderReference">
+  OrderReference
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:OrderReference en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public OrderReferenceType OrderReference { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.OrderReferenceType.html">OrderReferenceType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_OriginalXmlBytes_" data-uid="SPFESDK.Invoice.OriginalXmlBytes*"></a>
+
+  <h3 id="SPFESDK_Invoice_OriginalXmlBytes" data-uid="SPFESDK.Invoice.OriginalXmlBytes">
+  OriginalXmlBytes
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>A copy of the exact source bytes when the invoice was imported from bytes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[]? OriginalXmlBytes { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_OriginalXmlText_" data-uid="SPFESDK.Invoice.OriginalXmlText*"></a>
+
+  <h3 id="SPFESDK_Invoice_OriginalXmlText" data-uid="SPFESDK.Invoice.OriginalXmlText">
+  OriginalXmlText
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The source text when the invoice was imported from a string.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? OriginalXmlText { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_OriginatorCustomerParty_" data-uid="SPFESDK.Invoice.OriginatorCustomerParty*"></a>
+
+  <h3 id="SPFESDK_Invoice_OriginatorCustomerParty" data-uid="SPFESDK.Invoice.OriginatorCustomerParty">
+  OriginatorCustomerParty
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:OriginatorCustomerParty en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CustomerPartyType OriginatorCustomerParty { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.CustomerPartyType.html">CustomerPartyType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_OriginatorDocumentReference_" data-uid="SPFESDK.Invoice.OriginatorDocumentReference*"></a>
+
+  <h3 id="SPFESDK_Invoice_OriginatorDocumentReference" data-uid="SPFESDK.Invoice.OriginatorDocumentReference">
+  OriginatorDocumentReference
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:OriginatorDocumentReference en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentReferenceType[] OriginatorDocumentReference { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.DocumentReferenceType.html">DocumentReferenceType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_PayeeParty_" data-uid="SPFESDK.Invoice.PayeeParty*"></a>
+
+  <h3 id="SPFESDK_Invoice_PayeeParty" data-uid="SPFESDK.Invoice.PayeeParty">
+  PayeeParty
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:PayeeParty en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PartyType PayeeParty { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.PartyType.html">PartyType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_PaymentAlternativeCurrencyCode_" data-uid="SPFESDK.Invoice.PaymentAlternativeCurrencyCode*"></a>
+
+  <h3 id="SPFESDK_Invoice_PaymentAlternativeCurrencyCode" data-uid="SPFESDK.Invoice.PaymentAlternativeCurrencyCode">
+  PaymentAlternativeCurrencyCode
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:PaymentAlternativeCurrencyCode en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PaymentAlternativeCurrencyCodeType PaymentAlternativeCurrencyCode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.PaymentAlternativeCurrencyCodeType.html">PaymentAlternativeCurrencyCodeType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_PaymentAlternativeExchangeRate_" data-uid="SPFESDK.Invoice.PaymentAlternativeExchangeRate*"></a>
+
+  <h3 id="SPFESDK_Invoice_PaymentAlternativeExchangeRate" data-uid="SPFESDK.Invoice.PaymentAlternativeExchangeRate">
+  PaymentAlternativeExchangeRate
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:PaymentAlternativeExchangeRate en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExchangeRateType PaymentAlternativeExchangeRate { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ExchangeRateType.html">ExchangeRateType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_PaymentCurrencyCode_" data-uid="SPFESDK.Invoice.PaymentCurrencyCode*"></a>
+
+  <h3 id="SPFESDK_Invoice_PaymentCurrencyCode" data-uid="SPFESDK.Invoice.PaymentCurrencyCode">
+  PaymentCurrencyCode
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:PaymentCurrencyCode en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PaymentCurrencyCodeType PaymentCurrencyCode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.PaymentCurrencyCodeType.html">PaymentCurrencyCodeType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_PaymentExchangeRate_" data-uid="SPFESDK.Invoice.PaymentExchangeRate*"></a>
+
+  <h3 id="SPFESDK_Invoice_PaymentExchangeRate" data-uid="SPFESDK.Invoice.PaymentExchangeRate">
+  PaymentExchangeRate
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:PaymentExchangeRate en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExchangeRateType PaymentExchangeRate { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ExchangeRateType.html">ExchangeRateType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_PaymentMeans_" data-uid="SPFESDK.Invoice.PaymentMeans*"></a>
+
+  <h3 id="SPFESDK_Invoice_PaymentMeans" data-uid="SPFESDK.Invoice.PaymentMeans">
+  PaymentMeans
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:PaymentMeans en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PaymentMeansType[] PaymentMeans { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.PaymentMeansType.html">PaymentMeansType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_PaymentTerms_" data-uid="SPFESDK.Invoice.PaymentTerms*"></a>
+
+  <h3 id="SPFESDK_Invoice_PaymentTerms" data-uid="SPFESDK.Invoice.PaymentTerms">
+  PaymentTerms
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:PaymentTerms en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PaymentTermsType[] PaymentTerms { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.PaymentTermsType.html">PaymentTermsType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_PrepaidPayment_" data-uid="SPFESDK.Invoice.PrepaidPayment*"></a>
+
+  <h3 id="SPFESDK_Invoice_PrepaidPayment" data-uid="SPFESDK.Invoice.PrepaidPayment">
+  PrepaidPayment
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:PrepaidPayment en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PaymentType[] PrepaidPayment { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.PaymentType.html">PaymentType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_PricingCurrencyCode_" data-uid="SPFESDK.Invoice.PricingCurrencyCode*"></a>
+
+  <h3 id="SPFESDK_Invoice_PricingCurrencyCode" data-uid="SPFESDK.Invoice.PricingCurrencyCode">
+  PricingCurrencyCode
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:PricingCurrencyCode en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PricingCurrencyCodeType PricingCurrencyCode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.PricingCurrencyCodeType.html">PricingCurrencyCodeType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_PricingExchangeRate_" data-uid="SPFESDK.Invoice.PricingExchangeRate*"></a>
+
+  <h3 id="SPFESDK_Invoice_PricingExchangeRate" data-uid="SPFESDK.Invoice.PricingExchangeRate">
+  PricingExchangeRate
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:PricingExchangeRate en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExchangeRateType PricingExchangeRate { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ExchangeRateType.html">ExchangeRateType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_ProfileExecutionID_" data-uid="SPFESDK.Invoice.ProfileExecutionID*"></a>
+
+  <h3 id="SPFESDK_Invoice_ProfileExecutionID" data-uid="SPFESDK.Invoice.ProfileExecutionID">
+  ProfileExecutionID
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:ProfileExecutionID en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ProfileExecutionIDType ProfileExecutionID { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ProfileExecutionIDType.html">ProfileExecutionIDType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_ProfileID_" data-uid="SPFESDK.Invoice.ProfileID*"></a>
+
+  <h3 id="SPFESDK_Invoice_ProfileID" data-uid="SPFESDK.Invoice.ProfileID">
+  ProfileID
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:ProfileID en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ProfileIDType ProfileID { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ProfileIDType.html">ProfileIDType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_ProjectReference_" data-uid="SPFESDK.Invoice.ProjectReference*"></a>
+
+  <h3 id="SPFESDK_Invoice_ProjectReference" data-uid="SPFESDK.Invoice.ProjectReference">
+  ProjectReference
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:ProjectReference en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ProjectReferenceType[] ProjectReference { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ProjectReferenceType.html">ProjectReferenceType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_PurchaseReference_" data-uid="SPFESDK.Invoice.PurchaseReference*"></a>
+
+  <h3 id="SPFESDK_Invoice_PurchaseReference" data-uid="SPFESDK.Invoice.PurchaseReference">
+  PurchaseReference
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:PurchaseReference en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PurchaseReferenceType[] PurchaseReference { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.PurchaseReferenceType.html">PurchaseReferenceType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_ReceiptDocumentReference_" data-uid="SPFESDK.Invoice.ReceiptDocumentReference*"></a>
+
+  <h3 id="SPFESDK_Invoice_ReceiptDocumentReference" data-uid="SPFESDK.Invoice.ReceiptDocumentReference">
+  ReceiptDocumentReference
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:ReceiptDocumentReference en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentReferenceType[] ReceiptDocumentReference { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.DocumentReferenceType.html">DocumentReferenceType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_SellerSupplierParty_" data-uid="SPFESDK.Invoice.SellerSupplierParty*"></a>
+
+  <h3 id="SPFESDK_Invoice_SellerSupplierParty" data-uid="SPFESDK.Invoice.SellerSupplierParty">
+  SellerSupplierParty
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:SellerSupplierParty en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SupplierPartyType SellerSupplierParty { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.SupplierPartyType.html">SupplierPartyType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_Signature_" data-uid="SPFESDK.Invoice.Signature*"></a>
+
+  <h3 id="SPFESDK_Invoice_Signature" data-uid="SPFESDK.Invoice.Signature">
+  Signature
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:Signature en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SignatureType[] Signature { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.SignatureType.html">SignatureType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_StatementDocumentReference_" data-uid="SPFESDK.Invoice.StatementDocumentReference*"></a>
+
+  <h3 id="SPFESDK_Invoice_StatementDocumentReference" data-uid="SPFESDK.Invoice.StatementDocumentReference">
+  StatementDocumentReference
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:StatementDocumentReference en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentReferenceType[] StatementDocumentReference { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.DocumentReferenceType.html">DocumentReferenceType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_TaxCurrencyCode_" data-uid="SPFESDK.Invoice.TaxCurrencyCode*"></a>
+
+  <h3 id="SPFESDK_Invoice_TaxCurrencyCode" data-uid="SPFESDK.Invoice.TaxCurrencyCode">
+  TaxCurrencyCode
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:TaxCurrencyCode en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TaxCurrencyCodeType TaxCurrencyCode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.TaxCurrencyCodeType.html">TaxCurrencyCodeType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_TaxExchangeRate_" data-uid="SPFESDK.Invoice.TaxExchangeRate*"></a>
+
+  <h3 id="SPFESDK_Invoice_TaxExchangeRate" data-uid="SPFESDK.Invoice.TaxExchangeRate">
+  TaxExchangeRate
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:TaxExchangeRate en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExchangeRateType TaxExchangeRate { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ExchangeRateType.html">ExchangeRateType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_TaxPointDate_" data-uid="SPFESDK.Invoice.TaxPointDate*"></a>
+
+  <h3 id="SPFESDK_Invoice_TaxPointDate" data-uid="SPFESDK.Invoice.TaxPointDate">
+  TaxPointDate
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:TaxPointDate en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TaxPointDateType TaxPointDate { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.TaxPointDateType.html">TaxPointDateType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_TaxRepresentativeParty_" data-uid="SPFESDK.Invoice.TaxRepresentativeParty*"></a>
+
+  <h3 id="SPFESDK_Invoice_TaxRepresentativeParty" data-uid="SPFESDK.Invoice.TaxRepresentativeParty">
+  TaxRepresentativeParty
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:TaxRepresentativeParty en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PartyType TaxRepresentativeParty { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.PartyType.html">PartyType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_TaxTotal_" data-uid="SPFESDK.Invoice.TaxTotal*"></a>
+
+  <h3 id="SPFESDK_Invoice_TaxTotal" data-uid="SPFESDK.Invoice.TaxTotal">
+  TaxTotal
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:TaxTotal en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TaxTotalType[] TaxTotal { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.TaxTotalType.html">TaxTotalType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_UBLExtensions_" data-uid="SPFESDK.Invoice.UBLExtensions*"></a>
+
+  <h3 id="SPFESDK_Invoice_UBLExtensions" data-uid="SPFESDK.Invoice.UBLExtensions">
+  UBLExtensions
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento ext:UBLExtensions en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public UBLExtensionType[] UBLExtensions { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.UBLExtensionType.html">UBLExtensionType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_UBLVersionID_" data-uid="SPFESDK.Invoice.UBLVersionID*"></a>
+
+  <h3 id="SPFESDK_Invoice_UBLVersionID" data-uid="SPFESDK.Invoice.UBLVersionID">
+  UBLVersionID
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:UBLVersionID en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public UBLVersionIDType UBLVersionID { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.UBLVersionIDType.html">UBLVersionIDType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_UUID_" data-uid="SPFESDK.Invoice.UUID*"></a>
+
+  <h3 id="SPFESDK_Invoice_UUID" data-uid="SPFESDK.Invoice.UUID">
+  UUID
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cbc:UUID en InvoiceType según el XSD de UBL 2.5. Opcional, una vez como máximo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public UUIDType UUID { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.UUIDType.html">UUIDType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_WithholdingTaxTotal_" data-uid="SPFESDK.Invoice.WithholdingTaxTotal*"></a>
+
+  <h3 id="SPFESDK_Invoice_WithholdingTaxTotal" data-uid="SPFESDK.Invoice.WithholdingTaxTotal">
+  WithholdingTaxTotal
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:WithholdingTaxTotal en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TaxTotalType[] WithholdingTaxTotal { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.TaxTotalType.html">TaxTotalType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Invoice_WorkReportDocumentReference_" data-uid="SPFESDK.Invoice.WorkReportDocumentReference*"></a>
+
+  <h3 id="SPFESDK_Invoice_WorkReportDocumentReference" data-uid="SPFESDK.Invoice.WorkReportDocumentReference">
+  WorkReportDocumentReference
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elemento cac:WorkReportDocumentReference en InvoiceType según el XSD de UBL 2.5. Opcional y repetible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentReferenceType[] WorkReportDocumentReference { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.DocumentReferenceType.html">DocumentReferenceType</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          CoreOne · SPFE SDK 1.0.0 · Referencia de clases
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

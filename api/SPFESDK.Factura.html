@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+      <title>Clase Factura
+ | SPFE SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Clase Factura
+ | SPFE SDK ">
+      
+      <meta name="description" content="Permite construir y editar una factura desde .NET y COM. En .NET, Documento da acceso al contrato Invoice completo.">
+      <link rel="icon" href="../logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="En esta p&#225;gina">
+      <meta name="loc:searchResultsCount" content="{count} resultados para &#171;{query}&#187;">
+      <meta name="loc:searchNoResults" content="Sin resultados para &#171;{query}&#187;">
+      <meta name="loc:tocFilter" content="Filtrar por t&#237;tulo">
+      <meta name="loc:nextArticle" content="Siguiente">
+      <meta name="loc:prevArticle" content="Anterior">
+      <meta name="loc:themeLight" content="Claro">
+      <meta name="loc:themeDark" content="Oscuro">
+      <meta name="loc:themeAuto" content="Autom&#225;tico">
+      <meta name="loc:changeTheme" content="Cambiar tema">
+      <meta name="loc:copy" content="Copiar">
+      <meta name="loc:downloadPdf" content="Descargar PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="SPFE SDK 1.0.0">
+            SPFE SDK 1.0.0
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Buscar" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="SPFESDK.Factura">
+
+
+
+  <h1 id="SPFESDK_Factura" data-uid="SPFESDK.Factura" class="text-break">
+Clase Factura
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Espacio de nombres</dt><dd><a class="xref" href="SPFESDK.html">SPFESDK</a></dd></dl>
+  <dl><dt>Ensamblado</dt><dd>SPFESDK.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Permite construir y editar una factura desde .NET y COM. En .NET, Documento da acceso al contrato Invoice completo.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(true)]
+[Guid(&quot;86207434-DBEE-4485-A7B1-09019052E701&quot;)]
+[ClassInterface(ClassInterfaceType.AutoDual)]
+public sealed class Factura</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Herencia</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">Factura</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Miembros heredados</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructores
+</h2>
+
+
+  <a id="SPFESDK_Factura__ctor_" data-uid="SPFESDK.Factura.#ctor*"></a>
+
+  <h3 id="SPFESDK_Factura__ctor" data-uid="SPFESDK.Factura.#ctor">
+  Factura()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Inicializa el documento con el perfil y la personalización de SPFE.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Factura()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Factura__ctor_" data-uid="SPFESDK.Factura.#ctor*"></a>
+
+  <h3 id="SPFESDK_Factura__ctor_SPFESDK_Invoice_" data-uid="SPFESDK.Factura.#ctor(SPFESDK.Invoice)">
+  Factura(Invoice)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Trabaja sobre la misma instancia de Invoice. Los cambios se reflejan en el documento recibido.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Factura(Invoice documento)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>documento</code> <a class="xref" href="SPFESDK.Invoice.html">Invoice</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Campos
+</h2>
+
+
+
+  <h3 id="SPFESDK_Factura_Perfil" data-uid="SPFESDK.Factura.Perfil">
+  Perfil
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Valor inicial de ProfileID en una factura nueva.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string Perfil = &quot;urn:aeat:names:specification:ubl:schema:profile:B2B&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Valor del campo</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="SPFESDK_Factura_Personalizacion" data-uid="SPFESDK.Factura.Personalizacion">
+  Personalizacion
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Valor inicial de CustomizationID en una factura nueva.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string Personalizacion = &quot;urn:cen.eu:en16931:2026#conformant#urn:aeat.es:spfe:1.0.0:extended&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Valor del campo</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Propiedades
+</h2>
+
+
+  <a id="SPFESDK_Factura_Base_" data-uid="SPFESDK.Factura.Base*"></a>
+
+  <h3 id="SPFESDK_Factura_Base" data-uid="SPFESDK.Factura.Base">
+  Base
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Importe total sin impuestos de LegalMonetaryTotal.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Base { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Factura_Comprador_" data-uid="SPFESDK.Factura.Comprador*"></a>
+
+  <h3 id="SPFESDK_Factura_Comprador" data-uid="SPFESDK.Factura.Comprador">
+  Comprador
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Parte compradora. Completa los datos de ParteFactura antes de asignarla.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ParteFactura Comprador { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ParteFactura.html">ParteFactura</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Factura_Cuota_" data-uid="SPFESDK.Factura.Cuota*"></a>
+
+  <h3 id="SPFESDK_Factura_Cuota" data-uid="SPFESDK.Factura.Cuota">
+  Cuota
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Importe del primer total de impuestos de la factura.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Cuota { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Factura_Documento_" data-uid="SPFESDK.Factura.Documento*"></a>
+
+  <h3 id="SPFESDK_Factura_Documento" data-uid="SPFESDK.Factura.Documento">
+  Documento
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Contrato UBL subyacente. En .NET permite completar campos que la fachada no expone.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public Invoice Documento { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.Invoice.html">Invoice</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Factura_Emisor_" data-uid="SPFESDK.Factura.Emisor*"></a>
+
+  <h3 id="SPFESDK_Factura_Emisor" data-uid="SPFESDK.Factura.Emisor">
+  Emisor
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Parte vendedora. Al leer la propiedad obtienes una copia de los datos. Vuelve a asignarla tras modificarla.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ParteFactura Emisor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ParteFactura.html">ParteFactura</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Factura_EsCopia_" data-uid="SPFESDK.Factura.EsCopia*"></a>
+
+  <h3 id="SPFESDK_Factura_EsCopia" data-uid="SPFESDK.Factura.EsCopia">
+  EsCopia
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Asigna true para una copia o false para un original explícito. Al leer false, comprueba TieneIndicadorCopia para distinguir la ausencia del dato.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EsCopia { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Factura_Expedicion_" data-uid="SPFESDK.Factura.Expedicion*"></a>
+
+  <h3 id="SPFESDK_Factura_Expedicion" data-uid="SPFESDK.Factura.Expedicion">
+  Expedicion
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Fecha de expedición en formato yyyy-MM-dd.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Expedicion { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Factura_Lineas_" data-uid="SPFESDK.Factura.Lineas*"></a>
+
+  <h3 id="SPFESDK_Factura_Lineas" data-uid="SPFESDK.Factura.Lineas">
+  Lineas
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Líneas del documento en orden de presentación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LineasFactura Lineas { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.LineasFactura.html">LineasFactura</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Factura_Moneda_" data-uid="SPFESDK.Factura.Moneda*"></a>
+
+  <h3 id="SPFESDK_Factura_Moneda" data-uid="SPFESDK.Factura.Moneda">
+  Moneda
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Código de moneda del documento, por ejemplo EUR. Asígnalo antes de calcular los totales.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Moneda { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Factura_Pagadero_" data-uid="SPFESDK.Factura.Pagadero*"></a>
+
+  <h3 id="SPFESDK_Factura_Pagadero" data-uid="SPFESDK.Factura.Pagadero">
+  Pagadero
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Importe pendiente de pago según PayableAmount.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Pagadero { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Factura_SerieNumero_" data-uid="SPFESDK.Factura.SerieNumero*"></a>
+
+  <h3 id="SPFESDK_Factura_SerieNumero" data-uid="SPFESDK.Factura.SerieNumero">
+  SerieNumero
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Serie y número tal como se identifican en el documento.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string SerieNumero { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Factura_TieneIndicadorCopia_" data-uid="SPFESDK.Factura.TieneIndicadorCopia*"></a>
+
+  <h3 id="SPFESDK_Factura_TieneIndicadorCopia" data-uid="SPFESDK.Factura.TieneIndicadorCopia">
+  TieneIndicadorCopia
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Indica la presencia de CopyIndicator incluso si su valor es falso.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TieneIndicadorCopia { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Factura_Tipo_" data-uid="SPFESDK.Factura.Tipo*"></a>
+
+  <h3 id="SPFESDK_Factura_Tipo" data-uid="SPFESDK.Factura.Tipo">
+  Tipo
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Código de tipo de factura que se guarda en InvoiceTypeCode.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Tipo { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Factura_Vencimiento_" data-uid="SPFESDK.Factura.Vencimiento*"></a>
+
+  <h3 id="SPFESDK_Factura_Vencimiento" data-uid="SPFESDK.Factura.Vencimiento">
+  Vencimiento
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Fecha de vencimiento en formato yyyy-MM-dd.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Vencimiento { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">M&#233;todos
+</h2>
+
+
+  <a id="SPFESDK_Factura_CalcularTotalesLineasSimples_" data-uid="SPFESDK.Factura.CalcularTotalesLineasSimples*"></a>
+
+  <h3 id="SPFESDK_Factura_CalcularTotalesLineasSimples" data-uid="SPFESDK.Factura.CalcularTotalesLineasSimples">
+  CalcularTotalesLineasSimples()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Recalcula netos, impuestos y totales. Requiere moneda, cantidad, precio y una clasificación fiscal por línea. Completa los casos con descuentos o anticipos mediante Invoice.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CalcularTotalesLineasSimples()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Factura_OmitirIndicadorCopia_" data-uid="SPFESDK.Factura.OmitirIndicadorCopia*"></a>
+
+  <h3 id="SPFESDK_Factura_OmitirIndicadorCopia" data-uid="SPFESDK.Factura.OmitirIndicadorCopia">
+  OmitirIndicadorCopia()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Elimina CopyIndicator del documento.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OmitirIndicadorCopia()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          CoreOne · SPFE SDK 1.0.0 · Referencia de clases
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

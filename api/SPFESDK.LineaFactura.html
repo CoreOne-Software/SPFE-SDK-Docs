@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+      <title>Clase LineaFactura
+ | SPFE SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Clase LineaFactura
+ | SPFE SDK ">
+      
+      <meta name="description" content="Detalle comercial con cantidades y precios en formato decimal XML. Conserva los ceros iniciales de los c&#243;digos.">
+      <link rel="icon" href="../logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="En esta p&#225;gina">
+      <meta name="loc:searchResultsCount" content="{count} resultados para &#171;{query}&#187;">
+      <meta name="loc:searchNoResults" content="Sin resultados para &#171;{query}&#187;">
+      <meta name="loc:tocFilter" content="Filtrar por t&#237;tulo">
+      <meta name="loc:nextArticle" content="Siguiente">
+      <meta name="loc:prevArticle" content="Anterior">
+      <meta name="loc:themeLight" content="Claro">
+      <meta name="loc:themeDark" content="Oscuro">
+      <meta name="loc:themeAuto" content="Autom&#225;tico">
+      <meta name="loc:changeTheme" content="Cambiar tema">
+      <meta name="loc:copy" content="Copiar">
+      <meta name="loc:downloadPdf" content="Descargar PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="SPFE SDK 1.0.0">
+            SPFE SDK 1.0.0
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Buscar" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="SPFESDK.LineaFactura">
+
+
+
+  <h1 id="SPFESDK_LineaFactura" data-uid="SPFESDK.LineaFactura" class="text-break">
+Clase LineaFactura
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Espacio de nombres</dt><dd><a class="xref" href="SPFESDK.html">SPFESDK</a></dd></dl>
+  <dl><dt>Ensamblado</dt><dd>SPFESDK.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Detalle comercial con cantidades y precios en formato decimal XML. Conserva los ceros iniciales de los códigos.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(true)]
+[Guid(&quot;EBDA47DD-5291-4EE5-B1FE-9A2EA71C2850&quot;)]
+[ClassInterface(ClassInterfaceType.AutoDual)]
+public sealed class LineaFactura</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Herencia</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">LineaFactura</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Miembros heredados</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructores
+</h2>
+
+
+  <a id="SPFESDK_LineaFactura__ctor_" data-uid="SPFESDK.LineaFactura.#ctor*"></a>
+
+  <h3 id="SPFESDK_LineaFactura__ctor" data-uid="SPFESDK.LineaFactura.#ctor">
+  LineaFactura()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Crea una instancia de LineaFactura.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LineaFactura()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Propiedades
+</h2>
+
+
+  <a id="SPFESDK_LineaFactura_Cantidad_" data-uid="SPFESDK.LineaFactura.Cantidad*"></a>
+
+  <h3 id="SPFESDK_LineaFactura_Cantidad" data-uid="SPFESDK.LineaFactura.Cantidad">
+  Cantidad
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Cantidad facturada en formato decimal XML. Usa el punto como separador decimal.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Cantidad { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_LineaFactura_Categoria_" data-uid="SPFESDK.LineaFactura.Categoria*"></a>
+
+  <h3 id="SPFESDK_LineaFactura_Categoria" data-uid="SPFESDK.LineaFactura.Categoria">
+  Categoria
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Código de la categoría de la primera clasificación fiscal del artículo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Categoria { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_LineaFactura_Id_" data-uid="SPFESDK.LineaFactura.Id*"></a>
+
+  <h3 id="SPFESDK_LineaFactura_Id" data-uid="SPFESDK.LineaFactura.Id">
+  Id
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identificador de línea en la factura. Conserva los ceros iniciales.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Id { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_LineaFactura_Impuesto_" data-uid="SPFESDK.LineaFactura.Impuesto*"></a>
+
+  <h3 id="SPFESDK_LineaFactura_Impuesto" data-uid="SPFESDK.LineaFactura.Impuesto">
+  Impuesto
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identificador del impuesto. El valor IVA se representa en TaxScheme como VAT.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Impuesto { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_LineaFactura_Neto_" data-uid="SPFESDK.LineaFactura.Neto*"></a>
+
+  <h3 id="SPFESDK_LineaFactura_Neto" data-uid="SPFESDK.LineaFactura.Neto">
+  Neto
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Importe neto de la línea tras el cálculo o la importación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Neto { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_LineaFactura_Nombre_" data-uid="SPFESDK.LineaFactura.Nombre*"></a>
+
+  <h3 id="SPFESDK_LineaFactura_Nombre" data-uid="SPFESDK.LineaFactura.Nombre">
+  Nombre
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Nombre del artículo o servicio facturado.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Nombre { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_LineaFactura_Porcentaje_" data-uid="SPFESDK.LineaFactura.Porcentaje*"></a>
+
+  <h3 id="SPFESDK_LineaFactura_Porcentaje" data-uid="SPFESDK.LineaFactura.Porcentaje">
+  Porcentaje
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tipo impositivo en formato decimal XML. Para el 21 % indica 21.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Porcentaje { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_LineaFactura_Precio_" data-uid="SPFESDK.LineaFactura.Precio*"></a>
+
+  <h3 id="SPFESDK_LineaFactura_Precio" data-uid="SPFESDK.LineaFactura.Precio">
+  Precio
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Precio unitario en formato decimal XML.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Precio { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_LineaFactura_Regimen_" data-uid="SPFESDK.LineaFactura.Regimen*"></a>
+
+  <h3 id="SPFESDK_LineaFactura_Regimen" data-uid="SPFESDK.LineaFactura.Regimen">
+  Regimen
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Código del régimen de la línea. Mantén los ceros iniciales.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Regimen { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_LineaFactura_Unidad_" data-uid="SPFESDK.LineaFactura.Unidad*"></a>
+
+  <h3 id="SPFESDK_LineaFactura_Unidad" data-uid="SPFESDK.LineaFactura.Unidad">
+  Unidad
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Código de unidad de la cantidad facturada.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Unidad { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          CoreOne · SPFE SDK 1.0.0 · Referencia de clases
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

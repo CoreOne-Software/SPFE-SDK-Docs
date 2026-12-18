@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+      <title>Clase SPFEManager
+ | SPFE SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Clase SPFEManager
+ | SPFE SDK ">
+      
+      <meta name="description" content="Gestiona la validaci&#243;n local y las comunicaciones SPFE. Usa una instancia por contexto de presentaci&#243;n y lib&#233;rala al terminar.">
+      <link rel="icon" href="../logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="En esta p&#225;gina">
+      <meta name="loc:searchResultsCount" content="{count} resultados para &#171;{query}&#187;">
+      <meta name="loc:searchNoResults" content="Sin resultados para &#171;{query}&#187;">
+      <meta name="loc:tocFilter" content="Filtrar por t&#237;tulo">
+      <meta name="loc:nextArticle" content="Siguiente">
+      <meta name="loc:prevArticle" content="Anterior">
+      <meta name="loc:themeLight" content="Claro">
+      <meta name="loc:themeDark" content="Oscuro">
+      <meta name="loc:themeAuto" content="Autom&#225;tico">
+      <meta name="loc:changeTheme" content="Cambiar tema">
+      <meta name="loc:copy" content="Copiar">
+      <meta name="loc:downloadPdf" content="Descargar PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="SPFE SDK 1.0.0">
+            SPFE SDK 1.0.0
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Buscar" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="SPFESDK.SPFEManager">
+
+
+
+  <h1 id="SPFESDK_SPFEManager" data-uid="SPFESDK.SPFEManager" class="text-break">
+Clase SPFEManager
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Espacio de nombres</dt><dd><a class="xref" href="SPFESDK.html">SPFESDK</a></dd></dl>
+  <dl><dt>Ensamblado</dt><dd>SPFESDK.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Gestiona la validación local y las comunicaciones SPFE. Usa una instancia por contexto de presentación y libérala al terminar.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(true)]
+[Guid(&quot;C3DB8EE7-0C08-4453-ABE9-A1BC239E56C1&quot;)]
+[ClassInterface(ClassInterfaceType.AutoDual)]
+public sealed class SPFEManager : IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Herencia</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">SPFEManager</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implementa</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Miembros heredados</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructores
+</h2>
+
+
+  <a id="SPFESDK_SPFEManager__ctor_" data-uid="SPFESDK.SPFEManager.#ctor*"></a>
+
+  <h3 id="SPFESDK_SPFEManager__ctor" data-uid="SPFESDK.SPFEManager.#ctor">
+  SPFEManager()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Crea un gestor con transporte HTTP. La validación local se puede usar sin configurar un certificado.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SPFEManager()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager__ctor_" data-uid="SPFESDK.SPFEManager.#ctor*"></a>
+
+  <h3 id="SPFESDK_SPFEManager__ctor_SPFESDK_Transport_ISPFETransport_System_Func_System_DateTimeOffset__System_Func_System_String__" data-uid="SPFESDK.SPFEManager.#ctor(SPFESDK.Transport.ISPFETransport,System.Func{System.DateTimeOffset},System.Func{System.String})">
+  SPFEManager(ISPFETransport, Func&lt;DateTimeOffset&gt;, Func&lt;string&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Usa el transporte indicado y permite fijar el reloj y los identificadores en pruebas. El gestor libera el transporte al cerrarse.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SPFEManager(ISPFETransport transporte, Func&lt;DateTimeOffset&gt; reloj = null, Func&lt;string&gt; identificador = null)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>transporte</code> <a class="xref" href="SPFESDK.Transport.ISPFETransport.html">ISPFETransport</a></dt>
+    <dd><p>Transporte que utilizará y liberará el gestor.</p>
+</dd>
+    <dt><code>reloj</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>&gt;</dt>
+    <dd><p>Función que proporciona la fecha y hora con zona.</p>
+</dd>
+    <dt><code>identificador</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>Función que genera identificadores de mensaje.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Propiedades
+</h2>
+
+
+  <a id="SPFESDK_SPFEManager_Certificado_" data-uid="SPFESDK.SPFEManager.Certificado*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_Certificado" data-uid="SPFESDK.SPFEManager.Certificado">
+  Certificado
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Certificado de cliente para la conexión. Si lo asignas directamente, conserva la responsabilidad de liberarlo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public X509Certificate2 Certificado { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.security.cryptography.x509certificates.x509certificate2">X509Certificate2</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_CertificadoSello_" data-uid="SPFESDK.SPFEManager.CertificadoSello*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_CertificadoSello" data-uid="SPFESDK.SPFEManager.CertificadoSello">
+  CertificadoSello
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Selecciona true para SealPort y false para CertPort.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CertificadoSello { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_Entorno_" data-uid="SPFESDK.SPFEManager.Entorno*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_Entorno" data-uid="SPFESDK.SPFEManager.Entorno">
+  Entorno
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Admite PRE o Simulado. Esta edición rechaza producción.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Entorno { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_FechaReferenciaSimulada_" data-uid="SPFESDK.SPFEManager.FechaReferenciaSimulada*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_FechaReferenciaSimulada" data-uid="SPFESDK.SPFEManager.FechaReferenciaSimulada">
+  FechaReferenciaSimulada
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Fecha civil yyyy-MM-dd empleada por el validador en el entorno Simulado.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string FechaReferenciaSimulada { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_NifPresentador_" data-uid="SPFESDK.SPFEManager.NifPresentador*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_NifPresentador" data-uid="SPFESDK.SPFEManager.NifPresentador">
+  NifPresentador
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identificación fiscal del sujeto que presenta la petición.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string NifPresentador { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_NifRepresentado_" data-uid="SPFESDK.SPFEManager.NifRepresentado*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_NifRepresentado" data-uid="SPFESDK.SPFEManager.NifRepresentado">
+  NifRepresentado
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identificación del sujeto por cuya cuenta se realiza la operación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string NifRepresentado { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_Representacion_" data-uid="SPFESDK.SPFEManager.Representacion*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_Representacion" data-uid="SPFESDK.SPFEManager.Representacion">
+  Representacion
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Modalidad de actuación. Valores admitidos Propia, Apoderamiento, ColaboracionSocial y Plataforma.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Representacion { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_TiempoEsperaSegundos_" data-uid="SPFESDK.SPFEManager.TiempoEsperaSegundos*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_TiempoEsperaSegundos" data-uid="SPFESDK.SPFEManager.TiempoEsperaSegundos">
+  TiempoEsperaSegundos
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Límite de espera de la llamada, en segundos. Valor inicial de 100.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int TiempoEsperaSegundos { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">M&#233;todos
+</h2>
+
+
+  <a id="SPFESDK_SPFEManager_AnularFacturas_" data-uid="SPFESDK.SPFEManager.AnularFacturas*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_AnularFacturas_SPFESDK_SolicitudFacturas_" data-uid="SPFESDK.SPFEManager.AnularFacturas(SPFESDK.SolicitudFacturas)">
+  AnularFacturas(SolicitudFacturas)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Solicita la baja de las facturas referenciadas con su fecha efectiva.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResultadoOperacion AnularFacturas(SolicitudFacturas solicitud)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>solicitud</code> <a class="xref" href="SPFESDK.SolicitudFacturas.html">SolicitudFacturas</a></dt>
+    <dd><p>Solicitud formada por referencias o por un único documento ApplicationResponse.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a></dt>
+    <dd><p>Resultado global e información individual disponible en <a class="xref" href="SPFESDK.ResultadoOperacion.html#SPFESDK_ResultadoOperacion_Resultados">Resultados</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_AnularFacturasAsync_" data-uid="SPFESDK.SPFEManager.AnularFacturasAsync*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_AnularFacturasAsync_SPFESDK_SolicitudFacturas_System_Threading_CancellationToken_" data-uid="SPFESDK.SPFEManager.AnularFacturasAsync(SPFESDK.SolicitudFacturas,System.Threading.CancellationToken)">
+  AnularFacturasAsync(SolicitudFacturas, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Solicita la baja de las facturas referenciadas con su fecha efectiva. La operación admite cancelación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public Task&lt;ResultadoOperacion&gt; AnularFacturasAsync(SolicitudFacturas solicitud, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>solicitud</code> <a class="xref" href="SPFESDK.SolicitudFacturas.html">SolicitudFacturas</a></dt>
+    <dd><p>Solicitud formada por referencias o por un único documento ApplicationResponse.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Permite solicitar la cancelación de la operación.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a>&gt;</dt>
+    <dd><p>Resultado global e información individual disponible en <a class="xref" href="SPFESDK.ResultadoOperacion.html#SPFESDK_ResultadoOperacion_Resultados">Resultados</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_CargarCertificadoAlmacen_" data-uid="SPFESDK.SPFEManager.CargarCertificadoAlmacen*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_CargarCertificadoAlmacen_System_String_System_Boolean_" data-uid="SPFESDK.SPFEManager.CargarCertificadoAlmacen(System.String,System.Boolean)">
+  CargarCertificadoAlmacen(string, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Busca el certificado por huella en el almacén personal del usuario o del equipo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CargarCertificadoAlmacen(string huella, bool equipoLocal)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>huella</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Huella que identifica un único certificado en el almacén seleccionado.</p>
+</dd>
+    <dt><code>equipoLocal</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Usa true para el equipo local o false para el usuario actual.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_CargarCertificadoPfx_" data-uid="SPFESDK.SPFEManager.CargarCertificadoPfx*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_CargarCertificadoPfx_System_String_System_String_" data-uid="SPFESDK.SPFEManager.CargarCertificadoPfx(System.String,System.String)">
+  CargarCertificadoPfx(string, string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Carga las credenciales de un PFX para autenticar la conexión TLS.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CargarCertificadoPfx(string archivo, string contrasena)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>archivo</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Ruta del certificado PFX.</p>
+</dd>
+    <dt><code>contrasena</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Contraseña de apertura del PFX.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_Cerrar_" data-uid="SPFESDK.SPFEManager.Cerrar*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_Cerrar" data-uid="SPFESDK.SPFEManager.Cerrar">
+  Cerrar()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Finaliza el uso del gestor desde Automation y libera sus recursos.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Cerrar()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_ComunicarEstadosDestinatario_" data-uid="SPFESDK.SPFEManager.ComunicarEstadosDestinatario*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_ComunicarEstadosDestinatario_SPFESDK_SolicitudFacturas_" data-uid="SPFESDK.SPFEManager.ComunicarEstadosDestinatario(SPFESDK.SolicitudFacturas)">
+  ComunicarEstadosDestinatario(SolicitudFacturas)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Comunica pagos, rechazos o sus cancelaciones desde el rol destinatario.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResultadoOperacion ComunicarEstadosDestinatario(SolicitudFacturas solicitud)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>solicitud</code> <a class="xref" href="SPFESDK.SolicitudFacturas.html">SolicitudFacturas</a></dt>
+    <dd><p>Solicitud formada por referencias o por un único documento ApplicationResponse.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a></dt>
+    <dd><p>Resultado global e información individual disponible en <a class="xref" href="SPFESDK.ResultadoOperacion.html#SPFESDK_ResultadoOperacion_Resultados">Resultados</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_ComunicarEstadosDestinatarioAsync_" data-uid="SPFESDK.SPFEManager.ComunicarEstadosDestinatarioAsync*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_ComunicarEstadosDestinatarioAsync_SPFESDK_SolicitudFacturas_System_Threading_CancellationToken_" data-uid="SPFESDK.SPFEManager.ComunicarEstadosDestinatarioAsync(SPFESDK.SolicitudFacturas,System.Threading.CancellationToken)">
+  ComunicarEstadosDestinatarioAsync(SolicitudFacturas, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Comunica pagos, rechazos o sus cancelaciones desde el rol destinatario. La operación admite cancelación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public Task&lt;ResultadoOperacion&gt; ComunicarEstadosDestinatarioAsync(SolicitudFacturas solicitud, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>solicitud</code> <a class="xref" href="SPFESDK.SolicitudFacturas.html">SolicitudFacturas</a></dt>
+    <dd><p>Solicitud formada por referencias o por un único documento ApplicationResponse.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Permite solicitar la cancelación de la operación.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a>&gt;</dt>
+    <dd><p>Resultado global e información individual disponible en <a class="xref" href="SPFESDK.ResultadoOperacion.html#SPFESDK_ResultadoOperacion_Resultados">Resultados</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_ComunicarEstadosEmisor_" data-uid="SPFESDK.SPFEManager.ComunicarEstadosEmisor*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_ComunicarEstadosEmisor_SPFESDK_SolicitudFacturas_" data-uid="SPFESDK.SPFEManager.ComunicarEstadosEmisor(SPFESDK.SolicitudFacturas)">
+  ComunicarEstadosEmisor(SolicitudFacturas)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Comunica cobros, impagos o sus cancelaciones desde el rol emisor.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResultadoOperacion ComunicarEstadosEmisor(SolicitudFacturas solicitud)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>solicitud</code> <a class="xref" href="SPFESDK.SolicitudFacturas.html">SolicitudFacturas</a></dt>
+    <dd><p>Solicitud formada por referencias o por un único documento ApplicationResponse.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a></dt>
+    <dd><p>Resultado global e información individual disponible en <a class="xref" href="SPFESDK.ResultadoOperacion.html#SPFESDK_ResultadoOperacion_Resultados">Resultados</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_ComunicarEstadosEmisorAsync_" data-uid="SPFESDK.SPFEManager.ComunicarEstadosEmisorAsync*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_ComunicarEstadosEmisorAsync_SPFESDK_SolicitudFacturas_System_Threading_CancellationToken_" data-uid="SPFESDK.SPFEManager.ComunicarEstadosEmisorAsync(SPFESDK.SolicitudFacturas,System.Threading.CancellationToken)">
+  ComunicarEstadosEmisorAsync(SolicitudFacturas, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Comunica cobros, impagos o sus cancelaciones desde el rol emisor. La operación admite cancelación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public Task&lt;ResultadoOperacion&gt; ComunicarEstadosEmisorAsync(SolicitudFacturas solicitud, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>solicitud</code> <a class="xref" href="SPFESDK.SolicitudFacturas.html">SolicitudFacturas</a></dt>
+    <dd><p>Solicitud formada por referencias o por un único documento ApplicationResponse.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Permite solicitar la cancelación de la operación.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a>&gt;</dt>
+    <dd><p>Resultado global e información individual disponible en <a class="xref" href="SPFESDK.ResultadoOperacion.html#SPFESDK_ResultadoOperacion_Resultados">Resultados</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_ConfigurarSimulacionRemision_" data-uid="SPFESDK.SPFEManager.ConfigurarSimulacionRemision*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_ConfigurarSimulacionRemision_System_String_" data-uid="SPFESDK.SPFEManager.ConfigurarSimulacionRemision(System.String)">
+  ConfigurarSimulacionRemision(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Activa Simulado y establece el DocumentStatus que se reproducirá en la remisión local.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ConfigurarSimulacionRemision(string xmlDocumentStatus)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>xmlDocumentStatus</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Respuesta de remisión que se devolverá en el entorno simulado.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_ConsultarPorFiltro_" data-uid="SPFESDK.SPFEManager.ConsultarPorFiltro*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_ConsultarPorFiltro_SPFESDK_FiltroFacturas_" data-uid="SPFESDK.SPFEManager.ConsultarPorFiltro(SPFESDK.FiltroFacturas)">
+  ConsultarPorFiltro(FiltroFacturas)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Consulta por criterios e intervalos. Conserva SECUENCE_ID para continuar.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResultadoOperacion ConsultarPorFiltro(FiltroFacturas filtro)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>filtro</code> <a class="xref" href="SPFESDK.FiltroFacturas.html">FiltroFacturas</a></dt>
+    <dd><p>Sujeto, rol e intervalo de fechas de la consulta.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a></dt>
+    <dd><p>Resultado global e información individual disponible en <a class="xref" href="SPFESDK.ResultadoOperacion.html#SPFESDK_ResultadoOperacion_Resultados">Resultados</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_ConsultarPorFiltroAsync_" data-uid="SPFESDK.SPFEManager.ConsultarPorFiltroAsync*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_ConsultarPorFiltroAsync_SPFESDK_FiltroFacturas_System_Threading_CancellationToken_" data-uid="SPFESDK.SPFEManager.ConsultarPorFiltroAsync(SPFESDK.FiltroFacturas,System.Threading.CancellationToken)">
+  ConsultarPorFiltroAsync(FiltroFacturas, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Consulta por criterios e intervalos. Conserva SECUENCE_ID para continuar. La operación admite cancelación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public Task&lt;ResultadoOperacion&gt; ConsultarPorFiltroAsync(FiltroFacturas filtro, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>filtro</code> <a class="xref" href="SPFESDK.FiltroFacturas.html">FiltroFacturas</a></dt>
+    <dd><p>Sujeto, rol e intervalo de fechas de la consulta.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Permite solicitar la cancelación de la operación.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a>&gt;</dt>
+    <dd><p>Resultado global e información individual disponible en <a class="xref" href="SPFESDK.ResultadoOperacion.html#SPFESDK_ResultadoOperacion_Resultados">Resultados</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_ConsultarPorIdentificador_" data-uid="SPFESDK.SPFEManager.ConsultarPorIdentificador*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_ConsultarPorIdentificador_SPFESDK_SolicitudFacturas_" data-uid="SPFESDK.SPFEManager.ConsultarPorIdentificador(SPFESDK.SolicitudFacturas)">
+  ConsultarPorIdentificador(SolicitudFacturas)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Consulta hasta 1.000 identidades en el rol indicado. Respeta SiguienteConsultaUtc.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResultadoOperacion ConsultarPorIdentificador(SolicitudFacturas solicitud)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>solicitud</code> <a class="xref" href="SPFESDK.SolicitudFacturas.html">SolicitudFacturas</a></dt>
+    <dd><p>Solicitud formada por referencias o por un único documento ApplicationResponse.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a></dt>
+    <dd><p>Resultado global e información individual disponible en <a class="xref" href="SPFESDK.ResultadoOperacion.html#SPFESDK_ResultadoOperacion_Resultados">Resultados</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_ConsultarPorIdentificadorAsync_" data-uid="SPFESDK.SPFEManager.ConsultarPorIdentificadorAsync*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_ConsultarPorIdentificadorAsync_SPFESDK_SolicitudFacturas_System_Threading_CancellationToken_" data-uid="SPFESDK.SPFEManager.ConsultarPorIdentificadorAsync(SPFESDK.SolicitudFacturas,System.Threading.CancellationToken)">
+  ConsultarPorIdentificadorAsync(SolicitudFacturas, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Consulta hasta 1.000 identidades en el rol indicado. Respeta SiguienteConsultaUtc. La operación admite cancelación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public Task&lt;ResultadoOperacion&gt; ConsultarPorIdentificadorAsync(SolicitudFacturas solicitud, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>solicitud</code> <a class="xref" href="SPFESDK.SolicitudFacturas.html">SolicitudFacturas</a></dt>
+    <dd><p>Solicitud formada por referencias o por un único documento ApplicationResponse.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Permite solicitar la cancelación de la operación.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a>&gt;</dt>
+    <dd><p>Resultado global e información individual disponible en <a class="xref" href="SPFESDK.ResultadoOperacion.html#SPFESDK_ResultadoOperacion_Resultados">Resultados</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_CrearFactura_" data-uid="SPFESDK.SPFEManager.CrearFactura*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_CrearFactura" data-uid="SPFESDK.SPFEManager.CrearFactura">
+  CrearFactura()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Crea una factura para completar sus datos, partes y líneas antes de validar.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Factura CrearFactura()</code></pre>
+  </div>
+
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.Factura.html">Factura</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_CrearFiltro_" data-uid="SPFESDK.SPFEManager.CrearFiltro*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_CrearFiltro" data-uid="SPFESDK.SPFEManager.CrearFiltro">
+  CrearFiltro()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Crea criterios de consulta para completar con el rol y los intervalos pertinentes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public FiltroFacturas CrearFiltro()</code></pre>
+  </div>
+
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.FiltroFacturas.html">FiltroFacturas</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_CrearLineaFactura_" data-uid="SPFESDK.SPFEManager.CrearLineaFactura*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_CrearLineaFactura" data-uid="SPFESDK.SPFEManager.CrearLineaFactura">
+  CrearLineaFactura()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Crea una línea. Añádela a Lineas después de indicar sus datos.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LineaFactura CrearLineaFactura()</code></pre>
+  </div>
+
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.LineaFactura.html">LineaFactura</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_CrearParteFactura_" data-uid="SPFESDK.SPFEManager.CrearParteFactura*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_CrearParteFactura" data-uid="SPFESDK.SPFEManager.CrearParteFactura">
+  CrearParteFactura()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Crea una parte que se puede asignar al emisor o al comprador.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ParteFactura CrearParteFactura()</code></pre>
+  </div>
+
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ParteFactura.html">ParteFactura</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_CrearReferencia_" data-uid="SPFESDK.SPFEManager.CrearReferencia*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_CrearReferencia" data-uid="SPFESDK.SPFEManager.CrearReferencia">
+  CrearReferencia()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Crea una referencia con su identidad inicializada.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ReferenciaSolicitud CrearReferencia()</code></pre>
+  </div>
+
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ReferenciaSolicitud.html">ReferenciaSolicitud</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_CrearRemesa_" data-uid="SPFESDK.SPFEManager.CrearRemesa*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_CrearRemesa" data-uid="SPFESDK.SPFEManager.CrearRemesa">
+  CrearRemesa()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Crea una remesa vacía. Añade al menos una factura antes de remitir.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public RemesaFacturas CrearRemesa()</code></pre>
+  </div>
+
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.RemesaFacturas.html">RemesaFacturas</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_CrearSolicitud_" data-uid="SPFESDK.SPFEManager.CrearSolicitud*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_CrearSolicitud" data-uid="SPFESDK.SPFEManager.CrearSolicitud">
+  CrearSolicitud()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Crea una solicitud para consultas, descargas, bajas o eventos.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SolicitudFacturas CrearSolicitud()</code></pre>
+  </div>
+
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.SolicitudFacturas.html">SolicitudFacturas</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_DescargarPorIdentificador_" data-uid="SPFESDK.SPFEManager.DescargarPorIdentificador*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_DescargarPorIdentificador_SPFESDK_SolicitudFacturas_" data-uid="SPFESDK.SPFEManager.DescargarPorIdentificador(SPFESDK.SolicitudFacturas)">
+  DescargarPorIdentificador(SolicitudFacturas)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Recupera documentos por NIF del emisor, serie, número y fecha.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResultadoOperacion DescargarPorIdentificador(SolicitudFacturas solicitud)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>solicitud</code> <a class="xref" href="SPFESDK.SolicitudFacturas.html">SolicitudFacturas</a></dt>
+    <dd><p>Solicitud formada por referencias o por un único documento ApplicationResponse.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a></dt>
+    <dd><p>Resultado global e información individual disponible en <a class="xref" href="SPFESDK.ResultadoOperacion.html#SPFESDK_ResultadoOperacion_Resultados">Resultados</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_DescargarPorIdentificadorAsync_" data-uid="SPFESDK.SPFEManager.DescargarPorIdentificadorAsync*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_DescargarPorIdentificadorAsync_SPFESDK_SolicitudFacturas_System_Threading_CancellationToken_" data-uid="SPFESDK.SPFEManager.DescargarPorIdentificadorAsync(SPFESDK.SolicitudFacturas,System.Threading.CancellationToken)">
+  DescargarPorIdentificadorAsync(SolicitudFacturas, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Recupera documentos por NIF del emisor, serie, número y fecha. La operación admite cancelación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public Task&lt;ResultadoOperacion&gt; DescargarPorIdentificadorAsync(SolicitudFacturas solicitud, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>solicitud</code> <a class="xref" href="SPFESDK.SolicitudFacturas.html">SolicitudFacturas</a></dt>
+    <dd><p>Solicitud formada por referencias o por un único documento ApplicationResponse.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Permite solicitar la cancelación de la operación.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a>&gt;</dt>
+    <dd><p>Resultado global e información individual disponible en <a class="xref" href="SPFESDK.ResultadoOperacion.html#SPFESDK_ResultadoOperacion_Resultados">Resultados</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_DescargarPorLocalizador_" data-uid="SPFESDK.SPFEManager.DescargarPorLocalizador*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_DescargarPorLocalizador_SPFESDK_SolicitudFacturas_" data-uid="SPFESDK.SPFEManager.DescargarPorLocalizador(SPFESDK.SolicitudFacturas)">
+  DescargarPorLocalizador(SolicitudFacturas)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Recupera los documentos mediante sus localizadores SPFE.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResultadoOperacion DescargarPorLocalizador(SolicitudFacturas solicitud)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>solicitud</code> <a class="xref" href="SPFESDK.SolicitudFacturas.html">SolicitudFacturas</a></dt>
+    <dd><p>Solicitud formada por referencias o por un único documento ApplicationResponse.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a></dt>
+    <dd><p>Resultado global e información individual disponible en <a class="xref" href="SPFESDK.ResultadoOperacion.html#SPFESDK_ResultadoOperacion_Resultados">Resultados</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_DescargarPorLocalizadorAsync_" data-uid="SPFESDK.SPFEManager.DescargarPorLocalizadorAsync*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_DescargarPorLocalizadorAsync_SPFESDK_SolicitudFacturas_System_Threading_CancellationToken_" data-uid="SPFESDK.SPFEManager.DescargarPorLocalizadorAsync(SPFESDK.SolicitudFacturas,System.Threading.CancellationToken)">
+  DescargarPorLocalizadorAsync(SolicitudFacturas, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Recupera los documentos mediante sus localizadores SPFE. La operación admite cancelación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public Task&lt;ResultadoOperacion&gt; DescargarPorLocalizadorAsync(SolicitudFacturas solicitud, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>solicitud</code> <a class="xref" href="SPFESDK.SolicitudFacturas.html">SolicitudFacturas</a></dt>
+    <dd><p>Solicitud formada por referencias o por un único documento ApplicationResponse.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Permite solicitar la cancelación de la operación.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a>&gt;</dt>
+    <dd><p>Resultado global e información individual disponible en <a class="xref" href="SPFESDK.ResultadoOperacion.html#SPFESDK_ResultadoOperacion_Resultados">Resultados</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_Dispose_" data-uid="SPFESDK.SPFEManager.Dispose*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_Dispose" data-uid="SPFESDK.SPFEManager.Dispose">
+  Dispose()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Libera los recursos administrados por esta instancia.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_EscribirFacturaXml_" data-uid="SPFESDK.SPFEManager.EscribirFacturaXml*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_EscribirFacturaXml_SPFESDK_Factura_" data-uid="SPFESDK.SPFEManager.EscribirFacturaXml(SPFESDK.Factura)">
+  EscribirFacturaXml(Factura)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Serializa el documento de la factura como texto XML.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string EscribirFacturaXml(Factura factura)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>factura</code> <a class="xref" href="SPFESDK.Factura.html">Factura</a></dt>
+    <dd><p>Factura sobre la que se realiza la operación.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_LeerFacturaXml_" data-uid="SPFESDK.SPFEManager.LeerFacturaXml*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_LeerFacturaXml_System_String_" data-uid="SPFESDK.SPFEManager.LeerFacturaXml(System.String)">
+  LeerFacturaXml(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Importa una factura XML como fachada accesible desde Automation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Factura LeerFacturaXml(string xmlFactura)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>xmlFactura</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Texto XML con raíz Invoice.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.Factura.html">Factura</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_RemitirFacturas_" data-uid="SPFESDK.SPFEManager.RemitirFacturas*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_RemitirFacturas_SPFESDK_RemesaFacturas_" data-uid="SPFESDK.SPFEManager.RemitirFacturas(SPFESDK.RemesaFacturas)">
+  RemitirFacturas(RemesaFacturas)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Presenta una remesa de 1 a 100 facturas. Comprueba la admisión por identidad.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResultadoOperacion RemitirFacturas(RemesaFacturas remesa)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>remesa</code> <a class="xref" href="SPFESDK.RemesaFacturas.html">RemesaFacturas</a></dt>
+    <dd><p>Conjunto de facturas con identidades distintas.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a></dt>
+    <dd><p>Resultado global e información individual disponible en <a class="xref" href="SPFESDK.ResultadoOperacion.html#SPFESDK_ResultadoOperacion_Resultados">Resultados</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="SPFESDK_SPFEManager_RemitirFacturas_SPFESDK_RemesaFacturas__remarks">Observaciones</h4>
+  <div class="markdown level1 remarks"><p>Si falla la validación de alguna factura, la remesa completa queda sin enviar. Si una admisión queda sin resolver, consulta su identidad antes de repetir la operación.</p>
+</div>
+
+
+
+
+  <a id="SPFESDK_SPFEManager_RemitirFacturasAsync_" data-uid="SPFESDK.SPFEManager.RemitirFacturasAsync*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_RemitirFacturasAsync_SPFESDK_RemesaFacturas_System_Threading_CancellationToken_" data-uid="SPFESDK.SPFEManager.RemitirFacturasAsync(SPFESDK.RemesaFacturas,System.Threading.CancellationToken)">
+  RemitirFacturasAsync(RemesaFacturas, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Presenta una remesa de 1 a 100 facturas. Comprueba la admisión por identidad. La operación admite cancelación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public Task&lt;ResultadoOperacion&gt; RemitirFacturasAsync(RemesaFacturas remesa, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>remesa</code> <a class="xref" href="SPFESDK.RemesaFacturas.html">RemesaFacturas</a></dt>
+    <dd><p>Conjunto de facturas con identidades distintas.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Permite solicitar la cancelación de la operación.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a>&gt;</dt>
+    <dd><p>Resultado global e información individual disponible en <a class="xref" href="SPFESDK.ResultadoOperacion.html#SPFESDK_ResultadoOperacion_Resultados">Resultados</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="SPFESDK_SPFEManager_RemitirFacturasAsync_SPFESDK_RemesaFacturas_System_Threading_CancellationToken__remarks">Observaciones</h4>
+  <div class="markdown level1 remarks"><p>Si falla la validación de alguna factura, la remesa completa queda sin enviar. Si una admisión queda sin resolver, consulta su identidad antes de repetir la operación.</p>
+</div>
+
+
+
+
+  <a id="SPFESDK_SPFEManager_ValidarDocumentoXml_" data-uid="SPFESDK.SPFEManager.ValidarDocumentoXml*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_ValidarDocumentoXml_System_String_" data-uid="SPFESDK.SPFEManager.ValidarDocumentoXml(System.String)">
+  ValidarDocumentoXml(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ejecuta la validación local del documento XML recibido.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResultadoValidacion ValidarDocumentoXml(string xml)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>xml</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Contenido XML del documento.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.Validation.ResultadoValidacion.html">ResultadoValidacion</a></dt>
+    <dd><p>Resultado local con los diagnósticos. Consulta <a class="xref" href="SPFESDK.Validation.ResultadoValidacion.html#SPFESDK_Validation_ResultadoValidacion_EsValida">EsValida</a> antes de continuar.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_ValidarFactura_" data-uid="SPFESDK.SPFEManager.ValidarFactura*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_ValidarFactura_SPFESDK_Factura_" data-uid="SPFESDK.SPFEManager.ValidarFactura(SPFESDK.Factura)">
+  ValidarFactura(Factura)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Valida localmente el documento de la fachada Factura. También está disponible desde COM.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResultadoValidacion ValidarFactura(Factura factura)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>factura</code> <a class="xref" href="SPFESDK.Factura.html">Factura</a></dt>
+    <dd><p>Factura sobre la que se realiza la operación.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.Validation.ResultadoValidacion.html">ResultadoValidacion</a></dt>
+    <dd><p>Resultado local con los diagnósticos. Consulta <a class="xref" href="SPFESDK.Validation.ResultadoValidacion.html#SPFESDK_Validation_ResultadoValidacion_EsValida">EsValida</a> antes de continuar.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_ValidarFactura_" data-uid="SPFESDK.SPFEManager.ValidarFactura*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_ValidarFactura_SPFESDK_Invoice_" data-uid="SPFESDK.SPFEManager.ValidarFactura(SPFESDK.Invoice)">
+  ValidarFactura(Invoice)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Valida el contrato UBL completo en .NET sin enviar la factura.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public ResultadoValidacion ValidarFactura(Invoice factura)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>factura</code> <a class="xref" href="SPFESDK.Invoice.html">Invoice</a></dt>
+    <dd><p>Factura sobre la que se realiza la operación.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.Validation.ResultadoValidacion.html">ResultadoValidacion</a></dt>
+    <dd><p>Resultado local con los diagnósticos. Consulta <a class="xref" href="SPFESDK.Validation.ResultadoValidacion.html#SPFESDK_Validation_ResultadoValidacion_EsValida">EsValida</a> antes de continuar.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_ValidarFacturaEnPre_" data-uid="SPFESDK.SPFEManager.ValidarFacturaEnPre*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_ValidarFacturaEnPre_SPFESDK_Factura_" data-uid="SPFESDK.SPFEManager.ValidarFacturaEnPre(SPFESDK.Factura)">
+  ValidarFacturaEnPre(Factura)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Solicita la validación remota de la factura en preproducción.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResultadoOperacion ValidarFacturaEnPre(Factura factura)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>factura</code> <a class="xref" href="SPFESDK.Factura.html">Factura</a></dt>
+    <dd><p>Factura sobre la que se realiza la operación.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a></dt>
+    <dd><p>Resultado global e información individual disponible en <a class="xref" href="SPFESDK.ResultadoOperacion.html#SPFESDK_ResultadoOperacion_Resultados">Resultados</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_ValidarFacturaEnPreAsync_" data-uid="SPFESDK.SPFEManager.ValidarFacturaEnPreAsync*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_ValidarFacturaEnPreAsync_SPFESDK_Factura_System_Threading_CancellationToken_" data-uid="SPFESDK.SPFEManager.ValidarFacturaEnPreAsync(SPFESDK.Factura,System.Threading.CancellationToken)">
+  ValidarFacturaEnPreAsync(Factura, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Solicita la validación remota de la factura en preproducción. La operación admite cancelación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public Task&lt;ResultadoOperacion&gt; ValidarFacturaEnPreAsync(Factura factura, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>factura</code> <a class="xref" href="SPFESDK.Factura.html">Factura</a></dt>
+    <dd><p>Factura sobre la que se realiza la operación.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Permite solicitar la cancelación de la operación.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SPFESDK.ResultadoOperacion.html">ResultadoOperacion</a>&gt;</dt>
+    <dd><p>Resultado global e información individual disponible en <a class="xref" href="SPFESDK.ResultadoOperacion.html#SPFESDK_ResultadoOperacion_Resultados">Resultados</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_SPFEManager_ValidarFacturaXml_" data-uid="SPFESDK.SPFEManager.ValidarFacturaXml*"></a>
+
+  <h3 id="SPFESDK_SPFEManager_ValidarFacturaXml_System_String_" data-uid="SPFESDK.SPFEManager.ValidarFacturaXml(System.String)">
+  ValidarFacturaXml(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Comprueba localmente el texto XML de una factura.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResultadoValidacion ValidarFacturaXml(string xmlFactura)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>xmlFactura</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Texto XML con raíz Invoice.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.Validation.ResultadoValidacion.html">ResultadoValidacion</a></dt>
+    <dd><p>Resultado local con los diagnósticos. Consulta <a class="xref" href="SPFESDK.Validation.ResultadoValidacion.html#SPFESDK_Validation_ResultadoValidacion_EsValida">EsValida</a> antes de continuar.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          CoreOne · SPFE SDK 1.0.0 · Referencia de clases
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

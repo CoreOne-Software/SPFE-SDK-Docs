@@ -1,0 +1,14 @@
+html[data-bs-theme="light"] {
+  --bs-link-color-rgb: 0, 101, 96;
+  --bs-link-hover-color-rgb: 0, 65, 77;
+}
+html[data-bs-theme="dark"] {
+  --bs-link-color-rgb: 121, 218, 202;
+  --bs-link-hover-color-rgb: 171, 238, 230;
+}
+#logo { height: 2rem; margin-right: .55rem; }
+.navbar-brand, article h1 { font-weight: 650; letter-spacing: -.025em; }
+article h2 { margin-top: 1.8rem; }
+article table th { background-color: var(--bs-tertiary-bg); }
+article table td, article table th { padding: .65rem .8rem; }
+article table td:first-child { font-weight: 500; }

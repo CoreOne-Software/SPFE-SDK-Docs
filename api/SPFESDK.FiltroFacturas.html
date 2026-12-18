@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+      <title>Clase FiltroFacturas
+ | SPFE SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Clase FiltroFacturas
+ | SPFE SDK ">
+      
+      <meta name="description" content="Criterios de consulta por rol y sujeto. Elige un solo intervalo de expedici&#243;n o de presentaci&#243;n y conserva el cursor de continuaci&#243;n.">
+      <link rel="icon" href="../logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="En esta p&#225;gina">
+      <meta name="loc:searchResultsCount" content="{count} resultados para &#171;{query}&#187;">
+      <meta name="loc:searchNoResults" content="Sin resultados para &#171;{query}&#187;">
+      <meta name="loc:tocFilter" content="Filtrar por t&#237;tulo">
+      <meta name="loc:nextArticle" content="Siguiente">
+      <meta name="loc:prevArticle" content="Anterior">
+      <meta name="loc:themeLight" content="Claro">
+      <meta name="loc:themeDark" content="Oscuro">
+      <meta name="loc:themeAuto" content="Autom&#225;tico">
+      <meta name="loc:changeTheme" content="Cambiar tema">
+      <meta name="loc:copy" content="Copiar">
+      <meta name="loc:downloadPdf" content="Descargar PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="SPFE SDK 1.0.0">
+            SPFE SDK 1.0.0
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Buscar" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="SPFESDK.FiltroFacturas">
+
+
+
+  <h1 id="SPFESDK_FiltroFacturas" data-uid="SPFESDK.FiltroFacturas" class="text-break">
+Clase FiltroFacturas
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Espacio de nombres</dt><dd><a class="xref" href="SPFESDK.html">SPFESDK</a></dd></dl>
+  <dl><dt>Ensamblado</dt><dd>SPFESDK.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Criterios de consulta por rol y sujeto. Elige un solo intervalo de expedición o de presentación y conserva el cursor de continuación.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(true)]
+[Guid(&quot;C988944E-73AF-437F-9564-1B82F1B43248&quot;)]
+[ClassInterface(ClassInterfaceType.AutoDual)]
+public sealed class FiltroFacturas</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Herencia</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">FiltroFacturas</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Miembros heredados</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructores
+</h2>
+
+
+  <a id="SPFESDK_FiltroFacturas__ctor_" data-uid="SPFESDK.FiltroFacturas.#ctor*"></a>
+
+  <h3 id="SPFESDK_FiltroFacturas__ctor" data-uid="SPFESDK.FiltroFacturas.#ctor">
+  FiltroFacturas()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Crea una instancia de FiltroFacturas.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public FiltroFacturas()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Propiedades
+</h2>
+
+
+  <a id="SPFESDK_FiltroFacturas_ExpedicionDesde_" data-uid="SPFESDK.FiltroFacturas.ExpedicionDesde*"></a>
+
+  <h3 id="SPFESDK_FiltroFacturas_ExpedicionDesde" data-uid="SPFESDK.FiltroFacturas.ExpedicionDesde">
+  ExpedicionDesde
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Inicio del intervalo de expedición en formato yyyy-MM-dd.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ExpedicionDesde { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_FiltroFacturas_ExpedicionHasta_" data-uid="SPFESDK.FiltroFacturas.ExpedicionHasta*"></a>
+
+  <h3 id="SPFESDK_FiltroFacturas_ExpedicionHasta" data-uid="SPFESDK.FiltroFacturas.ExpedicionHasta">
+  ExpedicionHasta
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Fin del intervalo de expedición en formato yyyy-MM-dd.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ExpedicionHasta { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_FiltroFacturas_Nif_" data-uid="SPFESDK.FiltroFacturas.Nif*"></a>
+
+  <h3 id="SPFESDK_FiltroFacturas_Nif" data-uid="SPFESDK.FiltroFacturas.Nif">
+  Nif
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identificación fiscal del sujeto de la consulta.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Nif { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_FiltroFacturas_Nombre_" data-uid="SPFESDK.FiltroFacturas.Nombre*"></a>
+
+  <h3 id="SPFESDK_FiltroFacturas_Nombre" data-uid="SPFESDK.FiltroFacturas.Nombre">
+  Nombre
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Nombre o razón social del sujeto de la consulta.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Nombre { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_FiltroFacturas_PresentacionDesde_" data-uid="SPFESDK.FiltroFacturas.PresentacionDesde*"></a>
+
+  <h3 id="SPFESDK_FiltroFacturas_PresentacionDesde" data-uid="SPFESDK.FiltroFacturas.PresentacionDesde">
+  PresentacionDesde
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Inicio del intervalo de presentación con fecha, hora y zona. El gestor lo convierte a UTC.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string PresentacionDesde { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_FiltroFacturas_PresentacionHasta_" data-uid="SPFESDK.FiltroFacturas.PresentacionHasta*"></a>
+
+  <h3 id="SPFESDK_FiltroFacturas_PresentacionHasta" data-uid="SPFESDK.FiltroFacturas.PresentacionHasta">
+  PresentacionHasta
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Fin del intervalo de presentación con fecha, hora y zona.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string PresentacionHasta { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_FiltroFacturas_Rol_" data-uid="SPFESDK.FiltroFacturas.Rol*"></a>
+
+  <h3 id="SPFESDK_FiltroFacturas_Rol" data-uid="SPFESDK.FiltroFacturas.Rol">
+  Rol
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Rol de la parte en la consulta o descarga.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Rol { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_FiltroFacturas_SECUENCE_ID_" data-uid="SPFESDK.FiltroFacturas.SECUENCE_ID*"></a>
+
+  <h3 id="SPFESDK_FiltroFacturas_SECUENCE_ID" data-uid="SPFESDK.FiltroFacturas.SECUENCE_ID">
+  SECUENCE_ID
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Cursor opaco de continuación. Conserva la grafía y el contenido íntegro.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string SECUENCE_ID { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">M&#233;todos
+</h2>
+
+
+  <a id="SPFESDK_FiltroFacturas_EstablecerPropiedad_" data-uid="SPFESDK.FiltroFacturas.EstablecerPropiedad*"></a>
+
+  <h3 id="SPFESDK_FiltroFacturas_EstablecerPropiedad_System_String_System_String_" data-uid="SPFESDK.FiltroFacturas.EstablecerPropiedad(System.String,System.String)">
+  EstablecerPropiedad(string, string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Añade una propiedad por su nombre exacto. Usa null para eliminarla.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void EstablecerPropiedad(string nombre, string valor)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>nombre</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>valor</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_FiltroFacturas_LeerPropiedad_" data-uid="SPFESDK.FiltroFacturas.LeerPropiedad*"></a>
+
+  <h3 id="SPFESDK_FiltroFacturas_LeerPropiedad_System_String_" data-uid="SPFESDK.FiltroFacturas.LeerPropiedad(System.String)">
+  LeerPropiedad(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Devuelve la propiedad adicional o null si no está definida.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string LeerPropiedad(string nombre)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>nombre</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Devuelve</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          CoreOne · SPFE SDK 1.0.0 · Referencia de clases
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+      <title>Clase ResultadoOperacion
+ | SPFE SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Clase ResultadoOperacion
+ | SPFE SDK ">
+      
+      <meta name="description" content="Resultado global de una llamada. Revisa Resultados por identidad y comprueba RequiereConciliacion antes de reintentar.">
+      <link rel="icon" href="../logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="En esta p&#225;gina">
+      <meta name="loc:searchResultsCount" content="{count} resultados para &#171;{query}&#187;">
+      <meta name="loc:searchNoResults" content="Sin resultados para &#171;{query}&#187;">
+      <meta name="loc:tocFilter" content="Filtrar por t&#237;tulo">
+      <meta name="loc:nextArticle" content="Siguiente">
+      <meta name="loc:prevArticle" content="Anterior">
+      <meta name="loc:themeLight" content="Claro">
+      <meta name="loc:themeDark" content="Oscuro">
+      <meta name="loc:themeAuto" content="Autom&#225;tico">
+      <meta name="loc:changeTheme" content="Cambiar tema">
+      <meta name="loc:copy" content="Copiar">
+      <meta name="loc:downloadPdf" content="Descargar PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="SPFE SDK 1.0.0">
+            SPFE SDK 1.0.0
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Buscar" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="SPFESDK.ResultadoOperacion">
+
+
+
+  <h1 id="SPFESDK_ResultadoOperacion" data-uid="SPFESDK.ResultadoOperacion" class="text-break">
+Clase ResultadoOperacion
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Espacio de nombres</dt><dd><a class="xref" href="SPFESDK.html">SPFESDK</a></dd></dl>
+  <dl><dt>Ensamblado</dt><dd>SPFESDK.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Resultado global de una llamada. Revisa Resultados por identidad y comprueba RequiereConciliacion antes de reintentar.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(true)]
+[Guid(&quot;1A78A298-2EF3-4B3B-8759-26B9C9EAE261&quot;)]
+[ClassInterface(ClassInterfaceType.AutoDual)]
+public sealed class ResultadoOperacion</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Herencia</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ResultadoOperacion</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Miembros heredados</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructores
+</h2>
+
+
+  <a id="SPFESDK_ResultadoOperacion__ctor_" data-uid="SPFESDK.ResultadoOperacion.#ctor*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion__ctor" data-uid="SPFESDK.ResultadoOperacion.#ctor">
+  ResultadoOperacion()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Crea una instancia de ResultadoOperacion.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResultadoOperacion()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Propiedades
+</h2>
+
+
+  <a id="SPFESDK_ResultadoOperacion_Codigo_" data-uid="SPFESDK.ResultadoOperacion.Codigo*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_Codigo" data-uid="SPFESDK.ResultadoOperacion.Codigo">
+  Codigo
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Código que identifica el resultado de la operación o la incidencia.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Codigo { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_ConversationId_" data-uid="SPFESDK.ResultadoOperacion.ConversationId*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_ConversationId" data-uid="SPFESDK.ResultadoOperacion.ConversationId">
+  ConversationId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identificador de la conversación ebMS.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ConversationId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_Csv_" data-uid="SPFESDK.ResultadoOperacion.Csv*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_Csv" data-uid="SPFESDK.ResultadoOperacion.Csv">
+  Csv
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Código seguro de verificación, cuando la respuesta lo incluye.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Csv { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_Diagnosticos_" data-uid="SPFESDK.ResultadoOperacion.Diagnosticos*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_Diagnosticos" data-uid="SPFESDK.ResultadoOperacion.Diagnosticos">
+  Diagnosticos
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Diagnósticos de la operación en su conjunto.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResultadoValidacion Diagnosticos { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.Validation.ResultadoValidacion.html">ResultadoValidacion</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_Documentos_" data-uid="SPFESDK.ResultadoOperacion.Documentos*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_Documentos" data-uid="SPFESDK.ResultadoOperacion.Documentos">
+  Documentos
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Documentos DocumentStatus interpretados en la respuesta.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public IReadOnlyList&lt;DocumentStatus&gt; Documentos { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SPFESDK.DocumentStatus.html">DocumentStatus</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_ErroresEbms_" data-uid="SPFESDK.ResultadoOperacion.ErroresEbms*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_ErroresEbms" data-uid="SPFESDK.ResultadoOperacion.ErroresEbms">
+  ErroresEbms
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Incidencias indicadas por la capa de mensajería.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public IReadOnlyList&lt;SpfeEbmsError&gt; ErroresEbms { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SPFESDK.Transport.SpfeEbmsError.html">SpfeEbmsError</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_EstadoHttp_" data-uid="SPFESDK.ResultadoOperacion.EstadoHttp*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_EstadoHttp" data-uid="SPFESDK.ResultadoOperacion.EstadoHttp">
+  EstadoHttp
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Código de estado de la respuesta HTTP.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int EstadoHttp { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_FalloSoap_" data-uid="SPFESDK.ResultadoOperacion.FalloSoap*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_FalloSoap" data-uid="SPFESDK.ResultadoOperacion.FalloSoap">
+  FalloSoap
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Fallo SOAP desglosado para consultar el código, el motivo y el detalle.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public SpfeSoapFault FalloSoap { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.Transport.SpfeSoapFault.html">SpfeSoapFault</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_FalloSoapXml_" data-uid="SPFESDK.ResultadoOperacion.FalloSoapXml*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_FalloSoapXml" data-uid="SPFESDK.ResultadoOperacion.FalloSoapXml">
+  FalloSoapXml
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Contenido XML del fallo SOAP, si existe.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string FalloSoapXml { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_IncidenciaTransporte_" data-uid="SPFESDK.ResultadoOperacion.IncidenciaTransporte*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_IncidenciaTransporte" data-uid="SPFESDK.ResultadoOperacion.IncidenciaTransporte">
+  IncidenciaTransporte
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Descripción del problema de transporte si la comunicación falla.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string IncidenciaTransporte { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_Mensaje_" data-uid="SPFESDK.ResultadoOperacion.Mensaje*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_Mensaje" data-uid="SPFESDK.ResultadoOperacion.Mensaje">
+  Mensaje
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Descripción del resultado o de la incidencia.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Mensaje { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_MessageId_" data-uid="SPFESDK.ResultadoOperacion.MessageId*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_MessageId" data-uid="SPFESDK.ResultadoOperacion.MessageId">
+  MessageId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identificador del mensaje para correlación y conciliación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string MessageId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_MessageIdRespuesta_" data-uid="SPFESDK.ResultadoOperacion.MessageIdRespuesta*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_MessageIdRespuesta" data-uid="SPFESDK.ResultadoOperacion.MessageIdRespuesta">
+  MessageIdRespuesta
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identificador del mensaje recibido.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string MessageIdRespuesta { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_Operacion_" data-uid="SPFESDK.ResultadoOperacion.Operacion*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_Operacion" data-uid="SPFESDK.ResultadoOperacion.Operacion">
+  Operacion
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Nombre de la operación que produjo este resultado.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Operacion { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_PropiedadesEbms_" data-uid="SPFESDK.ResultadoOperacion.PropiedadesEbms*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_PropiedadesEbms" data-uid="SPFESDK.ResultadoOperacion.PropiedadesEbms">
+  PropiedadesEbms
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Propiedades del mensaje ebMS recibido.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public IReadOnlyDictionary&lt;string, string&gt; PropiedadesEbms { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2">IReadOnlyDictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_RefToMessageId_" data-uid="SPFESDK.ResultadoOperacion.RefToMessageId*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_RefToMessageId" data-uid="SPFESDK.ResultadoOperacion.RefToMessageId">
+  RefToMessageId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Referencia al mensaje al que responde el servicio.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string RefToMessageId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_RequiereConciliacion_" data-uid="SPFESDK.ResultadoOperacion.RequiereConciliacion*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_RequiereConciliacion" data-uid="SPFESDK.ResultadoOperacion.RequiereConciliacion">
+  RequiereConciliacion
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Si es verdadero, consulta las identidades pendientes antes de repetir la operación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool RequiereConciliacion { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_Resultados_" data-uid="SPFESDK.ResultadoOperacion.Resultados*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_Resultados" data-uid="SPFESDK.ResultadoOperacion.Resultados">
+  Resultados
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Resultados individuales. Relaciona cada elemento con la identidad de la factura.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResultadosFactura Resultados { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="SPFESDK.ResultadosFactura.html">ResultadosFactura</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_SECUENCE_ID_" data-uid="SPFESDK.ResultadoOperacion.SECUENCE_ID*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_SECUENCE_ID" data-uid="SPFESDK.ResultadoOperacion.SECUENCE_ID">
+  SECUENCE_ID
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Cursor opaco de continuación. Conserva la grafía y el contenido íntegro.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string SECUENCE_ID { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_SiguienteConsultaUtc_" data-uid="SPFESDK.ResultadoOperacion.SiguienteConsultaUtc*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_SiguienteConsultaUtc" data-uid="SPFESDK.ResultadoOperacion.SiguienteConsultaUtc">
+  SiguienteConsultaUtc
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instante UTC indicado por el gestor para la siguiente consulta del mismo sujeto y rol.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string SiguienteConsultaUtc { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_SobreRespuestaXml_" data-uid="SPFESDK.ResultadoOperacion.SobreRespuestaXml*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_SobreRespuestaXml" data-uid="SPFESDK.ResultadoOperacion.SobreRespuestaXml">
+  SobreRespuestaXml
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sobre SOAP de la respuesta recibida.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string SobreRespuestaXml { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_ResultadoOperacion_Xml_" data-uid="SPFESDK.ResultadoOperacion.Xml*"></a>
+
+  <h3 id="SPFESDK_ResultadoOperacion_Xml" data-uid="SPFESDK.ResultadoOperacion.Xml">
+  Xml
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Contenido XML de respuesta disponible para la operación.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Xml { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          CoreOne · SPFE SDK 1.0.0 · Referencia de clases
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
