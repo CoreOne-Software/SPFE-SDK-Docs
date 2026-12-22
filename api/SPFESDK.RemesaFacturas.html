@@ -46,8 +46,8 @@
       <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
         <div class="container-xxl flex-nowrap">
           <a class="navbar-brand" href="../index.html">
-            <img id="logo" class="svg" src="../logo.svg" alt="SPFE SDK 1.0.0">
-            SPFE SDK 1.0.0
+            <img id="logo" class="svg" src="../logo.svg" alt="SPFE SDK 0.5.0">
+            SPFE SDK 0.5.0
           </a>
           <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
             <i class="bi bi-three-dots"></i>
@@ -232,22 +232,23 @@ public sealed class RemesaFacturas : IEnumerable&lt;Factura&gt;, IEnumerable</co
 
   <a id="SPFESDK_RemesaFacturas_Add_" data-uid="SPFESDK.RemesaFacturas.Add*"></a>
 
-  <h3 id="SPFESDK_RemesaFacturas_Add_SPFESDK_Factura_" data-uid="SPFESDK.RemesaFacturas.Add(SPFESDK.Factura)">
-  Add(Factura)
+  <h3 id="SPFESDK_RemesaFacturas_Add_SPFESDK_Contracts_Invoice_" data-uid="SPFESDK.RemesaFacturas.Add(SPFESDK.Contracts.Invoice)">
+  Add(Invoice)
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Añade una factura a la remesa desde .NET o COM.</p>
+  <div class="markdown level1 summary"><p>Añade un contrato Invoice desde .NET, envuelto en Factura.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Add(Factura factura)</code></pre>
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public void Add(Invoice factura)</code></pre>
   </div>
 
   <h4 class="section">Par&#225;metros</h4>
   <dl class="parameters">
-    <dt><code>factura</code> <a class="xref" href="SPFESDK.Factura.html">Factura</a></dt>
+    <dt><code>factura</code> <a class="xref" href="SPFESDK.Contracts.Invoice.html">Invoice</a></dt>
     <dd><p>Factura sobre la que se realiza la operación.</p>
 </dd>
   </dl>
@@ -265,23 +266,22 @@ public sealed class RemesaFacturas : IEnumerable&lt;Factura&gt;, IEnumerable</co
 
   <a id="SPFESDK_RemesaFacturas_Add_" data-uid="SPFESDK.RemesaFacturas.Add*"></a>
 
-  <h3 id="SPFESDK_RemesaFacturas_Add_SPFESDK_Invoice_" data-uid="SPFESDK.RemesaFacturas.Add(SPFESDK.Invoice)">
-  Add(Invoice)
+  <h3 id="SPFESDK_RemesaFacturas_Add_SPFESDK_Factura_" data-uid="SPFESDK.RemesaFacturas.Add(SPFESDK.Factura)">
+  Add(Factura)
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Añade un contrato Invoice desde .NET, envuelto en Factura.</p>
+  <div class="markdown level1 summary"><p>Añade una factura a la remesa desde .NET o COM.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[ComVisible(false)]
-public void Add(Invoice factura)</code></pre>
+    <pre><code class="lang-csharp hljs">public void Add(Factura factura)</code></pre>
   </div>
 
   <h4 class="section">Par&#225;metros</h4>
   <dl class="parameters">
-    <dt><code>factura</code> <a class="xref" href="SPFESDK.Invoice.html">Invoice</a></dt>
+    <dt><code>factura</code> <a class="xref" href="SPFESDK.Factura.html">Factura</a></dt>
     <dd><p>Factura sobre la que se realiza la operación.</p>
 </dd>
   </dl>
@@ -385,7 +385,7 @@ public IEnumerator&lt;Factura&gt; GetEnumerator()</code></pre>
     <footer class="border-top text-secondary">
       <div class="container-xxl">
         <div class="flex-fill">
-          CoreOne · SPFE SDK 1.0.0 · Referencia de clases
+          CoreOne · SPFE SDK 0.5.0 · Manual y referencia de clases
         </div>
       </div>
     </footer>

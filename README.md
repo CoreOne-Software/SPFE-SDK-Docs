@@ -1,6 +1,6 @@
-# SPFE SDK 1.0.0 · Referencia de clases
+# SPFE SDK 0.5.0 · Manual y referencia de clases
 
-Consulta la API de .NET 8, las clases de integración, los contratos UBL 2.5 y el adaptador de Verifactu en el sitio de documentación de este repositorio.
+Consulta el manual de integración, la API de .NET 8, las clases, los contratos UBL 2.5 y el adaptador de Verifactu en el sitio de documentación de este repositorio.
 
 Para consultarla sin conexión, sirve esta carpeta por HTTP y abre `index.html`. La navegación y el buscador cargan archivos JSON del mismo sitio.
 

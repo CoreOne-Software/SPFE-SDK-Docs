@@ -2,9 +2,9 @@
 <html lang="es">
   <head>
     <meta charset="utf-8">
-      <title>Referencia de clases | SPFE SDK </title>
+      <title>Documentaci&#243;n de SPFE SDK | SPFE SDK </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Referencia de clases | SPFE SDK ">
+      <meta name="title" content="Documentaci&#243;n de SPFE SDK | SPFE SDK ">
       
       <meta name="description" content="Gu&#237;a de acceso a la API de SPFE SDK, los contratos UBL y el adaptador de Verifactu.">
       <link rel="icon" href="logo.svg">
@@ -44,8 +44,8 @@
       <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
         <div class="container-xxl flex-nowrap">
           <a class="navbar-brand" href="index.html">
-            <img id="logo" class="svg" src="logo.svg" alt="SPFE SDK 1.0.0">
-            SPFE SDK 1.0.0
+            <img id="logo" class="svg" src="logo.svg" alt="SPFE SDK 0.5.0">
+            SPFE SDK 0.5.0
           </a>
           <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
             <i class="bi bi-three-dots"></i>
@@ -71,12 +71,13 @@
         </div>
 
         <article data-uid="">
-<h1 id="referencia-de-clases">Referencia de clases</h1>
+<h1 id="documentación-de-spfe-sdk">Documentación de SPFE SDK</h1>
 
-<p>SPFE SDK <strong>1.0.0</strong> · API pública de .NET 8</p>
+<p>SPFE SDK <strong>0.5.0</strong> · API pública de .NET 8</p>
+<p>Consulta el <a href="manual-integracion.html">manual de integración</a> para preparar facturas, validar y utilizar los servicios desde .NET o COM.</p>
 <p>Para validar una factura que ya tienes en XML, empieza por <a class="xref" href="api/SPFESDK.SPFEManager.html">SPFEManager</a>.
 Si vas a construirla, utiliza <a class="xref" href="api/SPFESDK.Factura.html">Factura</a> desde .NET o COM.
-Para trabajar con todos los campos de UBL 2.5, abre <a class="xref" href="api/SPFESDK.Invoice.html">Invoice</a>.</p>
+Para trabajar con todos los campos de UBL 2.5, abre <a class="xref" href="api/SPFESDK.Contracts.Invoice.html">Invoice</a>.</p>
 <h2 id="clases-por-tarea">Clases por tarea</h2>
 <table>
 <thead>
@@ -108,7 +109,7 @@ Para trabajar con todos los campos de UBL 2.5, abre <a class="xref" href="api/SP
 </tr>
 <tr>
 <td>Leer y escribir XML</td>
-<td><a class="xref" href="api/SPFESDK.UblXml.html">UblXml</a>, <a class="xref" href="api/SPFESDK.Invoice.html">Invoice</a>, <a class="xref" href="api/SPFESDK.ApplicationResponse.html">ApplicationResponse</a> y <a class="xref" href="api/SPFESDK.DocumentStatus.html">DocumentStatus</a></td>
+<td><a class="xref" href="api/SPFESDK.Contracts.UblXml.html">UblXml</a>, <a class="xref" href="api/SPFESDK.Contracts.Invoice.html">Invoice</a>, <a class="xref" href="api/SPFESDK.Contracts.ApplicationResponse.html">ApplicationResponse</a> y <a class="xref" href="api/SPFESDK.Contracts.DocumentStatus.html">DocumentStatus</a></td>
 </tr>
 <tr>
 <td>Simular el transporte</td>
@@ -160,7 +161,7 @@ Console.WriteLine(resultado.EsValida ? &quot;Validación local correcta&quot; : 
     <footer class="border-top text-secondary">
       <div class="container-xxl">
         <div class="flex-fill">
-          CoreOne · SPFE SDK 1.0.0 · Referencia de clases
+          CoreOne · SPFE SDK 0.5.0 · Manual y referencia de clases
         </div>
       </div>
     </footer>

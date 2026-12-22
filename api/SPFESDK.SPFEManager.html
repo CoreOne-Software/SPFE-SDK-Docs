@@ -46,8 +46,8 @@
       <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
         <div class="container-xxl flex-nowrap">
           <a class="navbar-brand" href="../index.html">
-            <img id="logo" class="svg" src="../logo.svg" alt="SPFE SDK 1.0.0">
-            SPFE SDK 1.0.0
+            <img id="logo" class="svg" src="../logo.svg" alt="SPFE SDK 0.5.0">
+            SPFE SDK 0.5.0
           </a>
           <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
             <i class="bi bi-three-dots"></i>
@@ -374,38 +374,6 @@ public X509Certificate2 Certificado { get; set; }</code></pre>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public string NifPresentador { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Valor de la propiedad</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="SPFESDK_SPFEManager_NifRepresentado_" data-uid="SPFESDK.SPFEManager.NifRepresentado*"></a>
-
-  <h3 id="SPFESDK_SPFEManager_NifRepresentado" data-uid="SPFESDK.SPFEManager.NifRepresentado">
-  NifRepresentado
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Identificación del sujeto por cuya cuenta se realiza la operación.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string NifRepresentado { get; set; }</code></pre>
   </div>
 
 
@@ -1656,22 +1624,23 @@ public Task&lt;ResultadoOperacion&gt; RemitirFacturasAsync(RemesaFacturas remesa
 
   <a id="SPFESDK_SPFEManager_ValidarFactura_" data-uid="SPFESDK.SPFEManager.ValidarFactura*"></a>
 
-  <h3 id="SPFESDK_SPFEManager_ValidarFactura_SPFESDK_Factura_" data-uid="SPFESDK.SPFEManager.ValidarFactura(SPFESDK.Factura)">
-  ValidarFactura(Factura)
+  <h3 id="SPFESDK_SPFEManager_ValidarFactura_SPFESDK_Contracts_Invoice_" data-uid="SPFESDK.SPFEManager.ValidarFactura(SPFESDK.Contracts.Invoice)">
+  ValidarFactura(Invoice)
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Valida localmente el documento de la fachada Factura. También está disponible desde COM.</p>
+  <div class="markdown level1 summary"><p>Valida el contrato UBL completo en .NET sin enviar la factura.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ResultadoValidacion ValidarFactura(Factura factura)</code></pre>
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public ResultadoValidacion ValidarFactura(Invoice factura)</code></pre>
   </div>
 
   <h4 class="section">Par&#225;metros</h4>
   <dl class="parameters">
-    <dt><code>factura</code> <a class="xref" href="SPFESDK.Factura.html">Factura</a></dt>
+    <dt><code>factura</code> <a class="xref" href="SPFESDK.Contracts.Invoice.html">Invoice</a></dt>
     <dd><p>Factura sobre la que se realiza la operación.</p>
 </dd>
   </dl>
@@ -1695,23 +1664,22 @@ public Task&lt;ResultadoOperacion&gt; RemitirFacturasAsync(RemesaFacturas remesa
 
   <a id="SPFESDK_SPFEManager_ValidarFactura_" data-uid="SPFESDK.SPFEManager.ValidarFactura*"></a>
 
-  <h3 id="SPFESDK_SPFEManager_ValidarFactura_SPFESDK_Invoice_" data-uid="SPFESDK.SPFEManager.ValidarFactura(SPFESDK.Invoice)">
-  ValidarFactura(Invoice)
+  <h3 id="SPFESDK_SPFEManager_ValidarFactura_SPFESDK_Factura_" data-uid="SPFESDK.SPFEManager.ValidarFactura(SPFESDK.Factura)">
+  ValidarFactura(Factura)
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Valida el contrato UBL completo en .NET sin enviar la factura.</p>
+  <div class="markdown level1 summary"><p>Valida localmente el documento de la fachada Factura. También está disponible desde COM.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[ComVisible(false)]
-public ResultadoValidacion ValidarFactura(Invoice factura)</code></pre>
+    <pre><code class="lang-csharp hljs">public ResultadoValidacion ValidarFactura(Factura factura)</code></pre>
   </div>
 
   <h4 class="section">Par&#225;metros</h4>
   <dl class="parameters">
-    <dt><code>factura</code> <a class="xref" href="SPFESDK.Invoice.html">Invoice</a></dt>
+    <dt><code>factura</code> <a class="xref" href="SPFESDK.Factura.html">Factura</a></dt>
     <dd><p>Factura sobre la que se realiza la operación.</p>
 </dd>
   </dl>
@@ -1871,7 +1839,7 @@ public Task&lt;ResultadoOperacion&gt; ValidarFacturaEnPreAsync(Factura factura, 
     <footer class="border-top text-secondary">
       <div class="container-xxl">
         <div class="flex-fill">
-          CoreOne · SPFE SDK 1.0.0 · Referencia de clases
+          CoreOne · SPFE SDK 0.5.0 · Manual y referencia de clases
         </div>
       </div>
     </footer>

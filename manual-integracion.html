@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+      <title>SPFE SDK &#183; Manual de integraci&#243;n | SPFE SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="SPFE SDK &#183; Manual de integraci&#243;n | SPFE SDK ">
+      
+      
+      <link rel="icon" href="logo.svg">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="En esta p&#225;gina">
+      <meta name="loc:searchResultsCount" content="{count} resultados para &#171;{query}&#187;">
+      <meta name="loc:searchNoResults" content="Sin resultados para &#171;{query}&#187;">
+      <meta name="loc:tocFilter" content="Filtrar por t&#237;tulo">
+      <meta name="loc:nextArticle" content="Siguiente">
+      <meta name="loc:prevArticle" content="Anterior">
+      <meta name="loc:themeLight" content="Claro">
+      <meta name="loc:themeDark" content="Oscuro">
+      <meta name="loc:themeAuto" content="Autom&#225;tico">
+      <meta name="loc:changeTheme" content="Cambiar tema">
+      <meta name="loc:copy" content="Copiar">
+      <meta name="loc:downloadPdf" content="Descargar PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="index.html">
+            <img id="logo" class="svg" src="logo.svg" alt="SPFE SDK 0.5.0">
+            SPFE SDK 0.5.0
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Buscar" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="spfe-sdk--manual-de-integración">SPFE SDK · Manual de integración</h1>
+
+<p><strong>CoreOne · Documentación técnica de uso de la librería</strong></p>
+<p>Versión del SDK: <strong>0.5.0</strong> · Manual consolidado el 21 de diciembre de 2026</p>
+<p>SPFESDK permite preparar facturas UBL 2.5, validarlas en la aplicación y comunicarlas a la Solución Pública de Facturación Electrónica. Esta guía sigue una factura de dos líneas desde su creación hasta la interpretación de la respuesta.</p>
+<p><strong>Ámbito de la versión</strong>. La simulación local permite ensayar la remisión sin certificado. PRE requiere credenciales y datos autorizados. La versión 0.5.0 bloquea la conexión a producción. Los ejemplos de PRE ilustran la API y están pendientes de contraste con el servicio.</p>
+<h2 id="índice-de-contenidos">Índice de contenidos</h2>
+<p><a href="#1-elecci%C3%B3n-del-componente">1. Elección del componente</a><br>
+<a href="#2-primera-remisi%C3%B3n-sin-conexi%C3%B3n">2. Primera remisión sin conexión</a><br>
+<a href="#3-construcci%C3%B3n-de-la-factura">3. Construcción de la factura</a><br>
+<a href="#4-xml-existente-y-validaci%C3%B3n">4. XML existente y validación</a><br>
+<a href="#5-conexi%C3%B3n-a-pre-y-certificados">5. Conexión a PRE y certificados</a><br>
+<a href="#6-remisi%C3%B3n-y-conciliaci%C3%B3n">6. Remisión y conciliación</a><br>
+<a href="#7-consulta-y-descarga">7. Consulta y descarga</a><br>
+<a href="#8-eventos-comerciales-y-de-pago">8. Eventos comerciales y de pago</a><br>
+<a href="#9-correcciones-y-bajas">9. Correcciones y bajas</a><br>
+<a href="#10-vb6-y-visual-foxpro">10. VB6 y Visual FoxPro</a><br>
+<a href="#11-integraci%C3%B3n-con-verifactu">11. Integración con VERI*FACTU</a><br>
+<a href="#12-diagn%C3%B3stico-y-control-de-versi%C3%B3n">12. Diagnóstico y control de versión</a><br>
+<a href="#13-gu%C3%ADa-de-clases">13. Guía de clases</a><br>
+<a href="#14-historial-de-cambios">14. Historial de cambios</a></p>
+<h2 id="1-elección-del-componente">1. Elección del componente</h2>
+<table>
+<thead>
+<tr>
+<th>Aplicación</th>
+<th>Componente</th>
+<th>Punto de entrada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.NET 8 o .NET Framework 4.7.2</td>
+<td>SPFESDK 0.5.0</td>
+<td>SPFEManager</td>
+</tr>
+<tr>
+<td>Integración con XML UBL existente</td>
+<td>SPFESDK 0.5.0</td>
+<td>UblXml</td>
+</tr>
+<tr>
+<td>VB6 o Visual FoxPro de 32 bits</td>
+<td>DLL net472 y TLB 1.0</td>
+<td>SPFESDK.SPFEManager</td>
+</tr>
+<tr>
+<td>Aplicación que ya genera altas VERI*FACTU</td>
+<td>SPFESDK.Verifactu 0.5.0</td>
+<td>AdaptadorVerifactu</td>
+</tr>
+</tbody>
+</table>
+<h3 id="instalación-en-net">Instalación en .NET</h3>
+<p>Configure en NuGet el origen que le haya facilitado el distribuidor. Desde el directorio del proyecto consumidor ejecute el primer comando. Añada el segundo solo si necesita convertir registros de alta.</p>
+<pre><code class="lang-powershell">dotnet add package SPFESDK --version 0.5.0
+dotnet add package SPFESDK.Verifactu --version 0.5.0
+</code></pre>
+<p>Si trabaja con una distribución local del SDK, puede crear el paquete desde la raíz de la solución y añadirlo al proyecto consumidor:</p>
+<pre><code class="lang-powershell">dotnet pack src/SPFESDK/SPFESDK.csproj -c Release -o artifacts/nuget
+dotnet add C:/MiERP/MiERP.csproj package SPFESDK --version 0.5.0 --source ./artifacts/nuget
+</code></pre>
+<p>El adaptador requiere VerifactuSDK 1.4.1 y SIFCommon 1.1.0. El núcleo funciona de forma independiente. En C# use <code>using SPFESDK;</code> y delimite la vida del gestor con <code>using</code>. En COM llame a <code>Cerrar</code> al terminar.</p>
+<h3 id="tres-objetos-que-conviene-distinguir">Tres objetos que conviene distinguir</h3>
+<p><strong>Factura</strong> ofrece propiedades sencillas para el programa de gestión. <strong>Invoice</strong> es el contrato UBL completo. En .NET, <code>factura.Documento</code> da acceso al mismo documento, por lo que cambiarlo afecta a la factura que se va a serializar.</p>
+<p><strong>ResultadoOperacion</strong> describe una llamada. Cada <strong>ResultadoFactura</strong> describe un documento concreto. Registre ambos niveles incluso si envía una única factura.</p>
+<h2 id="2-primera-remisión-sin-conexión">2. Primera remisión sin conexión</h2>
+<p>El ejemplo C# de la distribución usa la factura ficticia TEST-001. Si dispone de la solución, ejecute desde su raíz el ejemplo completo con su respuesta de prueba.</p>
+<pre><code class="lang-powershell">dotnet run --project ejemplos/DotNet/SPFESDK.Ejemplo.csproj -c Release -f net8.0
+</code></pre>
+<p>Si integra el paquete en su propio proyecto, use una aplicación de consola .NET 8. Guarde la siguiente respuesta ficticia como <code>remision-aceptada.xml</code> junto al ejecutable. En el repositorio del SDK también está en <code>tests/SPFESDK.Pruebas/escenarios/respuestas/remision-aceptada.xml</code>. Los dos bloques de C# de los apartados siguientes forman un único <code>Program.cs</code>.</p>
+<pre><code class="lang-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;DocumentStatus xmlns=&quot;urn:oasis:names:specification:ubl:schema:xsd:DocumentStatus-2&quot;
+                xmlns:cac=&quot;urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2&quot;
+                xmlns:cbc=&quot;urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2&quot;&gt;
+  &lt;cbc:ID&gt;A-SIMULADO-001&lt;/cbc:ID&gt;
+  &lt;cbc:IssueDate&gt;2027-10-07&lt;/cbc:IssueDate&gt;
+  &lt;cac:DocumentResponse&gt;
+    &lt;cac:Response&gt;
+      &lt;cbc:ResponseCode&gt;200&lt;/cbc:ResponseCode&gt;
+      &lt;cbc:Description&gt;Factura admitida en simulación&lt;/cbc:Description&gt;
+    &lt;/cac:Response&gt;
+    &lt;cac:DocumentReference&gt;
+      &lt;cbc:ID&gt;TEST-001&lt;/cbc:ID&gt;
+      &lt;cbc:IssueDate&gt;2027-10-07&lt;/cbc:IssueDate&gt;
+      &lt;cbc:ReferencedDocumentInternalAddress&gt;LOCGENV1:O:SIMULADO&lt;/cbc:ReferencedDocumentInternalAddress&gt;
+      &lt;cbc:DocumentStatusCode&gt;200&lt;/cbc:DocumentStatusCode&gt;
+      &lt;cbc:DocumentDescription&gt;Factura admitida en simulación&lt;/cbc:DocumentDescription&gt;
+      &lt;cac:IssuerParty&gt;
+        &lt;cac:PartyTaxScheme&gt;
+          &lt;cbc:CompanyID&gt;B00000000&lt;/cbc:CompanyID&gt;
+          &lt;cac:TaxScheme /&gt;
+        &lt;/cac:PartyTaxScheme&gt;
+      &lt;/cac:IssuerParty&gt;
+    &lt;/cac:DocumentReference&gt;
+  &lt;/cac:DocumentResponse&gt;
+&lt;/DocumentStatus&gt;
+</code></pre>
+<h3 id="crear-y-calcular">Crear y calcular</h3>
+<pre><code class="lang-csharp">using System;
+using System.IO;
+using SPFESDK;
+
+using var m = new SPFEManager();
+m.ConfigurarSimulacionRemision(File.ReadAllText(
+    Path.Combine(AppContext.BaseDirectory, &quot;remision-aceptada.xml&quot;)));
+m.FechaReferenciaSimulada = &quot;2027-10-07&quot;;
+
+var f = m.CrearFactura();
+f.SerieNumero = &quot;TEST-001&quot;;
+f.Expedicion = &quot;2027-10-07&quot;;
+f.Vencimiento = &quot;2027-11-06&quot;;
+f.Tipo = &quot;380&quot;;
+f.Moneda = &quot;EUR&quot;;
+f.EsCopia = false;
+f.Emisor = Parte(&quot;B00000000&quot;, &quot;Suministros de Prueba Uno SL&quot;,
+    &quot;Calle de Ejemplo 10&quot;, &quot;Madrid&quot;, &quot;28001&quot;);
+f.Comprador = Parte(&quot;B00000019&quot;, &quot;Comercio de Prueba Dos SL&quot;,
+    &quot;Calle de Muestra 20&quot;, &quot;Albacete&quot;, &quot;02001&quot;);
+f.Lineas.Add(Linea(&quot;1&quot;, &quot;Cuaderno&quot;, &quot;2&quot;, &quot;10.00&quot;));
+f.Lineas.Add(Linea(&quot;2&quot;, &quot;Carpeta&quot;, &quot;1&quot;, &quot;5.00&quot;));
+f.CalcularTotalesLineasSimples();
+
+ParteFactura Parte(string nif, string nombre, string calle,
+    string ciudad, string cp) =&gt; new ParteFactura {
+    Nif = nif, Nombre = nombre, Calle = calle, Ciudad = ciudad,
+    Provincia = ciudad, CodigoPostal = cp, Pais = &quot;ES&quot;
+};
+
+LineaFactura Linea(string id, string nombre, string uds,
+    string precio) =&gt; new LineaFactura {
+    Id = id, Nombre = nombre, Cantidad = uds, Unidad = &quot;EA&quot;,
+    Precio = precio, Impuesto = &quot;IVA&quot;, Regimen = &quot;01&quot;,
+    Categoria = &quot;S&quot;, Porcentaje = &quot;21&quot;
+};
+</code></pre>
+<h3 id="validar-y-leer-la-respuesta">Validar y leer la respuesta</h3>
+<pre><code class="lang-csharp">var xml = m.EscribirFacturaXml(f);
+var leida = m.LeerFacturaXml(xml);
+var v = m.ValidarFactura(leida);
+foreach (var d in v.Diagnosticos)
+    Console.WriteLine($&quot;{d.Codigo} {d.RutaXml} {d.Mensaje}&quot;);
+if (!v.EsValida) return 1;
+
+var lote = m.CrearRemesa();
+lote.Add(leida);
+var r = await m.RemitirFacturasAsync(lote);
+Console.WriteLine($&quot;{r.MessageId} {r.Codigo} {r.Mensaje}&quot;);
+foreach (var x in r.Resultados)
+    Console.WriteLine($&quot;{x.Identidad?.SerieNumero} &quot; +
+        $&quot;{x.Admision} {x.Codigo} {x.Mensaje}&quot;);
+if (r.RequiereConciliacion || r.Resultados.Count != 1) return 2;
+return r.Resultados.Item(1).Admision == &quot;ACEPTADA&quot; ? 0 : 3;
+</code></pre>
+<p>Compruebe los importes antes de probar la comunicación. Los dos cuadernos suman 20,00 EUR y la carpeta añade 5,00 EUR. Para una base de 25,00 EUR al 21 %, la cuota es 5,25 EUR y el pagadero asciende a 30,25 EUR. La respuesta simulada debe dar una admisión ACEPTADA para TEST-001.</p>
+<p>Los códigos de salida pertenecen al ejemplo. El 1 detiene el proceso en la validación, el 2 pide revisar la respuesta y el 3 indica que el resultado individual no acredita aceptación. El 0 confirma que se ha procesado la respuesta ficticia.</p>
+<h2 id="3-construcción-de-la-factura">3. Construcción de la factura</h2>
+<h3 id="formatos-y-valores-ausentes">Formatos y valores ausentes</h3>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Fachada y Automation</th>
+<th>Contrato UBL en .NET</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expedición</td>
+<td>2027-10-07</td>
+<td>DateTime de fecha civil</td>
+</tr>
+<tr>
+<td>Cantidad y precio</td>
+<td>Texto con punto decimal</td>
+<td>decimal y atributos de unidad o moneda</td>
+</tr>
+<tr>
+<td>Régimen</td>
+<td>Conservar 01 como texto</td>
+<td>Literal del catálogo</td>
+</tr>
+<tr>
+<td>Repeticiones</td>
+<td>Add, Count e Item(1)</td>
+<td>Array desde índice 0</td>
+</tr>
+<tr>
+<td>Dato opcional</td>
+<td>Omitir cuando la API lo permita</td>
+<td>Referencia null o atributo Specified</td>
+</tr>
+</tbody>
+</table>
+<p>En Automation, <code>Item(1)</code> obtiene el primer elemento. En un array del contrato UBL, el primero es <code>[0]</code>. Lea Count antes de acceder por posición.</p>
+<p>El indicador de copia admite tres situaciones. Asignar <code>EsCopia = false</code> informa expresamente un original. Asignar true identifica una copia. <code>OmitirIndicadorCopia()</code> retira el elemento. Consulte <code>TieneIndicadorCopia</code> para saber si llegó informado. La omisión puede incumplir el perfil aplicable.</p>
+<h3 id="cálculos-especiales">Cálculos especiales</h3>
+<p>Indique la moneda y añada líneas con cantidad y precio antes de llamar a <code>CalcularTotalesLineasSimples</code>. Si la operación requiere un cálculo específico, complete el contrato Invoice desde el sistema de facturación. Conserve los descuentos, cargos, bases y cuotas que justifican el pagadero. Después valide el XML resultante. Evite eliminar conceptos para que la factura pase por el cálculo sencillo.</p>
+<h2 id="4-xml-existente-y-validación">4. XML existente y validación</h2>
+<h3 id="conservar-el-documento-recibido">Conservar el documento recibido</h3>
+<pre><code class="lang-csharp">using SPFESDK.Contracts;
+
+byte[] entrada = File.ReadAllBytes(&quot;factura.xml&quot;);
+Invoice invoice = UblXml.ReadInvoice(entrada);
+var factura = new Factura(invoice);
+var diagnostico = m.ValidarFactura(invoice);
+byte[] salida = UblXml.WriteBytes(invoice, preserveOriginal: true);
+</code></pre>
+<p>Importe bytes cuando necesite conservar la representación original. Una conversión previa a texto puede perder información de codificación. Si el XML está firmado y se altera su proyección, vuelva a generar y firmar el documento en el circuito de origen e impórtelo de nuevo. La detección de una firma XML no acredita su validez. El certificado del gestor autentica la conexión TLS.</p>
+<h3 id="elegir-el-nivel-de-comprobación">Elegir el nivel de comprobación</h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ValidarFactura</td>
+<td>Comprobar Factura o Invoice antes de crear la remesa</td>
+</tr>
+<tr>
+<td>ValidarFacturaXml</td>
+<td>Diagnosticar el XML de factura que ya produce el ERP</td>
+</tr>
+<tr>
+<td>ValidarDocumentoXml</td>
+<td>Comprobar un documento XML en el ámbito admitido por el validador</td>
+</tr>
+<tr>
+<td>ValidadorSpfe.ValidarSolicitud</td>
+<td>Contrastar una solicitud XML con su acción</td>
+</tr>
+<tr>
+<td>ValidarFacturaEnPre</td>
+<td>Pedir una validación remota con el gestor configurado para PRE</td>
+</tr>
+</tbody>
+</table>
+<p>Si <code>EsValida</code> es falso, agrupe los diagnósticos por Capa y Severidad. Utilice Codigo para clasificar el problema, Termino y RutaXml para localizar el campo y Mensaje para orientar la corrección. Corrija primero los errores de estructura y vuelva a validar antes de revisar los importes. La validación local cubre las reglas implementadas en esta versión. La admisión la determina el servicio.</p>
+<h2 id="5-conexión-a-pre-y-certificados">5. Conexión a PRE y certificados</h2>
+<p>Cree otro gestor para las llamadas de red. Sustituya los parámetros por la identidad autorizada y la huella del certificado instalado. El ejemplo usa el almacén personal del usuario que ejecuta la aplicación.</p>
+<pre><code class="lang-csharp">using var pre = new SPFEManager();
+pre.Entorno = &quot;PRE&quot;;
+pre.NifPresentador = nifAutorizado;
+pre.CertificadoSello = false;
+pre.CargarCertificadoAlmacen(huella, equipoLocal: false);
+pre.TiempoEsperaSegundos = 100;
+var prueba = await pre.ValidarFacturaEnPreAsync(facturaDePruebas);
+Console.WriteLine($&quot;{prueba.EstadoHttp} {prueba.Codigo}&quot;);
+</code></pre>
+<p><strong>Certificado</strong>. Seleccione CertPort para certificado ordinario y SealPort para sello mediante CertificadoSello. Para el almacén del equipo indique true en equipoLocal. Si la aplicación corre como servicio, compruebe que su cuenta tiene acceso a la clave privada y que el certificado está vigente. Con PFX use <code>CargarCertificadoPfx(archivo, contrasena)</code>. Obtenga la contraseña del almacén de secretos de la aplicación.</p>
+<p><strong>Representación</strong>. NifPresentador identifica a quien presenta la petición. Para la reserva local de consultas por identificador con rol emisor, se usa el NIF de las referencias si todas corresponden al mismo emisor; si no puede deducirse, se usa el presentador. En las consultas por filtro se usa el NIF del filtro. El gestor reconoce Propia, Apoderamiento, ColaboracionSocial y Plataforma en Representacion. Para consultas por colaboración social admite el rol Emisor. Configure la modalidad que corresponda a la autorización efectiva.</p>
+<p><strong>Prueba previa</strong>. Utilice identidades y documentos autorizados para PRE. La fecha de referencia del ejemplo local solo se aplica en Simulado. Compruebe los diagnósticos de la operación remota antes de ensayar la remisión.</p>
+<h2 id="6-remisión-y-conciliación">6. Remisión y conciliación</h2>
+<h3 id="de-la-remesa-al-resultado-individual">De la remesa al resultado individual</h3>
+<p>Agrupe de 1 a 100 facturas en RemesaFacturas. Persista la relación de documentos antes de llamar a RemitirFacturas o RemitirFacturasAsync. Para cada uno conserve NIF emisor, serie y número, fecha de expedición y el XML enviado. Al recibir la respuesta añada MessageId, identificador de respuesta, CSV y localizador cuando estén disponibles.</p>
+<table>
+<thead>
+<tr>
+<th>Evidencia</th>
+<th>Decisión en la aplicación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Admision ACEPTADA</td>
+<td>Registrar el resultado de esa factura y conservar su justificante.</td>
+</tr>
+<tr>
+<td>Admision RECHAZADA</td>
+<td>Guardar Codigo y Mensaje. Identificar qué documento necesita corrección.</td>
+</tr>
+<tr>
+<td>Faltan resultados o RequiereConciliacion es verdadero</td>
+<td>Conservar los resultados conocidos y consultar las identidades sin resolver.</td>
+</tr>
+<tr>
+<td>IncidenciaTransporte o FalloSoap</td>
+<td>Revisar EstadoHttp, correlación y diagnóstico antes de decidir si cabe repetir.</td>
+</tr>
+</tbody>
+</table>
+<p>Si la operación devuelve <code>VALIDACION_LOCAL</code>, corrija los diagnósticos antes de enviar. Para <code>DESCONOCIDA</code>, consulte por identidad antes de repetir. Con <code>SIN_RESULTADO</code> mantenga el estado previo hasta aclararlo. Ante <code>FRECUENCIA_CONSULTA</code> respete <code>SiguienteConsultaUtc</code> y coordine los procesos que compartan sujeto y rol. Los errores de configuración y argumentos también pueden provocar excepciones.</p>
+<h3 id="ejemplo-de-respuesta-incompleta">Ejemplo de respuesta incompleta</h3>
+<p>Se envían A, B y C. A queda aceptada, B se rechaza y de C no se recibe resultado. Cierre A en el registro de envíos. Envíe B a revisión con su motivo. Mantenga C pendiente y consulte su identidad. Repetir el lote completo volvería a presentar A y dejaría sin resolver la causa del rechazo de B.</p>
+<p>Un HTTP satisfactorio por sí solo no confirma la admisión individual. Para el código 4028 consulte EsperaSegundos. En PRE la versión utiliza 600 segundos si no puede interpretar el intervalo recibido. Respete también la próxima hora de consulta indicada por el gestor.</p>
+<h2 id="7-consulta-y-descarga">7. Consulta y descarga</h2>
+<h3 id="buscar-por-identidad">Buscar por identidad</h3>
+<p>El siguiente fragmento presupone un gestor pre ya configurado y una factura f de la que se conoce la identidad. Sustituya la factura del ejemplo local por datos autorizados para PRE.</p>
+<pre><code class="lang-csharp">var s = pre.CrearSolicitud();
+s.Rol = &quot;Emisor&quot;;
+var referencia = pre.CrearReferencia();
+referencia.Identidad.NifEmisor = f.Emisor.Nif;
+referencia.Identidad.NombreEmisor = f.Emisor.Nombre;
+referencia.Identidad.SerieNumero = f.SerieNumero;
+referencia.Identidad.Expedicion = f.Expedicion;
+s.Add(referencia);
+var consulta = await pre.ConsultarPorIdentificadorAsync(s);
+foreach (var x in consulta.Resultados)
+    Console.WriteLine($&quot;{x.Identidad?.Localizador} {x.EstadoComercial}&quot;);
+</code></pre>
+<p>ConsultarPorIdentificador admite hasta 1.000 identificadores. Use Destinatario si consulta como comprador. Para recuperar el contenido cree una solicitud de descarga con las identidades deseadas y llame a DescargarPorIdentificador. Si ya dispone del localizador, asigne Identidad.Localizador y use DescargarPorLocalizador. Limite cada descarga a 100 referencias. Cuando el resultado incluya XmlOriginal, conserve esos bytes junto al registro descargado.</p>
+<h3 id="buscar-por-intervalo">Buscar por intervalo</h3>
+<pre><code class="lang-csharp">var filtro = pre.CrearFiltro();
+filtro.Rol = &quot;Destinatario&quot;;
+filtro.ExpedicionDesde = desde;
+filtro.ExpedicionHasta = hasta;
+var pagina = await pre.ConsultarPorFiltroAsync(filtro);
+var cursor = pagina.SECUENCE_ID;
+var proxima = pagina.SiguienteConsultaUtc;
+</code></pre>
+<p>Use las fechas de expedición para buscar por fecha de factura y las de presentación para buscar por incorporación al servicio. Guarde el cursor como texto exactamente con el nombre SECUENCE_ID. Si hay continuación, persista los resultados de la página, conserve los criterios y asigne el cursor a filtro.SECUENCE_ID antes de la siguiente llamada.</p>
+<p>Ambos métodos de consulta comparten en el gestor una reserva de una hora por sujeto y rol cuando se puede identificar el mismo sujeto en ambos. Si no puede deducirse de una consulta por identificador, se usa el presentador. Programe la siguiente ejecución según SiguienteConsultaUtc y coordine externamente la frecuencia por sujeto y rol cuando no pueda deducirse o haya varios procesos. La cadencia efectiva de las continuaciones requiere contraste en PRE.</p>
+<h2 id="8-eventos-comerciales-y-de-pago">8. Eventos comerciales y de pago</h2>
+<h3 id="elegir-quién-comunica-el-hecho">Elegir quién comunica el hecho</h3>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Método</th>
+<th>Hecho y cancelación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Destinatario</td>
+<td>ComunicarEstadosDestinatario</td>
+<td>PAYMENT y CANCELPAYMENT</td>
+</tr>
+<tr>
+<td>Destinatario</td>
+<td>ComunicarEstadosDestinatario</td>
+<td>REJECTION y CANCELREJECTION</td>
+</tr>
+<tr>
+<td>Emisor</td>
+<td>ComunicarEstadosEmisor</td>
+<td>SETTLEMENT y CANCELSETTLEMENT</td>
+</tr>
+<tr>
+<td>Emisor</td>
+<td>ComunicarEstadosEmisor</td>
+<td>DEFAULT y CANCELDEFAULT</td>
+</tr>
+</tbody>
+</table>
+<p>El comprador comunica el pago y el proveedor comunica el cobro. El rechazo comercial de una factura recibida también es distinto de un rechazo técnico de la remisión. Para un rechazo comercial indique una fecha efectiva posterior a la expedición, el código de motivo aplicable y su descripción.</p>
+<h3 id="preparar-el-pago-del-destinatario">Preparar el pago del destinatario</h3>
+<pre><code class="lang-csharp">var pago = pre.CrearSolicitud();
+pago.Rol = &quot;Destinatario&quot;;
+var evento = pre.CrearReferencia();
+evento.Identidad = identidadRecibida;
+evento.CodigoEvento = &quot;PAYMENT&quot;;
+evento.FechaEfectiva = fechaPago;
+evento.Vencimiento = vencimiento;
+evento.FechaRecepcion = fechaRecepcion;
+pago.Add(evento);
+var respuestaPago = await pre.ComunicarEstadosDestinatarioAsync(pago);
+</code></pre>
+<p>El fragmento presupone una identidad completa y fechas civiles. Complete los datos específicos de la factura según el caso. Revise el resultado individual antes de registrar el evento como comunicado. Si se informó un pago por error, comunique CANCELPAYMENT, compruebe la admisión y prepare una solicitud nueva con el pago correcto.</p>
+<p>Para construir una ApplicationResponse elija una fuente por solicitud. Puede añadir referencias, asignar Documento desde .NET o proporcionar XmlCompleto. La combinación de fuentes provoca una excepción.</p>
+<h2 id="9-correcciones-y-bajas">9. Correcciones y bajas</h2>
+<h3 id="copia-rechazada">Copia rechazada</h3>
+<p>Si el original es correcto y el fallo está en la copia UBL, conserve la identidad del original, corrija la proyección y marque la copia con EsCopia igual a true. Utilice el resultado individual rechazado de la remisión.</p>
+<pre><code class="lang-csharp">var nueva = FlujosFactura.PrepararCopiaCorregida(
+    SupuestoCorreccion.ProyeccionCopiaFiel,
+    original.Documento, copia.Documento, rechazo);
+var comprobacion = pre.ValidarFactura(nueva.Item(1));
+if (comprobacion.EsValida)
+{
+    var envio = await pre.RemitirFacturasAsync(nueva);
+    Console.WriteLine(envio.MessageId);
+}
+</code></pre>
+<p>Si el defecto afecta al original, resuelva primero la corrección en el sistema emisor. Para el supuesto DefectoFacturaOriginal proporcione el original vigente corregido y su copia fiel. El método prepara la remesa. La emisión del original en su circuito corresponde a la aplicación.</p>
+<h3 id="cambio-de-circuito-tras-una-baja">Cambio de circuito tras una baja</h3>
+<p>Prepare una SolicitudFacturas con una referencia que identifique la factura, la FechaEfectiva y el Motivo. Llame a AnularFacturas. Conserve el resultado de cada baja. Si se admite la baja correspondiente, utilice <code>FlujosFactura.PrepararOriginalTrasBaja(original.Documento, baja)</code> con el indicador de copia expresamente falso.</p>
+<p>El método comprueba la operación, la admisión y la identidad. Si el resultado falta, concilie antes de continuar. Guarde el justificante de la baja y el de la nueva remisión por separado. Cancelar un evento comercial sigue el procedimiento del capítulo anterior.</p>
+<h2 id="10-vb6-y-visual-foxpro">10. VB6 y Visual FoxPro</h2>
+<h3 id="registro-de-la-distribución-x86">Registro de la distribución x86</h3>
+<p>Copie el paquete COM a una ruta estable en Windows con .NET Framework 4.7.2 o posterior compatible. Ejecute en PowerShell desde la carpeta que contiene la DLL, la TLB y los scripts. El registro conserva la ruta de instalación.</p>
+<pre><code class="lang-powershell">./Instalar-COM.ps1 -Ambito Usuario
+./Prueba-COM.ps1
+</code></pre>
+<p>El proceso cliente debe ser de 32 bits, incluso en Windows de 64 bits. Para retirar el componente use <code>./Desinstalar-COM.ps1 -Ambito Usuario</code> antes de eliminar los archivos. En VB6 puede agregar la referencia SPFESDK 1.0 a SPFESDK.tlb o usar el ProgID como en este ejemplo.</p>
+<h3 id="vb6-con-enlace-tardío">VB6 con enlace tardío</h3>
+<pre><code class="lang-vb">Dim gestor As Object, factura As Object, v As Object
+Dim i As Long
+On Error GoTo Fallo
+Set gestor = CreateObject(&quot;SPFESDK.SPFEManager&quot;)
+Set factura = gestor.LeerFacturaXml(xmlFactura)
+Set v = gestor.ValidarFactura(factura)
+For i = 1 To v.Diagnosticos.Count
+    Debug.Print v.Diagnosticos.Item(i).Mensaje
+Next i
+gestor.Cerrar
+Exit Sub
+Fallo:
+Debug.Print Hex$(Err.Number), Err.Description
+If Not gestor Is Nothing Then gestor.Cerrar
+</code></pre>
+<h3 id="visual-foxpro">Visual FoxPro</h3>
+<pre><code class="lang-foxpro">LOCAL gestor, factura, v, i
+gestor = CREATEOBJECT(&quot;SPFESDK.SPFEManager&quot;)
+TRY
+    factura = gestor.LeerFacturaXml(xmlFactura)
+    v = gestor.ValidarFactura(factura)
+    FOR i = 1 TO v.Diagnosticos.Count
+        ? v.Diagnosticos.Item(i).Mensaje
+    ENDFOR
+FINALLY
+    gestor.Cerrar()
+ENDTRY
+</code></pre>
+<p>Ambos fragmentos reciben xmlFactura como cadena. Mantenga cantidades e importes en texto con punto decimal. Si falla la invocación revise Err.Number y Err.Description en VB6 o AERROR() en FoxPro. Si la llamada devuelve un resultado, examine sus diagnósticos y admisiones. La prueba con VBScript x86 cubre Automation. La ejecución en los dos entornos nativos queda por verificar.</p>
+<h2 id="11-integración-con-verifactu">11. Integración con VERI*FACTU</h2>
+<p>Un registro de alta aporta datos fiscales. Para construir la factura electrónica se necesitan además los datos comerciales, incluidas las líneas y las partes. El adaptador toma una copia de la factura comercial y registra la procedencia de los campos.</p>
+<pre><code class="lang-csharp">// Requiere using SPFESDK.Verifactu;
+var datos = new DatosComercialesVerifactu {
+    FacturaComercial = facturaComercial,
+    Ambito = AmbitoConversionSpfe.Incluida,
+    Expedidor = ExpedidorFactura.Vendedor,
+    Finalidad = FinalidadConversionSpfe.OriginalInterconexion
+};
+var conversion = new AdaptadorVerifactu().Convertir(alta, datos);
+foreach (var i in conversion.Incidencias)
+    Console.WriteLine($&quot;{i.Origen} {i.Destino} {i.Mensaje}&quot;);
+if (conversion.PuedeRemitirse &amp;&amp; conversion.Validacion.EsValida)
+{
+    var loteConvertido = pre.CrearRemesa();
+    loteConvertido.Add(conversion.Factura);
+}
+</code></pre>
+<p>La elección de ámbito, expedidor y finalidad corresponde al caso ilustrado. Aporte el desglose por línea si la relación fiscal es ambigua. Revise Procedencia y VersionEquivalencias para reconstruir el resultado. Una incidencia NoComparable indica que falta una comparación posible. Las demás clases de incidencia bloquean la conversión. El ejemplo termina con la preparación de la remesa.</p>
+<h2 id="12-diagnóstico-y-control-de-versión">12. Diagnóstico y control de versión</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Primera comprobación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No se crea el objeto COM</td>
+<td>Comprobar arquitectura x86, usuario de registro y ubicación de la DLL.</td>
+</tr>
+<tr>
+<td>0x80131537</td>
+<td>Revisar fechas civiles y separador decimal.</td>
+</tr>
+<tr>
+<td>0x80131509</td>
+<td>Revisar entorno, fuentes de la solicitud y estado del gestor.</td>
+</tr>
+<tr>
+<td>0x80131940</td>
+<td>Revisar la estructura del XML de entrada.</td>
+</tr>
+<tr>
+<td>Fallo al conectar con PRE</td>
+<td>Comprobar clave privada, vigencia, puerto y representación.</td>
+</tr>
+<tr>
+<td>Sin respuesta completa</td>
+<td>Guardar MessageId y resultados parciales. Consultar antes de repetir.</td>
+</tr>
+</tbody>
+</table>
+<p>Para reproducir una incidencia guarde la versión del paquete y las constantes VersionEsquema, VersionPerfil y VersionReglas de ValidadorSpfe. Adjunte el código de error y una reproducción con datos ficticios. Excluya certificados, contraseñas y documentos reales de los ejemplos de soporte.</p>
+<h2 id="13-guía-de-clases">13. Guía de clases</h2>
+<p>Esta relación resume los objetos y sus funciones. Para las firmas completas y los espacios de nombres, consulte la <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.html">referencia de clases</a>.</p>
+<h3 id="punto-de-entrada">Punto de entrada</h3>
+<p>SPFEManager conserva configuración, certificado y reservas de consulta. Utiliza una instancia por contexto de presentación y evita cambiar la identidad durante una operación. En .NET libera los recursos con <code>using</code>. En COM usa <code>Cerrar()</code>. El tiempo de espera predeterminado es de 100 segundos.</p>
+<p>Cada operación tiene una versión síncrona y otra con sufijo Async que acepta CancellationToken en .NET. Las fábricas del manager permiten construir los objetos desde Automation. Para comprobar qué miembros están disponibles en VB6 o FoxPro consulta el inventario COM.</p>
+<h3 id="facturación">Facturación</h3>
+<table>
+<thead>
+<tr>
+<th>Clase</th>
+<th>Uso y relación con otras clases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Factura</td>
+<td>Representa un documento. <code>Documento</code> da acceso al Invoice completo en .NET. <code>TieneIndicadorCopia</code> distingue un valor falso explícito de la ausencia del indicador. <code>OmitirIndicadorCopia()</code> elimina el elemento.</td>
+</tr>
+<tr>
+<td>ParteFactura</td>
+<td>Identificación y domicilio. Completa una instancia para el emisor y otra para el comprador antes de asignarlas.</td>
+</tr>
+<tr>
+<td>LineaFactura</td>
+<td>Cantidad, unidad, precio, impuesto, régimen, categoría y porcentaje. El neto se consulta tras calcular los totales.</td>
+</tr>
+<tr>
+<td>LineasFactura</td>
+<td>Añade líneas con Add. Usa Item(1) para recuperar la primera.</td>
+</tr>
+<tr>
+<td>RemesaFacturas</td>
+<td>Agrupa las facturas para remisión. Comprueba los resultados por documento.</td>
+</tr>
+<tr>
+<td>FlujosFactura</td>
+<td>Prepara una copia corregida según SupuestoCorreccion o un original tras comprobar la baja. Devuelve una remesa que el integrador envía explícitamente.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="solicitudes">Solicitudes</h3>
+<p>SolicitudFacturas agrupa objetos ReferenciaSolicitud. En cada uno, IdentidadFactura identifica al emisor y al documento o contiene el localizador. Los datos de evento y motivo pertenecen a la referencia. El rol pertenece a la solicitud. Como alternativa al montaje por referencias, se puede proporcionar el contenido XML en XmlCompleto.</p>
+<p>FiltroFacturas se utiliza en la consulta por intervalos. Las fechas de expedición son fechas civiles. Las de presentación incluyen hora y zona. El cursor es texto. Para campos adicionales usa EstablecerPropiedad con el literal del servicio.</p>
+<h3 id="validación-y-resultados">Validación y resultados</h3>
+<table>
+<thead>
+<tr>
+<th>Clase</th>
+<th>Cuándo leerla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ValidadorSpfe y CatalogosValidacion</td>
+<td>Para validar documentos localmente y consultar los catálogos incluidos en la biblioteca.</td>
+</tr>
+<tr>
+<td>ResultadoValidacion</td>
+<td>Comprueba EsValida y recorre DiagnosticosValidacion. Conserva el código y mensaje de cada DiagnosticoValidacion.</td>
+</tr>
+<tr>
+<td>ResultadoOperacion</td>
+<td>Estado global, correlación, diagnósticos y cursor. RequiereConciliacion detecta resultados de admisión desconocida.</td>
+</tr>
+<tr>
+<td>ResultadosFactura</td>
+<td>Colección de resultados individuales. Comprueba Count antes de Item(1).</td>
+</tr>
+<tr>
+<td>ResultadoFactura</td>
+<td>Admisión, identidad, CSV y estados comerciales. En descargas distingue XmlOriginal, que contiene bytes, de Xml, que serializa la factura.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="xml-y-transporte">XML y transporte</h3>
+<p>UblXml convierte entre XML y las tres raíces Invoice, ApplicationResponse y DocumentStatus. UblNamespaces reúne los espacios de nombres. Al consultar un tipo derivado en el índice UBL, sigue la clase base para localizar Value y sus atributos heredados.</p>
+<p>El manager utiliza SpfeHttpTransport. Para pruebas implementa ISPFETransport y pásalo al constructor. Recibirás una SpfeWireRequest con la operación y devolverás una SpfeWireResponse. Distingue fallos SOAP, errores ebMS y errores de protocolo.</p>
+<h3 id="adaptador-opcional-verifactu">Adaptador opcional VERI*FACTU</h3>
+<p>AdaptadorVerifactu.Convertir recibe un registro de alta y DatosComercialesVerifactu. Indica ámbito, expedidor y finalidad. En ResultadoConversionVerifactu revisa PuedeRemitirse, Validacion e Incidencias. Procedencia permite rastrear el origen de cada dato convertido. CertificadosSifCommon permite configurar el manager con un certificado existente.</p>
+<h2 id="14-historial-de-cambios">14. Historial de cambios</h2>
+<table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Edición</th>
+<th>Cambios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21 de diciembre de 2026</td>
+<td>0.5.0</td>
+<td>Consolida el manual de integración, la guía técnica y la guía de clases; alinea la versión con los paquetes e incorpora el manual a DocFX.</td>
+</tr>
+<tr>
+<td>16 de diciembre de 2026</td>
+<td>0.5</td>
+<td>Primera edición de la guía: fachada Automation, contratos UBL 2.5, validación local, nueve operaciones, simulación de remisión y adaptador opcional.</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          CoreOne · SPFE SDK 0.5.0 · Manual y referencia de clases
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
