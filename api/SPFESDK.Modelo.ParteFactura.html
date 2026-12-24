@@ -2,13 +2,13 @@
 <html lang="es">
   <head>
     <meta charset="utf-8">
-      <title>Clase FiltroFacturas
+      <title>Clase ParteFactura
  | SPFE SDK </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Clase FiltroFacturas
+      <meta name="title" content="Clase ParteFactura
  | SPFE SDK ">
       
-      <meta name="description" content="Criterios de consulta por rol y sujeto. Elige un solo intervalo de expedici&#243;n o de presentaci&#243;n y conserva el cursor de continuaci&#243;n.">
+      <meta name="description" content="Identificaci&#243;n fiscal, raz&#243;n social y direcci&#243;n de una de las partes de la factura.">
       <link rel="icon" href="../logo.svg">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -86,29 +86,29 @@
           <nav id="breadcrumb"></nav>
         </div>
 
-        <article data-uid="SPFESDK.FiltroFacturas">
+        <article data-uid="SPFESDK.Modelo.ParteFactura">
 
 
 
-  <h1 id="SPFESDK_FiltroFacturas" data-uid="SPFESDK.FiltroFacturas" class="text-break">
-Clase FiltroFacturas
+  <h1 id="SPFESDK_Modelo_ParteFactura" data-uid="SPFESDK.Modelo.ParteFactura" class="text-break">
+Clase ParteFactura
   
   </h1>
 
   <div class="facts text-secondary">
-    <dl><dt>Espacio de nombres</dt><dd><a class="xref" href="SPFESDK.html">SPFESDK</a></dd></dl>
+    <dl><dt>Espacio de nombres</dt><dd><a class="xref" href="SPFESDK.html">SPFESDK</a>.<a class="xref" href="SPFESDK.Modelo.html">Modelo</a></dd></dl>
   <dl><dt>Ensamblado</dt><dd>SPFESDK.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Criterios de consulta por rol y sujeto. Elige un solo intervalo de expedición o de presentación y conserva el cursor de continuación.</p>
+  <div class="markdown summary"><p>Identificación fiscal, razón social y dirección de una de las partes de la factura.</p>
 </div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[ComVisible(true)]
-[Guid(&quot;C988944E-73AF-437F-9564-1B82F1B43248&quot;)]
+[Guid(&quot;9DB8E56D-BE67-441E-B9C8-1E831EE5FC62&quot;)]
 [ClassInterface(ClassInterfaceType.AutoDual)]
-public sealed class FiltroFacturas</code></pre>
+public sealed class ParteFactura</code></pre>
   </div>
 
 
@@ -118,7 +118,7 @@ public sealed class FiltroFacturas</code></pre>
     <dt>Herencia</dt>
     <dd>
       <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
-      <div><span class="xref">FiltroFacturas</span></div>
+      <div><span class="xref">ParteFactura</span></div>
     </dd>
   </dl>
 
@@ -156,19 +156,19 @@ public sealed class FiltroFacturas</code></pre>
 </h2>
 
 
-  <a id="SPFESDK_FiltroFacturas__ctor_" data-uid="SPFESDK.FiltroFacturas.#ctor*"></a>
+  <a id="SPFESDK_Modelo_ParteFactura__ctor_" data-uid="SPFESDK.Modelo.ParteFactura.#ctor*"></a>
 
-  <h3 id="SPFESDK_FiltroFacturas__ctor" data-uid="SPFESDK.FiltroFacturas.#ctor">
-  FiltroFacturas()
+  <h3 id="SPFESDK_Modelo_ParteFactura__ctor" data-uid="SPFESDK.Modelo.ParteFactura.#ctor">
+  ParteFactura()
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Crea una instancia de FiltroFacturas.</p>
+  <div class="markdown level1 summary"><p>Crea una instancia de ParteFactura.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public FiltroFacturas()</code></pre>
+    <pre><code class="lang-csharp hljs">public ParteFactura()</code></pre>
   </div>
 
 
@@ -187,19 +187,19 @@ public sealed class FiltroFacturas</code></pre>
 </h2>
 
 
-  <a id="SPFESDK_FiltroFacturas_ExpedicionDesde_" data-uid="SPFESDK.FiltroFacturas.ExpedicionDesde*"></a>
+  <a id="SPFESDK_Modelo_ParteFactura_Calle_" data-uid="SPFESDK.Modelo.ParteFactura.Calle*"></a>
 
-  <h3 id="SPFESDK_FiltroFacturas_ExpedicionDesde" data-uid="SPFESDK.FiltroFacturas.ExpedicionDesde">
-  ExpedicionDesde
+  <h3 id="SPFESDK_Modelo_ParteFactura_Calle" data-uid="SPFESDK.Modelo.ParteFactura.Calle">
+  Calle
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Inicio del intervalo de expedición en formato yyyy-MM-dd.</p>
+  <div class="markdown level1 summary"><p>Primera línea de la dirección postal.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string ExpedicionDesde { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public string Calle { get; set; }</code></pre>
   </div>
 
 
@@ -219,19 +219,19 @@ public sealed class FiltroFacturas</code></pre>
 
 
 
-  <a id="SPFESDK_FiltroFacturas_ExpedicionHasta_" data-uid="SPFESDK.FiltroFacturas.ExpedicionHasta*"></a>
+  <a id="SPFESDK_Modelo_ParteFactura_Ciudad_" data-uid="SPFESDK.Modelo.ParteFactura.Ciudad*"></a>
 
-  <h3 id="SPFESDK_FiltroFacturas_ExpedicionHasta" data-uid="SPFESDK.FiltroFacturas.ExpedicionHasta">
-  ExpedicionHasta
+  <h3 id="SPFESDK_Modelo_ParteFactura_Ciudad" data-uid="SPFESDK.Modelo.ParteFactura.Ciudad">
+  Ciudad
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Fin del intervalo de expedición en formato yyyy-MM-dd.</p>
+  <div class="markdown level1 summary"><p>Localidad del domicilio.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string ExpedicionHasta { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public string Ciudad { get; set; }</code></pre>
   </div>
 
 
@@ -251,14 +251,46 @@ public sealed class FiltroFacturas</code></pre>
 
 
 
-  <a id="SPFESDK_FiltroFacturas_Nif_" data-uid="SPFESDK.FiltroFacturas.Nif*"></a>
+  <a id="SPFESDK_Modelo_ParteFactura_CodigoPostal_" data-uid="SPFESDK.Modelo.ParteFactura.CodigoPostal*"></a>
 
-  <h3 id="SPFESDK_FiltroFacturas_Nif" data-uid="SPFESDK.FiltroFacturas.Nif">
+  <h3 id="SPFESDK_Modelo_ParteFactura_CodigoPostal" data-uid="SPFESDK.Modelo.ParteFactura.CodigoPostal">
+  CodigoPostal
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Código postal en formato de texto.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string CodigoPostal { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Modelo_ParteFactura_Nif_" data-uid="SPFESDK.Modelo.ParteFactura.Nif*"></a>
+
+  <h3 id="SPFESDK_Modelo_ParteFactura_Nif" data-uid="SPFESDK.Modelo.ParteFactura.Nif">
   Nif
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Identificación fiscal del sujeto de la consulta.</p>
+  <div class="markdown level1 summary"><p>Identificación fiscal de la parte.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -283,14 +315,14 @@ public sealed class FiltroFacturas</code></pre>
 
 
 
-  <a id="SPFESDK_FiltroFacturas_Nombre_" data-uid="SPFESDK.FiltroFacturas.Nombre*"></a>
+  <a id="SPFESDK_Modelo_ParteFactura_Nombre_" data-uid="SPFESDK.Modelo.ParteFactura.Nombre*"></a>
 
-  <h3 id="SPFESDK_FiltroFacturas_Nombre" data-uid="SPFESDK.FiltroFacturas.Nombre">
+  <h3 id="SPFESDK_Modelo_ParteFactura_Nombre" data-uid="SPFESDK.Modelo.ParteFactura.Nombre">
   Nombre
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Nombre o razón social del sujeto de la consulta.</p>
+  <div class="markdown level1 summary"><p>Nombre o razón social de la parte.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -315,19 +347,19 @@ public sealed class FiltroFacturas</code></pre>
 
 
 
-  <a id="SPFESDK_FiltroFacturas_PresentacionDesde_" data-uid="SPFESDK.FiltroFacturas.PresentacionDesde*"></a>
+  <a id="SPFESDK_Modelo_ParteFactura_Pais_" data-uid="SPFESDK.Modelo.ParteFactura.Pais*"></a>
 
-  <h3 id="SPFESDK_FiltroFacturas_PresentacionDesde" data-uid="SPFESDK.FiltroFacturas.PresentacionDesde">
-  PresentacionDesde
+  <h3 id="SPFESDK_Modelo_ParteFactura_Pais" data-uid="SPFESDK.Modelo.ParteFactura.Pais">
+  Pais
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Inicio del intervalo de presentación con fecha, hora y zona. El gestor lo convierte a UTC.</p>
+  <div class="markdown level1 summary"><p>Código del país. El valor inicial es ES.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string PresentacionDesde { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public string Pais { get; set; }</code></pre>
   </div>
 
 
@@ -347,19 +379,19 @@ public sealed class FiltroFacturas</code></pre>
 
 
 
-  <a id="SPFESDK_FiltroFacturas_PresentacionHasta_" data-uid="SPFESDK.FiltroFacturas.PresentacionHasta*"></a>
+  <a id="SPFESDK_Modelo_ParteFactura_Provincia_" data-uid="SPFESDK.Modelo.ParteFactura.Provincia*"></a>
 
-  <h3 id="SPFESDK_FiltroFacturas_PresentacionHasta" data-uid="SPFESDK.FiltroFacturas.PresentacionHasta">
-  PresentacionHasta
+  <h3 id="SPFESDK_Modelo_ParteFactura_Provincia" data-uid="SPFESDK.Modelo.ParteFactura.Provincia">
+  Provincia
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Fin del intervalo de presentación con fecha, hora y zona.</p>
+  <div class="markdown level1 summary"><p>Provincia o subdivisión territorial del domicilio.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string PresentacionHasta { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public string Provincia { get; set; }</code></pre>
   </div>
 
 
@@ -371,145 +403,6 @@ public sealed class FiltroFacturas</code></pre>
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd></dd>
   </dl>
-
-
-
-
-
-
-
-
-  <a id="SPFESDK_FiltroFacturas_Rol_" data-uid="SPFESDK.FiltroFacturas.Rol*"></a>
-
-  <h3 id="SPFESDK_FiltroFacturas_Rol" data-uid="SPFESDK.FiltroFacturas.Rol">
-  Rol
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Rol de la parte en la consulta o descarga.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string Rol { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Valor de la propiedad</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="SPFESDK_FiltroFacturas_SECUENCE_ID_" data-uid="SPFESDK.FiltroFacturas.SECUENCE_ID*"></a>
-
-  <h3 id="SPFESDK_FiltroFacturas_SECUENCE_ID" data-uid="SPFESDK.FiltroFacturas.SECUENCE_ID">
-  SECUENCE_ID
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Cursor opaco de continuación. Conserva la grafía y el contenido íntegro.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string SECUENCE_ID { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Valor de la propiedad</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <h2 class="section" id="methods">M&#233;todos
-</h2>
-
-
-  <a id="SPFESDK_FiltroFacturas_EstablecerPropiedad_" data-uid="SPFESDK.FiltroFacturas.EstablecerPropiedad*"></a>
-
-  <h3 id="SPFESDK_FiltroFacturas_EstablecerPropiedad_System_String_System_String_" data-uid="SPFESDK.FiltroFacturas.EstablecerPropiedad(System.String,System.String)">
-  EstablecerPropiedad(string, string)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Añade una propiedad por su nombre exacto. Usa null para eliminarla.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void EstablecerPropiedad(string nombre, string valor)</code></pre>
-  </div>
-
-  <h4 class="section">Par&#225;metros</h4>
-  <dl class="parameters">
-    <dt><code>nombre</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
-    <dt><code>valor</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-
-  <a id="SPFESDK_FiltroFacturas_LeerPropiedad_" data-uid="SPFESDK.FiltroFacturas.LeerPropiedad*"></a>
-
-  <h3 id="SPFESDK_FiltroFacturas_LeerPropiedad_System_String_" data-uid="SPFESDK.FiltroFacturas.LeerPropiedad(System.String)">
-  LeerPropiedad(string)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Devuelve la propiedad adicional o null si no está definida.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string LeerPropiedad(string nombre)</code></pre>
-  </div>
-
-  <h4 class="section">Par&#225;metros</h4>
-  <dl class="parameters">
-    <dt><code>nombre</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Devuelve</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
-  </dl>
-
-
-
 
 
 

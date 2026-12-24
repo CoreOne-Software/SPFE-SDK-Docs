@@ -2,13 +2,13 @@
 <html lang="es">
   <head>
     <meta charset="utf-8">
-      <title>Clase ResultadosFactura
+      <title>Clase RemesaFacturas
  | SPFE SDK </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Clase ResultadosFactura
+      <meta name="title" content="Clase RemesaFacturas
  | SPFE SDK ">
       
-      <meta name="description" content="Resultados individuales devueltos por el servicio, accesibles desde la posici&#243;n 1.">
+      <meta name="description" content="Agrupa entre 1 y 100 facturas para una remisi&#243;n. Comprueba la admisi&#243;n individual de cada documento.">
       <link rel="icon" href="../logo.svg">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -86,29 +86,29 @@
           <nav id="breadcrumb"></nav>
         </div>
 
-        <article data-uid="SPFESDK.ResultadosFactura">
+        <article data-uid="SPFESDK.Modelo.RemesaFacturas">
 
 
 
-  <h1 id="SPFESDK_ResultadosFactura" data-uid="SPFESDK.ResultadosFactura" class="text-break">
-Clase ResultadosFactura
+  <h1 id="SPFESDK_Modelo_RemesaFacturas" data-uid="SPFESDK.Modelo.RemesaFacturas" class="text-break">
+Clase RemesaFacturas
   
   </h1>
 
   <div class="facts text-secondary">
-    <dl><dt>Espacio de nombres</dt><dd><a class="xref" href="SPFESDK.html">SPFESDK</a></dd></dl>
+    <dl><dt>Espacio de nombres</dt><dd><a class="xref" href="SPFESDK.html">SPFESDK</a>.<a class="xref" href="SPFESDK.Modelo.html">Modelo</a></dd></dl>
   <dl><dt>Ensamblado</dt><dd>SPFESDK.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Resultados individuales devueltos por el servicio, accesibles desde la posición 1.</p>
+  <div class="markdown summary"><p>Agrupa entre 1 y 100 facturas para una remisión. Comprueba la admisión individual de cada documento.</p>
 </div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[ComVisible(true)]
-[Guid(&quot;04BB91BF-EAFF-4C8E-970E-510C888917EC&quot;)]
+[Guid(&quot;644DBF93-F428-438E-94DE-F8A9509A569D&quot;)]
 [ClassInterface(ClassInterfaceType.AutoDual)]
-public sealed class ResultadosFactura : IEnumerable&lt;ResultadoFactura&gt;, IEnumerable</code></pre>
+public sealed class RemesaFacturas : IEnumerable&lt;Factura&gt;, IEnumerable</code></pre>
   </div>
 
 
@@ -118,14 +118,14 @@ public sealed class ResultadosFactura : IEnumerable&lt;ResultadoFactura&gt;, IEn
     <dt>Herencia</dt>
     <dd>
       <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
-      <div><span class="xref">ResultadosFactura</span></div>
+      <div><span class="xref">RemesaFacturas</span></div>
     </dd>
   </dl>
 
   <dl class="typelist implements">
     <dt>Implementa</dt>
     <dd>
-      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="SPFESDK.ResultadoFactura.html">ResultadoFactura</a>&gt;</div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="SPFESDK.Modelo.Factura.html">Factura</a>&gt;</div>
       <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerable">IEnumerable</a></div>
     </dd>
   </dl>
@@ -163,19 +163,19 @@ public sealed class ResultadosFactura : IEnumerable&lt;ResultadoFactura&gt;, IEn
 </h2>
 
 
-  <a id="SPFESDK_ResultadosFactura__ctor_" data-uid="SPFESDK.ResultadosFactura.#ctor*"></a>
+  <a id="SPFESDK_Modelo_RemesaFacturas__ctor_" data-uid="SPFESDK.Modelo.RemesaFacturas.#ctor*"></a>
 
-  <h3 id="SPFESDK_ResultadosFactura__ctor" data-uid="SPFESDK.ResultadosFactura.#ctor">
-  ResultadosFactura()
+  <h3 id="SPFESDK_Modelo_RemesaFacturas__ctor" data-uid="SPFESDK.Modelo.RemesaFacturas.#ctor">
+  RemesaFacturas()
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Crea una instancia de ResultadosFactura.</p>
+  <div class="markdown level1 summary"><p>Crea una instancia de RemesaFacturas.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ResultadosFactura()</code></pre>
+    <pre><code class="lang-csharp hljs">public RemesaFacturas()</code></pre>
   </div>
 
 
@@ -194,9 +194,9 @@ public sealed class ResultadosFactura : IEnumerable&lt;ResultadoFactura&gt;, IEn
 </h2>
 
 
-  <a id="SPFESDK_ResultadosFactura_Count_" data-uid="SPFESDK.ResultadosFactura.Count*"></a>
+  <a id="SPFESDK_Modelo_RemesaFacturas_Count_" data-uid="SPFESDK.Modelo.RemesaFacturas.Count*"></a>
 
-  <h3 id="SPFESDK_ResultadosFactura_Count" data-uid="SPFESDK.ResultadosFactura.Count">
+  <h3 id="SPFESDK_Modelo_RemesaFacturas_Count" data-uid="SPFESDK.Modelo.RemesaFacturas.Count">
   Count
   
   </h3>
@@ -230,9 +230,76 @@ public sealed class ResultadosFactura : IEnumerable&lt;ResultadoFactura&gt;, IEn
 </h2>
 
 
-  <a id="SPFESDK_ResultadosFactura_GetEnumerator_" data-uid="SPFESDK.ResultadosFactura.GetEnumerator*"></a>
+  <a id="SPFESDK_Modelo_RemesaFacturas_Add_" data-uid="SPFESDK.Modelo.RemesaFacturas.Add*"></a>
 
-  <h3 id="SPFESDK_ResultadosFactura_GetEnumerator" data-uid="SPFESDK.ResultadosFactura.GetEnumerator">
+  <h3 id="SPFESDK_Modelo_RemesaFacturas_Add_SPFESDK_Contracts_Invoice_" data-uid="SPFESDK.Modelo.RemesaFacturas.Add(SPFESDK.Contracts.Invoice)">
+  Add(Invoice)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Añade un contrato Invoice desde .NET, envuelto en Factura.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ComVisible(false)]
+public void Add(Invoice factura)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>factura</code> <a class="xref" href="SPFESDK.Contracts.Invoice.html">Invoice</a></dt>
+    <dd><p>Factura sobre la que se realiza la operación.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Modelo_RemesaFacturas_Add_" data-uid="SPFESDK.Modelo.RemesaFacturas.Add*"></a>
+
+  <h3 id="SPFESDK_Modelo_RemesaFacturas_Add_SPFESDK_Modelo_Factura_" data-uid="SPFESDK.Modelo.RemesaFacturas.Add(SPFESDK.Modelo.Factura)">
+  Add(Factura)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Añade una factura a la remesa desde .NET o COM.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Add(Factura factura)</code></pre>
+  </div>
+
+  <h4 class="section">Par&#225;metros</h4>
+  <dl class="parameters">
+    <dt><code>factura</code> <a class="xref" href="SPFESDK.Modelo.Factura.html">Factura</a></dt>
+    <dd><p>Factura sobre la que se realiza la operación.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Modelo_RemesaFacturas_GetEnumerator_" data-uid="SPFESDK.Modelo.RemesaFacturas.GetEnumerator*"></a>
+
+  <h3 id="SPFESDK_Modelo_RemesaFacturas_GetEnumerator" data-uid="SPFESDK.Modelo.RemesaFacturas.GetEnumerator">
   GetEnumerator()
   
   </h3>
@@ -243,13 +310,13 @@ public sealed class ResultadosFactura : IEnumerable&lt;ResultadoFactura&gt;, IEn
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[ComVisible(false)]
-public IEnumerator&lt;ResultadoFactura&gt; GetEnumerator()</code></pre>
+public IEnumerator&lt;Factura&gt; GetEnumerator()</code></pre>
   </div>
 
 
   <h4 class="section">Devuelve</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerator-1">IEnumerator</a>&lt;<a class="xref" href="SPFESDK.ResultadoFactura.html">ResultadoFactura</a>&gt;</dt>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerator-1">IEnumerator</a>&lt;<a class="xref" href="SPFESDK.Modelo.Factura.html">Factura</a>&gt;</dt>
     <dd></dd>
   </dl>
 
@@ -263,9 +330,9 @@ public IEnumerator&lt;ResultadoFactura&gt; GetEnumerator()</code></pre>
 
 
 
-  <a id="SPFESDK_ResultadosFactura_Item_" data-uid="SPFESDK.ResultadosFactura.Item*"></a>
+  <a id="SPFESDK_Modelo_RemesaFacturas_Item_" data-uid="SPFESDK.Modelo.RemesaFacturas.Item*"></a>
 
-  <h3 id="SPFESDK_ResultadosFactura_Item_System_Int32_" data-uid="SPFESDK.ResultadosFactura.Item(System.Int32)">
+  <h3 id="SPFESDK_Modelo_RemesaFacturas_Item_System_Int32_" data-uid="SPFESDK.Modelo.RemesaFacturas.Item(System.Int32)">
   Item(int)
   
   </h3>
@@ -275,7 +342,7 @@ public IEnumerator&lt;ResultadoFactura&gt; GetEnumerator()</code></pre>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ResultadoFactura Item(int posicion)</code></pre>
+    <pre><code class="lang-csharp hljs">public Factura Item(int posicion)</code></pre>
   </div>
 
   <h4 class="section">Par&#225;metros</h4>
@@ -287,7 +354,7 @@ public IEnumerator&lt;ResultadoFactura&gt; GetEnumerator()</code></pre>
 
   <h4 class="section">Devuelve</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="SPFESDK.ResultadoFactura.html">ResultadoFactura</a></dt>
+    <dt><a class="xref" href="SPFESDK.Modelo.Factura.html">Factura</a></dt>
     <dd></dd>
   </dl>
 

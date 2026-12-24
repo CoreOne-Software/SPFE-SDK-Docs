@@ -74,13 +74,13 @@
 <h1 id="spfe-sdk--manual-de-integración">SPFE SDK · Manual de integración</h1>
 
 <p><strong>CoreOne · Documentación técnica de uso de la librería</strong></p>
-<p>Versión del SDK: <strong>0.5.0</strong> · Manual consolidado el 21 de diciembre de 2026</p>
-<p>SPFESDK permite preparar facturas UBL 2.5, validarlas en la aplicación y comunicarlas a la Solución Pública de Facturación Electrónica. Esta guía sigue una factura de dos líneas desde su creación hasta la interpretación de la respuesta.</p>
-<p><strong>Ámbito de la versión</strong>. La simulación local permite ensayar la remisión sin certificado. PRE requiere credenciales y datos autorizados. La versión 0.5.0 bloquea la conexión a producción. Los ejemplos de PRE ilustran la API y están pendientes de contraste con el servicio.</p>
+<p>Versión del SDK: <strong>0.5.0</strong> · Manual consolidado el 22 de diciembre de 2026</p>
+<p>SPFESDK es una librería para fabricantes de software de facturación y gestión empresarial. Facilita el cumplimiento de los requisitos técnicos de la Solución Pública de Facturación Electrónica (SPFE) de la AEAT, desde la generación de la factura electrónica B2B hasta la comunicación de sus estados y pagos.</p>
+<p><strong>Ámbito de la versión 0.5.0</strong>. El ejemplo local simula la remisión sin red ni certificado. Para probar contra la AEAT, el ejecutor <code>--pre</code> permite validar y remitir facturas con certificado electrónico o sello y datos autorizados. La conexión a producción está bloqueada. El <a href="#5-conexi%C3%B3n-a-pre-y-certificados">capítulo 5</a> detalla las URL, las pruebas y los requisitos para pasar a producción. La integración con credenciales reales está pendiente de verificación.</p>
 <h2 id="índice-de-contenidos">Índice de contenidos</h2>
-<p><a href="#1-elecci%C3%B3n-del-componente">1. Elección del componente</a><br>
+<p><a href="#1-introducci%C3%B3n">1. Introducción</a> · <a href="#calendario-de-implantaci%C3%B3n">Calendario</a> · <a href="#cu%C3%A1ndo-hay-que-enviar">Plazos de envío</a> · <a href="#fuentes-oficiales">Fuentes oficiales</a> · <a href="#instalaci%C3%B3n-en-net">Instalación</a><br>
 <a href="#2-primera-remisi%C3%B3n-sin-conexi%C3%B3n">2. Primera remisión sin conexión</a><br>
-<a href="#3-construcci%C3%B3n-de-la-factura">3. Construcción de la factura</a><br>
+<a href="#3-construcci%C3%B3n-de-la-factura">3. Construcción de la factura</a> · <a href="#cat%C3%A1logos-tipados">Catálogos tipados</a><br>
 <a href="#4-xml-existente-y-validaci%C3%B3n">4. XML existente y validación</a><br>
 <a href="#5-conexi%C3%B3n-a-pre-y-certificados">5. Conexión a PRE y certificados</a><br>
 <a href="#6-remisi%C3%B3n-y-conciliaci%C3%B3n">6. Remisión y conciliación</a><br>
@@ -88,11 +88,146 @@
 <a href="#8-eventos-comerciales-y-de-pago">8. Eventos comerciales y de pago</a><br>
 <a href="#9-correcciones-y-bajas">9. Correcciones y bajas</a><br>
 <a href="#10-vb6-y-visual-foxpro">10. VB6 y Visual FoxPro</a><br>
-<a href="#11-integraci%C3%B3n-con-verifactu">11. Integración con VERI*FACTU</a><br>
+<a href="#11-integraci%C3%B3n-con-verifactu">11. Integración con VERI*FACTU</a> · <a href="#cuadros-de-equivalencias">Cuadros de equivalencias</a><br>
 <a href="#12-diagn%C3%B3stico-y-control-de-versi%C3%B3n">12. Diagnóstico y control de versión</a><br>
 <a href="#13-gu%C3%ADa-de-clases">13. Guía de clases</a><br>
 <a href="#14-historial-de-cambios">14. Historial de cambios</a></p>
-<h2 id="1-elección-del-componente">1. Elección del componente</h2>
+<h2 id="1-introducción">1. Introducción</h2>
+<h3 id="alcance-de-la-librería">Alcance de la librería</h3>
+<p>SPFE-SDK permite a los fabricantes de software incorporar a sus aplicaciones los servicios de la SPFE sin tener que implementar desde cero la generación de XML, la validación de documentos ni el protocolo de comunicación con la AEAT. La aplicación conserva su modelo de facturación y determina qué operaciones están sujetas, cuándo se deben comunicar y cómo se incorporan las respuestas a sus procesos de gestión. Trabajar con el modelo propio permite abstraernos de la semántica específica de UBL y además consolidar enumeradores propios en lugar de utilizar campos de texto para determinadas claves (tal y como está establecido en UBL) con la evidente ventaja de usar tipos fuertemente tipados en desarrollo.</p>
+<p>La librería ofrece una API para .NET y una interfaz COM para aplicaciones de 32 bits. Se puede partir de los datos del ERP mediante <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Factura.html">Factura</a>, trabajar directamente en .NET con el contrato completo <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.Invoice.html">Invoice</a> o incorporar un XML generado por la propia aplicación.</p>
+<h3 id="formato-de-factura-y-validación-local">Formato de factura y validación local</h3>
+<p>El SDK genera facturas en <strong>OASIS UBL 2.5</strong>. El dialecto utilizado por la SPFE corresponde al <strong>perfil B2B de la AEAT</strong>, con la personalización <strong>SPFE 1.0.0</strong> que extiende el modelo semántico EN 16931:2026. Al crear una factura nueva, se inicializan los dos identificadores que permiten reconocerlo en el XML.</p>
+<table>
+<thead>
+<tr>
+<th>Elemento de la factura</th>
+<th>Valor inicial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cbc:ProfileID</code> (BT-23, proceso de negocio)</td>
+<td><code>urn:aeat:names:specification:ubl:schema:profile:B2B</code></td>
+</tr>
+<tr>
+<td><code>cbc:CustomizationID</code> (BT-24, especificación)</td>
+<td><code>urn:cen.eu:en16931:2026#conformant#urn:aeat.es:spfe:1.0.0:extended</code></td>
+</tr>
+</tbody>
+</table>
+<p>La validación local permite detectar errores antes de abrir una conexión con la AEAT. Conviene distinguir dos niveles:</p>
+<ul>
+<li><strong>Estructura XML y esquemas XSD.</strong> <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.ValidadorSpfe.html">ValidadorSpfe</a> comprueba que el XML esté bien formado y que se ajuste a los esquemas UBL 2.5 integrados en la DLL. Se validan los documentos <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.Invoice.html">Invoice</a>, <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.ApplicationResponse.html">ApplicationResponse</a> y <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.DocumentStatus.html">DocumentStatus</a> sin descargar esquemas en tiempo de ejecución.</li>
+<li><strong>Perfil y reglas de negocio.</strong> En las facturas se comprueban, entre otros aspectos, los identificadores del perfil, los códigos admitidos y la coherencia de bases, cuotas y totales. En las solicitudes <code>ApplicationResponse</code> se aplican reglas específicas de la operación. La cobertura se limita a las reglas implementadas en esta versión.</li>
+</ul>
+<p>Por ejemplo, un <code>ProfileID</code> de otro circuito B2B puede ser válido para el XSD de UBL y, aun así, incumplir el perfil de la SPFE. Los diagnósticos permiten localizar el error por capa, código y ruta XML. El <a href="#4-xml-existente-y-validaci%C3%B3n">capítulo 4</a> detalla cómo validar documentos existentes y cómo interpretar el resultado.</p>
+<h3 id="comunicación-con-la-spfe">Comunicación con la SPFE</h3>
+<p><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html">SPFEManager</a> gestiona el certificado de cliente, el intercambio de mensajes SOAP y la correlación de solicitudes y respuestas. La API permite remitir facturas, consultarlas y descargarlas, comunicar estados y tramitar bajas. La primera decisión de integración consiste en determinar qué documento corresponde enviar en cada circuito.</p>
+<table>
+<thead>
+<tr>
+<th>Circuito de emisión e intercambio</th>
+<th>Documento que recibe la SPFE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El emisor la genera en el formulario de la SPFE</td>
+<td>La SPFE ya tiene el original.</td>
+</tr>
+<tr>
+<td>El ERP o la plataforma usa la SPFE para interconectar</td>
+<td>El original UBL, con <code>EsCopia = false</code>.</td>
+</tr>
+<tr>
+<td>Se emite y se intercambia por una vía privada sin intervención de la SPFE</td>
+<td>Una copia fiel UBL, con <code>EsCopia = true</code>, simultánea a la emisión.</td>
+</tr>
+</tbody>
+</table>
+<p>La aplicación debe conservar la relación entre la factura, los intentos de envío y sus justificantes. Una misma remesa puede incluir documentos admitidos y rechazados. Por eso se debe procesar el resultado individual, incluso cuando la petición HTTP se haya completado correctamente. La admisión técnica por la AEAT y la aceptación comercial por el destinatario son hechos independientes.</p>
+<h3 id="relación-con-verifactu">Relación con VERI*FACTU</h3>
+<p>En la modalidad VERI*FACTU se remiten a la AEAT registros fiscales de alta y anulación. Cada registro lleva su huella y, salvo el primero, una referencia al anterior con parte de su huella. En la SPFE <strong>no hay que calcular una huella de encadenamiento ni buscar la factura anterior</strong> para preparar la siguiente. El código único combina datos de la propia factura (NIF del emisor, serie y número, fecha de expedición). Esta identificación es independiente de los requisitos de autenticidad e integridad y de la firma avanzada exigida en plataformas privadas.</p>
+<p>El subproyecto <code>SPFESDK.Verifactu</code> proporciona un <strong>adaptador opcional</strong> para aplicaciones que ya generan registros de alta con VerifactuSDK. <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Verifactu.AdaptadorVerifactu.html">AdaptadorVerifactu</a> permite reutilizar los datos fiscales del alta y contrastarlos con la información comercial del ERP. El registro fiscal carece del detalle necesario para reconstruir la factura completa. Se deben aportar, entre otros datos, las líneas de la operación. El <a href="#11-integraci%C3%B3n-con-verifactu">capítulo 11</a> muestra la conversión y el tratamiento de incidencias.</p>
+<p>Si ambos documentos se generan a partir de un modelo de datos común, puede resultar más sencillo mantener dos flujos independientes, cada uno con sus plazos, respuestas y reintentos. Así se evita condicionar el envío de la factura a la recepción del acuse fiscal. Una futura incorporación de funciones de VERI*FACTU a la SPFE podría reducir la necesidad del adaptador. La normativa actual mantiene obligaciones diferenciadas cuando ambos regímenes son aplicables.</p>
+<h3 id="calendario-de-implantación">Calendario de implantación</h3>
+<p>En las operaciones B2B sujetas en España, el calendario se determina por separado para cada participante. El umbral se calcula por <strong>volumen de operaciones a efectos del IVA del año natural inmediato anterior</strong>. A partir de 8 millones de euros se aplica la fila que corresponda según la forma jurídica.</p>
+<table>
+<thead>
+<tr>
+<th>Empresario o profesional</th>
+<th>Emitir y recibir factura electrónica</th>
+<th>Comunicar estados y pagos como destinatario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Más de 8 M€</td>
+<td>6 oct 2027</td>
+<td>6 oct 2027</td>
+</tr>
+<tr>
+<td>Hasta 8 M€, salvo el grupo siguiente</td>
+<td>6 oct 2028</td>
+<td>6 oct 2028</td>
+</tr>
+<tr>
+<td>Personas físicas y entidades en atribución de rentas hasta 8 M€</td>
+<td>6 oct 2028</td>
+<td><strong>6 oct 2029</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Por ejemplo, una sociedad con 10 M€ de operaciones en 2026 necesita tener preparado también el circuito de compras en octubre de 2027. Un autónomo por debajo del umbral puede implantar la recepción en 2028 y completar la comunicación de estados un año después.</p>
+<p>Durante los primeros doce meses, los emisores del primer tramo deben facilitar además un PDF legible al destinatario, salvo aceptación voluntaria y expresa del formato original. El PDF se envía por separado, sin incrustarlo en el UBL. Las obligaciones específicas de los operadores de plataformas privadas comienzan el 6 de octubre de 2027.</p>
+<p><strong>Sistemas informáticos de facturación (SIF).</strong> Los usuarios sujetos a su reglamento deben tener el sistema adaptado <strong>antes del 6 de octubre de 2028</strong>. Este plazo es propio del reglamento SIF y no obliga a todos a elegir la modalidad VERI*FACTU. Los productores y comercializadores tienen su propio plazo. Conviene comprobar por separado el ámbito de cada norma, especialmente en las integraciones con el SII.</p>
+<h3 id="cuándo-hay-que-enviar">Cuándo hay que enviar</h3>
+<ul>
+<li><strong><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Factura.html">Factura</a> al cliente.</strong> Como regla general entre empresarios y profesionales, la remisión debe hacerse antes del día 16 del mes siguiente al devengo del impuesto. Para el criterio de caja se toma el mes de la operación y para las rectificativas el de su expedición. Se debe tener en cuenta también el plazo de expedición del artículo 11 del Reglamento de facturación.</li>
+<li><strong>Copia fiel a la SPFE.</strong> El artículo 4 de la Orden exige simultaneidad y no establece un margen ordinario de minutos u horas para acumular copias. Por tanto, el envío debe iniciarse al emitir la factura, sin diferirlo a un proceso de cierre diario.</li>
+<li><strong>Caída de la SPFE.</strong> Si un fallo imputable a la propia SPFE impide utilizarla durante <strong>más de 24 horas</strong>, los artículos 5.7 y 8.4 de la Orden permiten enviar facturas, copias, estados y pagos en los <strong>cuatro días hábiles siguientes a la resolución</strong>. Una avería local del ERP no da derecho a esa prórroga.</li>
+<li><strong>Reintentos.</strong> Conviene registrar la hora del intento, el XML y la respuesta. Si se corta la conexión y se desconoce el resultado, se debe consultar antes de repetir. La capacidad de una remesa (hasta 100 facturas en esta versión) y la espera entre consultas del <a href="#7-consulta-y-descarga">capítulo 7</a> son límites técnicos. Ninguno amplía el plazo de envío.</li>
+</ul>
+<h3 id="quién-comunica-el-pago">Quién comunica el pago</h3>
+<table>
+<thead>
+<tr>
+<th>De quién a quién</th>
+<th>Qué se comunica</th>
+<th>Plazo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comprador → proveedor, en el intercambio privado (art. 10 del RD 238/2026)</td>
+<td>Aceptación o rechazo comercial y pago completo, con sus fechas</td>
+<td>Hasta cuatro días desde cada hecho.</td>
+</tr>
+<tr>
+<td>Comprador → SPFE, incluso si se usó una plataforma privada (art. 12)</td>
+<td>Rechazo o pago efectivo completo. El aviso de pago incluye la fecha efectiva y el vencimiento.</td>
+<td>Hasta cuatro días desde el pago completo. El art. 12.3 no fija ese mismo plazo para el rechazo. Conviene comunicarlo en cuanto se produzca.</td>
+</tr>
+<tr>
+<td>Proveedor → SPFE</td>
+<td>Cobro, impago o discrepancias de fechas</td>
+<td>Comunicación voluntaria.</td>
+</tr>
+</tbody>
+</table>
+<p>En ambos cómputos se cuentan días naturales, excluyendo sábados, domingos y festivos nacionales. Si el pago se completa un jueves y no hay festivos nacionales, cuentan viernes, lunes, martes y miércoles. El plazo arranca con el pago, aunque el vencimiento fuese anterior.</p>
+<p>Cuando el intercambio se realiza por la SPFE se aplica exclusivamente el artículo 12 para los estados. Sin rechazo ni rectificativa posterior se presume la aceptación. Si la factura o su copia ya recoge un pago anterior o simultáneo a la expedición y coincidente con la operación o el devengo, el artículo 7.4 de la Orden da por cumplida la comunicación de pago, salvo comunicación expresa del destinatario.</p>
+<h3 id="fuentes-oficiales">Fuentes oficiales</h3>
+<ul>
+<li>La AEAT publica el <a href="https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/calendario-implantacion.html">calendario B2B</a>, la <a href="https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/informacion-tecnica.html">documentación técnica, WSDL y acceso a pruebas</a> y la <a href="https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/nota-informativa-ampliacion-plazo-adaptacion-facturacion.html">nota sobre adaptación de los SIF</a>.</li>
+<li><a href="https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/preguntas-frecuentes.html">Preguntas frecuentes (FAQ)</a>.</li>
+<li><a href="https://preportal.aeat.es/PRE-Exteriores/Inicio/_menu_/SPFE___Solucion_Publica_de_Facturacion_Electronica/SPFE___Solucion_Publica_de_Facturacion_Electronica.html">Portal de pruebas externas de la AEAT</a> permite hacer pruebas desde el navegador.</li>
+<li>La <a href="https://www.boe.es/eli/es/l/2022/09/28/18/con">Ley 18/2022, art. 12</a> introduce la obligación B2B. El <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7295">Real Decreto 238/2026</a> concreta el ámbito y excepciones (arts. 3 y 4), los estados (arts. 10 a 12) y el calendario (transitorias segunda y tercera y final cuarta).</li>
+<li>La <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20587">Orden HAC/1028/2026</a> detalla originales, copias, identificación y pagos (arts. 3 a 8 y anexos I y II). El <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696">Reglamento de facturación</a> regula la expedición y remisión (arts. 11 y 18).</li>
+<li>El <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-24840">Real Decreto 1007/2023</a> regula los registros, su huella y la modalidad VERI*FACTU (arts. 9 a 12 y 15 a 16). El <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24701">Real Decreto-ley 43/2026, disposición final primera</a> actualiza el plazo de adaptación.</li>
+</ul>
+<h3 id="elección-del-componente">Elección del componente</h3>
 <table>
 <thead>
 <tr>
@@ -105,43 +240,60 @@
 <tr>
 <td>.NET 8 o .NET Framework 4.7.2</td>
 <td>SPFESDK 0.5.0</td>
-<td>SPFEManager</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html">SPFEManager</a></td>
 </tr>
 <tr>
 <td>Integración con XML UBL existente</td>
 <td>SPFESDK 0.5.0</td>
-<td>UblXml</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.UblXml.html">UblXml</a></td>
 </tr>
 <tr>
 <td>VB6 o Visual FoxPro de 32 bits</td>
 <td>DLL net472 y TLB 1.0</td>
-<td>SPFESDK.SPFEManager</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html">SPFESDK.SPFEManager</a></td>
 </tr>
 <tr>
 <td>Aplicación que ya genera altas VERI*FACTU</td>
 <td>SPFESDK.Verifactu 0.5.0</td>
-<td>AdaptadorVerifactu</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Verifactu.AdaptadorVerifactu.html">AdaptadorVerifactu</a></td>
 </tr>
 </tbody>
 </table>
 <h3 id="instalación-en-net">Instalación en .NET</h3>
-<p>Configure en NuGet el origen que le haya facilitado el distribuidor. Desde el directorio del proyecto consumidor ejecute el primer comando. Añada el segundo solo si necesita convertir registros de alta.</p>
-<pre><code class="lang-powershell">dotnet add package SPFESDK --version 0.5.0
-dotnet add package SPFESDK.Verifactu --version 0.5.0
+<p>Descargar el ZIP de la versión desde SharePoint y descomprimirlo en una carpeta estable. El proyecto puede utilizar los paquetes NuGet incluidos o hacer referencia directamente a las DLL del destino correspondiente.</p>
+<h4 id="instalar-los-paquetes-nuget">Instalar los paquetes NuGet</h4>
+<p>Cada <code>.nupkg</code> contiene las DLL para .NET 8 y .NET Framework 4.7.2. NuGet selecciona los archivos según el destino del proyecto y restaura las dependencias declaradas desde los orígenes configurados. El adaptador declara, además de SPFESDK, VerifactuSDK 1.4.1 y SIFCommon 1.1.0. La distribución NuGet sin conexión incluye estos paquetes y sus dependencias transitivas.</p>
+<ol>
+<li>Descomprimir la distribución NuGet y conservar junta su carpeta <code>paquetes</code>.</li>
+<li>En Visual Studio, abrir <strong>Herramientas → Opciones → Administrador de paquetes NuGet → Orígenes de paquetes</strong> y añadir esa carpeta como origen local.</li>
+<li>En el proyecto, abrir <strong>Administrar paquetes NuGet</strong> y seleccionar el origen local. Instalar <code>SPFESDK</code> 0.5.0. Si se necesita el adaptador, instalar <code>SPFESDK.Verifactu</code> 0.5.0, que declara su dependencia de <code>SPFESDK</code>.</li>
+</ol>
+<p>Como alternativa, para un proyecto con <code>PackageReference</code>, se puede declarar el paquete en el <code>.csproj</code>.</p>
+<pre><code class="lang-xml">&lt;ItemGroup&gt;
+  &lt;PackageReference Include=&quot;SPFESDK&quot; Version=&quot;0.5.0&quot; /&gt;
+&lt;/ItemGroup&gt;
 </code></pre>
-<p>Si trabaja con una distribución local del SDK, puede crear el paquete desde la raíz de la solución y añadirlo al proyecto consumidor:</p>
-<pre><code class="lang-powershell">dotnet pack src/SPFESDK/SPFESDK.csproj -c Release -o artifacts/nuget
-dotnet add C:/MiERP/MiERP.csproj package SPFESDK --version 0.5.0 --source ./artifacts/nuget
+<p>Para usar el adaptador, sustituir la referencia por <code>&lt;PackageReference Include=&quot;SPFESDK.Verifactu&quot; Version=&quot;0.5.0&quot; /&gt;</code>. Restaurar el proyecto después de configurar los orígenes. Una carpeta con DLL no actúa como origen NuGet. La carpeta de origen debe contener los archivos <code>.nupkg</code>.</p>
+<p>El fichero <code>LEEME.md</code> de la distribución describe también la instalación desde la línea de comandos. Para verificar o actualizar dependencias posteriormente es necesario consultar los orígenes y avisos correspondientes.</p>
+<h4 id="referenciar-las-dll">Referenciar las DLL</h4>
+<p>En Visual Studio, abrir <strong>Agregar referencia → Examinar</strong> y seleccionar <code>SPFESDK.dll</code> de la carpeta correspondiente al destino del proyecto (<code>net8.0</code> o <code>net472</code>). Para el adaptador, añadir las referencias necesarias a <code>SPFESDK.Verifactu.dll</code>, VerifactuSDK y SIFCommon. Al utilizar DLL directamente, gestionar sus dependencias, incluidas las nativas, y comprobar que estén disponibles en la salida de la aplicación. La referencia a una DLL no activa la restauración de sus paquetes NuGet.</p>
+<p>Por ejemplo, si <code>SPFESDK.dll</code> de .NET 8 se encuentra en <code>lib/spfe/net8.0</code> junto al archivo del proyecto, se puede declarar la referencia dentro de <code>&lt;Project&gt;</code> en el <code>.csproj</code>.</p>
+<pre><code class="lang-xml">&lt;ItemGroup&gt;
+  &lt;Reference Include=&quot;SPFESDK&quot;&gt;
+    &lt;HintPath&gt;lib/spfe/net8.0/SPFESDK.dll&lt;/HintPath&gt;
+    &lt;Private&gt;true&lt;/Private&gt;
+  &lt;/Reference&gt;
+&lt;/ItemGroup&gt;
 </code></pre>
-<p>El adaptador requiere VerifactuSDK 1.4.1 y SIFCommon 1.1.0. El núcleo funciona de forma independiente. En C# use <code>using SPFESDK;</code> y delimite la vida del gestor con <code>using</code>. En COM llame a <code>Cerrar</code> al terminar.</p>
-<h3 id="tres-objetos-que-conviene-distinguir">Tres objetos que conviene distinguir</h3>
-<p><strong>Factura</strong> ofrece propiedades sencillas para el programa de gestión. <strong>Invoice</strong> es el contrato UBL completo. En .NET, <code>factura.Documento</code> da acceso al mismo documento, por lo que cambiarlo afecta a la factura que se va a serializar.</p>
-<p><strong>ResultadoOperacion</strong> describe una llamada. Cada <strong>ResultadoFactura</strong> describe un documento concreto. Registre ambos niveles incluso si envía una única factura.</p>
+<p>En C# se importan <code>SPFESDK</code>, <code>SPFESDK.Modelo</code> y <code>SPFESDK.Modelo.Catalogos</code> y se delimita la vida del gestor con <code>using</code>. La instalación para COM se describe en el <a href="#10-vb6-y-visual-foxpro">capítulo 10</a>.</p>
+<h3 id="la-factura-y-los-resultados">La factura y los resultados</h3>
+<p><strong><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Factura.html">Factura</a></strong> ofrece propiedades sencillas para el programa de gestión. <strong><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.Invoice.html">Invoice</a></strong> es el contrato UBL completo. En .NET, <code>factura.Documento</code> da acceso al mismo documento, por lo que cambiarlo afecta a la factura que se va a serializar.</p>
+<p><strong><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ResultadoOperacion.html">ResultadoOperacion</a></strong> describe una llamada. Cada <strong><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ResultadoFactura.html">ResultadoFactura</a></strong> describe un documento concreto. Conviene registrar ambos niveles incluso cuando se envía una única factura.</p>
 <h2 id="2-primera-remisión-sin-conexión">2. Primera remisión sin conexión</h2>
-<p>El ejemplo C# de la distribución usa la factura ficticia TEST-001. Si dispone de la solución, ejecute desde su raíz el ejemplo completo con su respuesta de prueba.</p>
+<p>El ejemplo C# del repositorio usa la factura ficticia TEST-001. El ejemplo completo se puede ejecutar desde la raíz de la solución con la respuesta de prueba incluida.</p>
 <pre><code class="lang-powershell">dotnet run --project ejemplos/DotNet/SPFESDK.Ejemplo.csproj -c Release -f net8.0
 </code></pre>
-<p>Si integra el paquete en su propio proyecto, use una aplicación de consola .NET 8. Guarde la siguiente respuesta ficticia como <code>remision-aceptada.xml</code> junto al ejecutable. En el repositorio del SDK también está en <code>tests/SPFESDK.Pruebas/escenarios/respuestas/remision-aceptada.xml</code>. Los dos bloques de C# de los apartados siguientes forman un único <code>Program.cs</code>.</p>
+<p>Para reproducir el ejemplo con las DLL del ZIP se necesita una aplicación de consola .NET 8. Se debe guardar la siguiente respuesta ficticia como <code>remision-aceptada.xml</code> junto al ejecutable. En el repositorio del SDK también está en <code>tests/SPFESDK.Pruebas/escenarios/respuestas/remision-aceptada.xml</code>. Los dos bloques de C# de los apartados siguientes forman un único <code>Program.cs</code>.</p>
 <pre><code class="lang-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
 &lt;DocumentStatus xmlns=&quot;urn:oasis:names:specification:ubl:schema:xsd:DocumentStatus-2&quot;
                 xmlns:cac=&quot;urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2&quot;
@@ -173,6 +325,8 @@ dotnet add C:/MiERP/MiERP.csproj package SPFESDK --version 0.5.0 --source ./arti
 <pre><code class="lang-csharp">using System;
 using System.IO;
 using SPFESDK;
+using SPFESDK.Modelo;
+using SPFESDK.Modelo.Catalogos;
 
 using var m = new SPFEManager();
 m.ConfigurarSimulacionRemision(File.ReadAllText(
@@ -183,7 +337,7 @@ var f = m.CrearFactura();
 f.SerieNumero = &quot;TEST-001&quot;;
 f.Expedicion = &quot;2027-10-07&quot;;
 f.Vencimiento = &quot;2027-11-06&quot;;
-f.Tipo = &quot;380&quot;;
+f.Tipo = TipoFacturaSPFE.Ordinaria;
 f.Moneda = &quot;EUR&quot;;
 f.EsCopia = false;
 f.Emisor = Parte(&quot;B00000000&quot;, &quot;Suministros de Prueba Uno SL&quot;,
@@ -201,12 +355,19 @@ ParteFactura Parte(string nif, string nombre, string calle,
 };
 
 LineaFactura Linea(string id, string nombre, string uds,
-    string precio) =&gt; new LineaFactura {
-    Id = id, Nombre = nombre, Cantidad = uds, Unidad = &quot;EA&quot;,
-    Precio = precio, Impuesto = &quot;IVA&quot;, Regimen = &quot;01&quot;,
-    Categoria = &quot;S&quot;, Porcentaje = &quot;21&quot;
-};
+    string precio)
+{
+    var linea = new LineaFactura {
+        Id = id, Nombre = nombre, Cantidad = uds, Unidad = &quot;EA&quot;,
+        Precio = precio, Porcentaje = &quot;21&quot;
+    };
+    linea.Impuesto = TipoImpuesto.IVA;
+    linea.Regimen = ClaveRegimen.General;
+    linea.Categoria = CategoriaFiscal.Sujeta;
+    return linea;
+}
 </code></pre>
+<p><strong>API</strong> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html">SPFEManager</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ConfigurarSimulacionRemision_System_String_">ConfigurarSimulacionRemision</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_CrearFactura">CrearFactura</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Factura.html">Factura</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ParteFactura.html">ParteFactura</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.LineaFactura.html">LineaFactura</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.LineasFactura.html#SPFESDK_Modelo_LineasFactura_Add_SPFESDK_Modelo_LineaFactura_">LineasFactura.Add</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Factura.html#SPFESDK_Modelo_Factura_CalcularTotalesLineasSimples">Factura.CalcularTotalesLineasSimples</a></p>
 <h3 id="validar-y-leer-la-respuesta">Validar y leer la respuesta</h3>
 <pre><code class="lang-csharp">var xml = m.EscribirFacturaXml(f);
 var leida = m.LeerFacturaXml(xml);
@@ -225,9 +386,176 @@ foreach (var x in r.Resultados)
 if (r.RequiereConciliacion || r.Resultados.Count != 1) return 2;
 return r.Resultados.Item(1).Admision == &quot;ACEPTADA&quot; ? 0 : 3;
 </code></pre>
-<p>Compruebe los importes antes de probar la comunicación. Los dos cuadernos suman 20,00 EUR y la carpeta añade 5,00 EUR. Para una base de 25,00 EUR al 21 %, la cuota es 5,25 EUR y el pagadero asciende a 30,25 EUR. La respuesta simulada debe dar una admisión ACEPTADA para TEST-001.</p>
+<p><strong>API</strong> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_EscribirFacturaXml_SPFESDK_Modelo_Factura_">EscribirFacturaXml</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_LeerFacturaXml_System_String_">LeerFacturaXml</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ValidarFactura_SPFESDK_Modelo_Factura_">ValidarFactura</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.ResultadoValidacion.html">ResultadoValidacion</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.DiagnosticoValidacion.html">DiagnosticoValidacion</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_CrearRemesa">CrearRemesa</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.RemesaFacturas.html#SPFESDK_Modelo_RemesaFacturas_Add_SPFESDK_Modelo_Factura_">RemesaFacturas.Add</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_RemitirFacturasAsync_SPFESDK_Modelo_RemesaFacturas_System_Threading_CancellationToken_">RemitirFacturasAsync</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ResultadoOperacion.html">ResultadoOperacion</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ResultadosFactura.html#SPFESDK_Modelo_ResultadosFactura_Item_System_Int32_">ResultadosFactura.Item</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ResultadoFactura.html">ResultadoFactura</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.IdentidadFactura.html">IdentidadFactura</a></p>
+<p>Los importes esperados permiten comprobar el cálculo antes de probar la comunicación. Para una base de 25,00 EUR al 21 %, la cuota es 5,25 EUR y el pagadero asciende a 30,25 EUR. La respuesta simulada debe dar una admisión ACEPTADA para TEST-001.</p>
 <p>Los códigos de salida pertenecen al ejemplo. El 1 detiene el proceso en la validación, el 2 pide revisar la respuesta y el 3 indica que el resultado individual no acredita aceptación. El 0 confirma que se ha procesado la respuesta ficticia.</p>
 <h2 id="3-construcción-de-la-factura">3. Construcción de la factura</h2>
+<h3 id="catálogos-tipados">Catálogos tipados</h3>
+<p>En .NET, importar <code>SPFESDK</code> para el gestor, <code>SPFESDK.Modelo</code> para el modelo y <code>SPFESDK.Modelo.Catalogos</code> para sus enumerados. Asignar los enumerados directamente a las propiedades. El SDK convierte cada valor a su literal XML al construir el documento. Los contratos UBL originales siguen accesibles desde <code>Factura.Documento</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Tipo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Factura.Tipo</code>, <code>ReferenciaSolicitud.TipoFactura</code></td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.TipoFacturaSPFE.html"><code>TipoFacturaSPFE</code></a></td>
+</tr>
+<tr>
+<td><code>LineaFactura.Impuesto</code></td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.TipoImpuesto.html"><code>TipoImpuesto</code></a></td>
+</tr>
+<tr>
+<td><code>LineaFactura.Regimen</code></td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.ClaveRegimen.html"><code>ClaveRegimen</code></a></td>
+</tr>
+<tr>
+<td><code>LineaFactura.Categoria</code></td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.CategoriaFiscal.html"><code>CategoriaFiscal</code></a></td>
+</tr>
+<tr>
+<td><code>ReferenciaSolicitud.CodigoEvento</code></td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.EventoFactura.html"><code>EventoFactura</code></a></td>
+</tr>
+<tr>
+<td><code>ReferenciaSolicitud.CodigoMotivo</code></td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.MotivoRechazo.html"><code>MotivoRechazo</code></a></td>
+</tr>
+<tr>
+<td><code>ReferenciaSolicitud.IndicadorFacturaPago</code></td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.IndicadorPago.html"><code>IndicadorPago</code></a></td>
+</tr>
+</tbody>
+</table>
+<p><code>ClaveRegimen</code> reúne las claves de L3A, L3B y L3C. Asignar el impuesto y el régimen por separado, en cualquier orden. La validación comprueba la combinación completa. Por ejemplo, la clave <code>18</code> solo es válida con IGIC. La clave <code>08</code> se refiere a los otros impuestos territoriales y la <code>19</code> depende de si se aplica IGIC o IPSI. La fachada opera sobre la primera propiedad de régimen. Para una segunda clave se utiliza el contrato UBL completo.</p>
+<p><strong>Migración desde la versión preliminar</strong>. El gestor permanece en <code>SPFESDK</code>. El modelo se encuentra en <code>SPFESDK.Modelo</code> y sus enumerados y <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.CodigosSpfe.html">CodigosSpfe</a> en <code>SPFESDK.Modelo.Catalogos</code>. Sustituir las asignaciones de cadenas y los métodos auxiliares de asignación por las propiedades tipadas. Recompilar los consumidores y actualizar las referencias COM del <a href="#10-vb6-y-visual-foxpro">capítulo 10</a>. El valor <code>SinInformar</code> (0) representa la ausencia del campo y no tiene literal XML. Los campos obligatorios siguen siendo necesarios. Si el XML contiene un código desconocido, la lectura de la propiedad tipada lanza <code>FormatException</code>. Para diagnosticarlo sin perder el dato, consultar el literal en <code>Documento</code> y usar <code>IntentarLeer</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Lista o campo</th>
+<th>Enumerado .NET</th>
+<th>Literales XML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.TipoFacturaSPFE.html"><code>TipoFacturaSPFE</code></a></td>
+<td><code>380</code>, <code>384</code>, <code>388</code>, <code>389</code>, <code>471</code></td>
+</tr>
+<tr>
+<td>L2.A</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.CausaRectificacion.html"><code>CausaRectificacion</code></a></td>
+<td><code>R1</code>, <code>R2</code>, <code>R3</code>, <code>R4</code></td>
+</tr>
+<tr>
+<td>L2.B</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.ModalidadRectificacion.html"><code>ModalidadRectificacion</code></a></td>
+<td><code>I</code>, <code>S</code></td>
+</tr>
+<tr>
+<td>L2.C</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.ImporteRectificado.html"><code>ImporteRectificado</code></a></td>
+<td><code>Base</code>, <code>Cuota</code>, <code>CuotaRecargo</code></td>
+</tr>
+<tr>
+<td>L3A/L3B/L3C</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.TipoImpuesto.html"><code>TipoImpuesto</code></a></td>
+<td><code>IVA</code>, <code>IGIC</code>, <code>IPSI</code></td>
+</tr>
+<tr>
+<td>L3A</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.ClaveRegimen.html"><code>ClaveRegimen</code></a></td>
+<td><code>01</code>, <code>02</code>, <code>03</code>, <code>04</code>, <code>05</code>, <code>06</code>, <code>07</code>, <code>08</code>, <code>09</code>, <code>11</code>, <code>14</code>, <code>15</code></td>
+</tr>
+<tr>
+<td>L3B</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.ClaveRegimen.html"><code>ClaveRegimen</code></a></td>
+<td><code>01</code>, <code>02</code>, <code>03</code>, <code>04</code>, <code>05</code>, <code>06</code>, <code>07</code>, <code>08</code>, <code>09</code>, <code>11</code>, <code>14</code>, <code>15</code>, <code>17</code>, <code>18</code>, <code>19</code></td>
+</tr>
+<tr>
+<td>L3C</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.ClaveRegimen.html"><code>ClaveRegimen</code></a></td>
+<td><code>01</code>, <code>08</code>, <code>11</code>, <code>19</code>, <code>20</code></td>
+</tr>
+<tr>
+<td>L4</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.CategoriaFiscal.html"><code>CategoriaFiscal</code></a></td>
+<td><code>S</code>, <code>Z</code>, <code>E</code>, <code>AE</code>, <code>O</code>, <code>G</code>, <code>L</code>, <code>M</code>, <code>N</code>, <code>D</code>, <code>F</code></td>
+</tr>
+<tr>
+<td>L5</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.TipoRetencion.html"><code>TipoRetencion</code></a></td>
+<td><code>01</code>, <code>02</code>, <code>03</code>, <code>04</code>, <code>05</code>, <code>06</code>, <code>07</code>, <code>08</code>, <code>09</code>, <code>10</code>, <code>11</code></td>
+</tr>
+<tr>
+<td>L6</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.SituacionInmueble.html"><code>SituacionInmueble</code></a></td>
+<td><code>01</code>, <code>02</code>, <code>03</code>, <code>04</code></td>
+</tr>
+<tr>
+<td>L7</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.CargoMinoracion.html"><code>CargoMinoracion</code></a></td>
+<td><code>SUPL</code>, <code>MINO</code>, <code>RETE</code>, <code>IEDMT</code>, <code>OTROS</code></td>
+</tr>
+<tr>
+<td>L8</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.PropiedadLinea.html"><code>PropiedadLinea</code></a></td>
+<td><code>RCAT</code>, <code>REGI</code>, <code>INFO</code></td>
+</tr>
+<tr>
+<td>L9</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.ImpuestoCargo.html"><code>ImpuestoCargo</code></a></td>
+<td><code>IEH</code>, <code>IECE</code>, <code>IEPI</code>, <code>IEA</code>, <code>IET</code>, <code>IELC</code>, <code>IEE</code>, <code>IEC</code>, <code>IEP</code>, <code>IEDE</code>, <code>IMPTAS</code>, <code>RESTO</code></td>
+</tr>
+<tr>
+<td>L10</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.DocumentoJustificativo.html"><code>DocumentoJustificativo</code></a></td>
+<td><code>QR</code>, <code>AUT</code>, <code>RECT:TIPO</code>, <code>RECT:MODALIDAD</code>, <code>RECT:IMPORTES</code></td>
+</tr>
+<tr>
+<td>Anexo II, L1</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.MotivoRechazo.html"><code>MotivoRechazo</code></a></td>
+<td><code>01</code>, <code>02</code></td>
+</tr>
+<tr>
+<td>Anexo II, ResponseCode</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.EventoFactura.html"><code>EventoFactura</code></a></td>
+<td><code>PAYMENT</code>, <code>CANCELPAYMENT</code>, <code>REJECTION</code>, <code>CANCELREJECTION</code>, <code>SETTLEMENT</code>, <code>CANCELSETTLEMENT</code>, <code>DEFAULT</code>, <code>CANCELDEFAULT</code></td>
+</tr>
+<tr>
+<td>Anexo II, StatusReason</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.IndicadorPago.html"><code>IndicadorPago</code></a></td>
+<td><code>CorrectedInvoice</code>, <code>NegativeAmountInvoice</code></td>
+</tr>
+<tr>
+<td>Anexo II, AttributeID</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Catalogos.CondicionFecha.html"><code>CondicionFecha</code></a></td>
+<td><code>DueDate</code>, <code>ShipmentDate</code>, <code>ReceptionDate</code></td>
+</tr>
+</tbody>
+</table>
+<p>Las listas españolas proceden de los <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2026-20587#ai">anexos I y II</a>. Los códigos de moneda, país, unidad y otras listas internacionales referenciadas por UBL se siguen proporcionando como texto. Las reglas de compatibilidad entre campos se comprueban al validar la factura.</p>
+<h4 id="lectura-y-escritura-de-códigos">Lectura y escritura de códigos</h4>
+<p>Usar <code>Codigo()</code> para obtener el literal XML. <code>ToString()</code> devuelve el nombre de C# y convertir a entero puede eliminar ceros iniciales. Para L7, L8 y L10, <code>Identificador()</code> añade el prefijo URN que exige el campo UBL.</p>
+<pre><code class="lang-csharp">string clave = ClaveRegimen.General.Codigo();                       // &quot;01&quot;
+string causa = CausaRectificacion.Articulo80Tres.Codigo();       // &quot;R2&quot;
+string modalidad = ModalidadRectificacion.Diferencias.Codigo(); // &quot;I&quot;
+string id = DocumentoJustificativo.CausaRectificacion.Identificador();
+// urn:aeat:names:specification:schema:RECT:TIPO
+
+string literal = factura.Documento.InvoiceTypeCode?.Value;
+if (CodigosSpfe.IntentarLeer(literal, out TipoFacturaSPFE tipo))
+    Console.WriteLine(tipo);
+else
+    Console.WriteLine($&quot;Tipo ausente o desconocido: {literal}&quot;);
+
+ClaveRegimen[] clavesIva = CodigosSpfe.Regimenes(TipoImpuesto.IVA);
+</code></pre>
+<p><code>IntentarLeer</code> exige coincidencia exacta y conserva el dato original. Comprobar el resultado booleano antes de utilizar el parámetro de salida. <code>Codigo()</code> lanza <code>ArgumentOutOfRangeException</code> ante un valor sin correspondencia. Los códigos de documentos justificativos, retenciones, inmuebles y cargos se asignan a los campos correspondientes de <code>Factura.Documento</code>. Obtener un código no crea el grupo UBL que lo contiene.</p>
 <h3 id="formatos-y-valores-ausentes">Formatos y valores ausentes</h3>
 <table>
 <thead>
@@ -250,12 +578,12 @@ return r.Resultados.Item(1).Admision == &quot;ACEPTADA&quot; ? 0 : 3;
 </tr>
 <tr>
 <td>Régimen</td>
-<td>Conservar 01 como texto</td>
+<td><code>ClaveRegimen.General</code> en .NET y 1 en Automation para el código <code>01</code></td>
 <td>Literal del catálogo</td>
 </tr>
 <tr>
 <td>Repeticiones</td>
-<td>Add, Count e Item(1)</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.LineasFactura.html#SPFESDK_Modelo_LineasFactura_Add_SPFESDK_Modelo_LineaFactura_">Add</a>, Count e <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.LineasFactura.html#SPFESDK_Modelo_LineasFactura_Item_System_Int32_">Item</a>(1)</td>
 <td>Array desde índice 0</td>
 </tr>
 <tr>
@@ -265,10 +593,10 @@ return r.Resultados.Item(1).Admision == &quot;ACEPTADA&quot; ? 0 : 3;
 </tr>
 </tbody>
 </table>
-<p>En Automation, <code>Item(1)</code> obtiene el primer elemento. En un array del contrato UBL, el primero es <code>[0]</code>. Lea Count antes de acceder por posición.</p>
-<p>El indicador de copia admite tres situaciones. Asignar <code>EsCopia = false</code> informa expresamente un original. Asignar true identifica una copia. <code>OmitirIndicadorCopia()</code> retira el elemento. Consulte <code>TieneIndicadorCopia</code> para saber si llegó informado. La omisión puede incumplir el perfil aplicable.</p>
+<p>En Automation, <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ResultadosFactura.html#SPFESDK_Modelo_ResultadosFactura_Item_System_Int32_">ResultadosFactura.Item(1)</a> obtiene el primer resultado. En un array del contrato UBL, el primero es <code>[0]</code>. Conviene comprobar Count antes de acceder por posición.</p>
+<p>El indicador de copia admite tres situaciones. Asignar <code>EsCopia = false</code> informa expresamente un original. Asignar true identifica una copia. <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Factura.html#SPFESDK_Modelo_Factura_OmitirIndicadorCopia">OmitirIndicadorCopia</a>() retira el elemento. La propiedad <code>TieneIndicadorCopia</code> indica si el elemento estaba presente. La omisión puede incumplir el perfil aplicable.</p>
 <h3 id="cálculos-especiales">Cálculos especiales</h3>
-<p>Indique la moneda y añada líneas con cantidad y precio antes de llamar a <code>CalcularTotalesLineasSimples</code>. Si la operación requiere un cálculo específico, complete el contrato Invoice desde el sistema de facturación. Conserve los descuentos, cargos, bases y cuotas que justifican el pagadero. Después valide el XML resultante. Evite eliminar conceptos para que la factura pase por el cálculo sencillo.</p>
+<p>Antes del cálculo se indica la moneda y se añaden las líneas con cantidad y precio. A continuación se llama a <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Factura.html#SPFESDK_Modelo_Factura_CalcularTotalesLineasSimples">CalcularTotalesLineasSimples</a>. Si la operación requiere un cálculo específico, se completa el contrato <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.Invoice.html">Invoice</a> desde el sistema de facturación. Deben conservarse los descuentos, cargos, bases y cuotas que justifican el pagadero. La validación se realiza sobre el XML completo.</p>
 <h2 id="4-xml-existente-y-validación">4. XML existente y validación</h2>
 <h3 id="conservar-el-documento-recibido">Conservar el documento recibido</h3>
 <pre><code class="lang-csharp">using SPFESDK.Contracts;
@@ -279,7 +607,8 @@ var factura = new Factura(invoice);
 var diagnostico = m.ValidarFactura(invoice);
 byte[] salida = UblXml.WriteBytes(invoice, preserveOriginal: true);
 </code></pre>
-<p>Importe bytes cuando necesite conservar la representación original. Una conversión previa a texto puede perder información de codificación. Si el XML está firmado y se altera su proyección, vuelva a generar y firmar el documento en el circuito de origen e impórtelo de nuevo. La detección de una firma XML no acredita su validez. El certificado del gestor autentica la conexión TLS.</p>
+<p><strong>API</strong> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.Invoice.html">Invoice</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.UblXml.html#SPFESDK_Contracts_UblXml_ReadInvoice_System_Byte___">UblXml.ReadInvoice</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Factura.html#SPFESDK_Modelo_Factura__ctor_SPFESDK_Contracts_Invoice_">Factura(Invoice)</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ValidarFactura_SPFESDK_Contracts_Invoice_">ValidarFactura</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.UblXml.html#SPFESDK_Contracts_UblXml_WriteBytes_SPFESDK_Contracts_Invoice_System_Boolean_">UblXml.WriteBytes</a></p>
+<p>Para conservar la representación original, conviene importar el XML como una secuencia de bytes. Una conversión previa a texto puede perder información de codificación. Si el XML está firmado y se altera su proyección, se debe regenerar y firmar el documento en origen antes de volver a importarlo. La detección de una firma XML no acredita su validez. El certificado del gestor autentica la conexión TLS.</p>
 <h3 id="elegir-el-nivel-de-comprobación">Elegir el nivel de comprobación</h3>
 <table>
 <thead>
@@ -290,30 +619,86 @@ byte[] salida = UblXml.WriteBytes(invoice, preserveOriginal: true);
 </thead>
 <tbody>
 <tr>
-<td>ValidarFactura</td>
-<td>Comprobar Factura o Invoice antes de crear la remesa</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ValidarFactura_SPFESDK_Modelo_Factura_">ValidarFactura</a></td>
+<td>Comprobar <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Factura.html">Factura</a> o <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.Invoice.html">Invoice</a> antes de crear la remesa</td>
 </tr>
 <tr>
-<td>ValidarFacturaXml</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ValidarFacturaXml_System_String_">ValidarFacturaXml</a></td>
 <td>Diagnosticar el XML de factura que ya produce el ERP</td>
 </tr>
 <tr>
-<td>ValidarDocumentoXml</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ValidarDocumentoXml_System_String_">ValidarDocumentoXml</a></td>
 <td>Comprobar un documento XML en el ámbito admitido por el validador</td>
 </tr>
 <tr>
-<td>ValidadorSpfe.ValidarSolicitud</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.ValidadorSpfe.html">ValidadorSpfe</a>.<a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.ValidadorSpfe.html#SPFESDK_Validation_ValidadorSpfe_ValidarSolicitud_System_String_System_String_">ValidarSolicitud</a></td>
 <td>Contrastar una solicitud XML con su acción</td>
 </tr>
 <tr>
-<td>ValidarFacturaEnPre</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ValidarFacturaEnPre_SPFESDK_Modelo_Factura_">ValidarFacturaEnPre</a></td>
 <td>Pedir una validación remota con el gestor configurado para PRE</td>
 </tr>
 </tbody>
 </table>
-<p>Si <code>EsValida</code> es falso, agrupe los diagnósticos por Capa y Severidad. Utilice Codigo para clasificar el problema, Termino y RutaXml para localizar el campo y Mensaje para orientar la corrección. Corrija primero los errores de estructura y vuelva a validar antes de revisar los importes. La validación local cubre las reglas implementadas en esta versión. La admisión la determina el servicio.</p>
+<p>Si <code>EsValida</code> es falso, conviene agrupar los diagnósticos por <code>Capa</code> y <code>Severidad</code>. El campo <code>Codigo</code> identifica el problema, <code>Termino</code> y <code>RutaXml</code> permiten localizarlo y <code>Mensaje</code> describe la incidencia. Conviene corregir primero los errores de estructura y repetir la validación antes de revisar los importes. La admisión definitiva corresponde al servicio de la AEAT.</p>
 <h2 id="5-conexión-a-pre-y-certificados">5. Conexión a PRE y certificados</h2>
-<p>Cree otro gestor para las llamadas de red. Sustituya los parámetros por la identidad autorizada y la huella del certificado instalado. El ejemplo usa el almacén personal del usuario que ejecuta la aplicación.</p>
+<h3 id="entornos-y-direcciones">Entornos y direcciones</h3>
+<table>
+<thead>
+<tr>
+<th>Entorno</th>
+<th>Configuración del gestor</th>
+<th>Conexión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simulación local</td>
+<td><code>ConfigurarSimulacionRemision(...)</code></td>
+<td>Sin URL. El ejemplo de <code>ejemplos/DotNet</code> lee una respuesta local.</td>
+</tr>
+<tr>
+<td>PRE con certificado ordinario</td>
+<td><code>Entorno = &quot;PRE&quot;</code>, <code>CertificadoSello = false</code></td>
+<td><code>https://prewww1.aeat.es/wlpl/SPFE-FACT/ws/</code> (CertPort)</td>
+</tr>
+<tr>
+<td>PRE con sello</td>
+<td><code>Entorno = &quot;PRE&quot;</code>, <code>CertificadoSello = true</code></td>
+<td><code>https://prewww10.aeat.es/wlpl/SPFE-FACT/ws/</code> (SealPort)</td>
+</tr>
+<tr>
+<td>Producción</td>
+<td>Bloqueada en 0.5.0</td>
+<td>Sin URL de producción verificada en los WSDL incluidos en esta versión.</td>
+</tr>
+</tbody>
+</table>
+<p>El SDK completa la dirección base según la operación. Estas son las URL SOAP completas para las dos pruebas de este capítulo.</p>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Certificado ordinario</th>
+<th>Sello</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Validar sin remitir</td>
+<td><code>https://prewww1.aeat.es/wlpl/SPFE-FACT/ws/ValidationInvoiceSOAP</code></td>
+<td><code>https://prewww10.aeat.es/wlpl/SPFE-FACT/ws/ValidationInvoiceSOAP</code></td>
+</tr>
+<tr>
+<td>Remitir a PRE</td>
+<td><code>https://prewww1.aeat.es/wlpl/SPFE-FACT/ws/SendInvoiceSOAP</code></td>
+<td><code>https://prewww10.aeat.es/wlpl/SPFE-FACT/ws/SendInvoiceSOAP</code></td>
+</tr>
+</tbody>
+</table>
+<p>El <a href="https://preportal.aeat.es/PRE-Exteriores/Inicio/_menu_/SPFE___Solucion_Publica_de_Facturacion_Electronica/SPFE___Solucion_Publica_de_Facturacion_Electronica.html">portal de pruebas externas de la AEAT</a> permite hacer pruebas desde el navegador. Para las aplicaciones, las direcciones se obtienen de los puertos SOAP de los <a href="https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/informacion-tecnica/wsdl-servicios-web.html">WSDL</a>. El <a href="https://www.agenciatributaria.es/static_files/AEAT_Desarrolladores/EEDD/Facturacion-electronica/CatalogoServicios.pdf">catálogo de servicios</a> describe la autenticación. <strong>La validación remota solo existe en PRE</strong>.</p>
+<h3 id="configuración-en-c">Configuración en C#</h3>
+<p>Para las llamadas de red se utiliza un gestor independiente, configurado con la identidad autorizada y la huella del certificado instalado. El ejemplo usa el almacén personal del usuario que ejecuta la aplicación.</p>
 <pre><code class="lang-csharp">using var pre = new SPFEManager();
 pre.Entorno = &quot;PRE&quot;;
 pre.NifPresentador = nifAutorizado;
@@ -323,12 +708,36 @@ pre.TiempoEsperaSegundos = 100;
 var prueba = await pre.ValidarFacturaEnPreAsync(facturaDePruebas);
 Console.WriteLine($&quot;{prueba.EstadoHttp} {prueba.Codigo}&quot;);
 </code></pre>
-<p><strong>Certificado</strong>. Seleccione CertPort para certificado ordinario y SealPort para sello mediante CertificadoSello. Para el almacén del equipo indique true en equipoLocal. Si la aplicación corre como servicio, compruebe que su cuenta tiene acceso a la clave privada y que el certificado está vigente. Con PFX use <code>CargarCertificadoPfx(archivo, contrasena)</code>. Obtenga la contraseña del almacén de secretos de la aplicación.</p>
-<p><strong>Representación</strong>. NifPresentador identifica a quien presenta la petición. Para la reserva local de consultas por identificador con rol emisor, se usa el NIF de las referencias si todas corresponden al mismo emisor; si no puede deducirse, se usa el presentador. En las consultas por filtro se usa el NIF del filtro. El gestor reconoce Propia, Apoderamiento, ColaboracionSocial y Plataforma en Representacion. Para consultas por colaboración social admite el rol Emisor. Configure la modalidad que corresponda a la autorización efectiva.</p>
-<p><strong>Prueba previa</strong>. Utilice identidades y documentos autorizados para PRE. La fecha de referencia del ejemplo local solo se aplica en Simulado. Compruebe los diagnósticos de la operación remota antes de ensayar la remisión.</p>
+<p><strong>API</strong> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html">SPFEManager</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_CargarCertificadoAlmacen_System_String_System_Boolean_">CargarCertificadoAlmacen</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ValidarFacturaEnPreAsync_SPFESDK_Modelo_Factura_System_Threading_CancellationToken_">ValidarFacturaEnPreAsync</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ResultadoOperacion.html">ResultadoOperacion</a></p>
+<p><strong>Certificado</strong>. Se utiliza CertPort para certificado ordinario y SealPort para sello mediante CertificadoSello. Para el almacén del equipo se indica <code>equipoLocal = true</code>. Si la aplicación corre como servicio, se debe comprobar que la cuenta del servicio tiene acceso a la clave privada y que el certificado está vigente. Para un PFX se utiliza <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_CargarCertificadoPfx_System_String_System_String_">CargarCertificadoPfx(archivo, contrasena)</a>. La aplicación debe obtener la contraseña del almacén de secretos de la aplicación.</p>
+<p><strong>Representación</strong>. NifPresentador identifica a quien presenta la petición. Para la reserva local de consultas por identificador con rol emisor, se usa el NIF de las referencias si todas corresponden al mismo emisor. Si no puede deducirse, se usa el presentador. En las consultas por filtro se usa el NIF del filtro. El gestor reconoce Propia, Apoderamiento, ColaboracionSocial y Plataforma en Representacion. Para consultas por colaboración social admite el rol Emisor. La modalidad configurada debe corresponder a la autorización efectiva.</p>
+<h3 id="pruebas-desde-el-repositorio">Pruebas desde el repositorio</h3>
+<p>Desde la raíz del repositorio, en PowerShell con .NET 8, ejecutar primero las pruebas locales. Comprueban los nueve servicios frente a los WSDL y ejemplos incluidos, el bloqueo de PRE sin certificado y el de producción. El escenario <code>validacion-pre.json</code> utiliza una respuesta simulada.</p>
+<pre><code class="lang-powershell">$proyecto = 'tests/SPFESDK.Pruebas/SPFESDK.Pruebas.csproj'
+dotnet run --project $proyecto -f net8.0 -p:SinAdaptador=true
+</code></pre>
+<p><strong>1. Validar en PRE sin registrar la factura.</strong> El ejecutor con <code>--pre</code> conecta con la AEAT y carga el certificado del almacén personal del usuario actual (<code>CurrentUser\My</code>). Utilizar un certificado reconocido y vigente con clave privada accesible. Indicar <code>Cert</code> para certificado ordinario o <code>Seal</code> para sello. Preparar un XML UBL con identidades, fechas y datos autorizados para PRE. La fecha simulada del capítulo 2 solo se aplica en local.</p>
+<pre><code class="lang-powershell">$xml = Read-Host 'Ruta del archivo XML UBL de prueba'
+$nif = Read-Host 'NIF del presentador autorizado'
+$huella = Read-Host 'Huella del certificado instalado'
+$tipo = 'Cert'
+dotnet run --project $proyecto -f net8.0 -p:SinAdaptador=true -- --pre ValidarFacturaEnPre $xml $nif $huella $tipo
+</code></pre>
+<p>Revisar el estado HTTP, el código de la operación, la incidencia de transporte y los resultados individuales. Un <code>$LASTEXITCODE</code> de cero indica que el ejecutor terminó sin incidencia de transporte ni bloqueo por validación local. <strong>Puede haber rechazos individuales</strong>. Corregir las incidencias antes de remitir.</p>
+<p><strong>2. Remitir a PRE.</strong> Ejecutar este segundo comando en la misma sesión solo cuando se quiera enviar la factura al servicio de remisión de pruebas. Comprobar la admisión según el capítulo 6.</p>
+<pre><code class="lang-powershell">dotnet run --project $proyecto -f net8.0 -p:SinAdaptador=true -- --pre RemitirFacturas $xml $nif $huella $tipo
+</code></pre>
+<h3 id="paso-de-pre-a-producción">Paso de PRE a producción</h3>
+<p>La versión 0.5.0 rechaza <code>Entorno = &quot;PROD&quot;</code> antes de abrir la conexión. Cambiar <code>CertificadoSello</code> solo selecciona otro puerto de PRE. No se debe deducir la URL de producción eliminando el prefijo <code>pre</code>.</p>
+<ol>
+<li>Cuando la AEAT publique los WSDL de producción, comprobar la dirección de cada operación y el puerto correspondiente al certificado o sello.</li>
+<li>Actualizar a una versión del SDK que admita esas direcciones y configurar el entorno según esa versión. Mantener separados los datos de prueba y los reales, incluidas las colas de envío y los justificantes.</li>
+<li>Verificar el certificado, el NIF y la representación autorizados para producción. Conservar <code>ValidarFactura</code> como comprobación local y excluir <code>ValidarFacturaEnPre</code> del flujo de producción. Nunca enviar facturas reales a PRE para validarlas.</li>
+<li>En la primera remisión de producción, comprobar la respuesta por factura y conservar los justificantes antes de automatizar los envíos.</li>
+</ol>
 <h2 id="6-remisión-y-conciliación">6. Remisión y conciliación</h2>
 <h3 id="de-la-remesa-al-resultado-individual">De la remesa al resultado individual</h3>
-<p>Agrupe de 1 a 100 facturas en RemesaFacturas. Persista la relación de documentos antes de llamar a RemitirFacturas o RemitirFacturasAsync. Para cada uno conserve NIF emisor, serie y número, fecha de expedición y el XML enviado. Al recibir la respuesta añada MessageId, identificador de respuesta, CSV y localizador cuando estén disponibles.</p>
+<p>Se pueden agrupar de 1 a 100 facturas en <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.RemesaFacturas.html">RemesaFacturas</a>. Se debe guardar la relación de documentos antes de llamar a <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_RemitirFacturas_SPFESDK_Modelo_RemesaFacturas_">RemitirFacturas</a> o <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_RemitirFacturasAsync_SPFESDK_Modelo_RemesaFacturas_System_Threading_CancellationToken_">RemitirFacturasAsync</a>. De cada documento se conservan el NIF del emisor, serie y número, fecha de expedición y el XML enviado. Al recibir la respuesta se añaden MessageId, identificador de respuesta, CSV y localizador cuando estén disponibles.</p>
 <table>
 <thead>
 <tr>
@@ -355,13 +764,13 @@ Console.WriteLine($&quot;{prueba.EstadoHttp} {prueba.Codigo}&quot;);
 </tr>
 </tbody>
 </table>
-<p>Si la operación devuelve <code>VALIDACION_LOCAL</code>, corrija los diagnósticos antes de enviar. Para <code>DESCONOCIDA</code>, consulte por identidad antes de repetir. Con <code>SIN_RESULTADO</code> mantenga el estado previo hasta aclararlo. Ante <code>FRECUENCIA_CONSULTA</code> respete <code>SiguienteConsultaUtc</code> y coordine los procesos que compartan sujeto y rol. Los errores de configuración y argumentos también pueden provocar excepciones.</p>
+<p>Si la operación devuelve <code>VALIDACION_LOCAL</code>, se deben corregir los errores detectados antes de enviar. Para <code>DESCONOCIDA</code>, conviene consultar por identidad antes de repetir. Con <code>SIN_RESULTADO</code> se mantiene el estado previo hasta aclararlo. Ante <code>FRECUENCIA_CONSULTA</code> se debe respetar <code>SiguienteConsultaUtc</code> y coordinar los procesos que compartan sujeto y rol. Los errores de configuración y argumentos también pueden provocar excepciones.</p>
 <h3 id="ejemplo-de-respuesta-incompleta">Ejemplo de respuesta incompleta</h3>
-<p>Se envían A, B y C. A queda aceptada, B se rechaza y de C no se recibe resultado. Cierre A en el registro de envíos. Envíe B a revisión con su motivo. Mantenga C pendiente y consulte su identidad. Repetir el lote completo volvería a presentar A y dejaría sin resolver la causa del rechazo de B.</p>
-<p>Un HTTP satisfactorio por sí solo no confirma la admisión individual. Para el código 4028 consulte EsperaSegundos. En PRE la versión utiliza 600 segundos si no puede interpretar el intervalo recibido. Respete también la próxima hora de consulta indicada por el gestor.</p>
+<p>Se envían A, B y C. A queda aceptada, B se rechaza y de C no se recibe resultado. Se cierra A en el registro de envíos y se deriva B a revisión con el motivo del rechazo. C queda pendiente hasta que se consulte por identidad. Repetir el lote completo volvería a presentar A y dejaría sin resolver la causa del rechazo de B.</p>
+<p>Un código HTTP de éxito por sí solo no confirma la admisión individual. Para el código 4028 se consulta EsperaSegundos. En PRE la versión utiliza 600 segundos si no puede interpretar el intervalo recibido. Se debe respetar también la próxima hora de consulta indicada por el gestor.</p>
 <h2 id="7-consulta-y-descarga">7. Consulta y descarga</h2>
 <h3 id="buscar-por-identidad">Buscar por identidad</h3>
-<p>El siguiente fragmento presupone un gestor pre ya configurado y una factura f de la que se conoce la identidad. Sustituya la factura del ejemplo local por datos autorizados para PRE.</p>
+<p>El siguiente fragmento presupone un gestor pre ya configurado y una factura f de la que se conoce la identidad. En PRE se deben utilizar datos autorizados en lugar de la factura ficticia del ejemplo local.</p>
 <pre><code class="lang-csharp">var s = pre.CrearSolicitud();
 s.Rol = &quot;Emisor&quot;;
 var referencia = pre.CrearReferencia();
@@ -374,7 +783,8 @@ var consulta = await pre.ConsultarPorIdentificadorAsync(s);
 foreach (var x in consulta.Resultados)
     Console.WriteLine($&quot;{x.Identidad?.Localizador} {x.EstadoComercial}&quot;);
 </code></pre>
-<p>ConsultarPorIdentificador admite hasta 1.000 identificadores. Use Destinatario si consulta como comprador. Para recuperar el contenido cree una solicitud de descarga con las identidades deseadas y llame a DescargarPorIdentificador. Si ya dispone del localizador, asigne Identidad.Localizador y use DescargarPorLocalizador. Limite cada descarga a 100 referencias. Cuando el resultado incluya XmlOriginal, conserve esos bytes junto al registro descargado.</p>
+<p><strong>API</strong> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_CrearSolicitud">CrearSolicitud</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.SolicitudFacturas.html">SolicitudFacturas</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_CrearReferencia">CrearReferencia</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ReferenciaSolicitud.html">ReferenciaSolicitud</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.IdentidadFactura.html">IdentidadFactura</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.SolicitudFacturas.html#SPFESDK_Modelo_SolicitudFacturas_Add_SPFESDK_Modelo_ReferenciaSolicitud_">SolicitudFacturas.Add</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ConsultarPorIdentificadorAsync_SPFESDK_Modelo_SolicitudFacturas_System_Threading_CancellationToken_">ConsultarPorIdentificadorAsync</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ResultadoOperacion.html">ResultadoOperacion</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ResultadoFactura.html">ResultadoFactura</a></p>
+<p><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ConsultarPorIdentificador_SPFESDK_Modelo_SolicitudFacturas_">ConsultarPorIdentificador</a> admite hasta 1.000 identificadores. Para consultas del comprador se indica el rol Destinatario. Para recuperar el contenido se crea una solicitud de descarga con las identidades deseadas y se llama a <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_DescargarPorIdentificador_SPFESDK_Modelo_SolicitudFacturas_">DescargarPorIdentificador</a>. Si ya se conoce el localizador, se asigna a Identidad.Localizador y se utiliza <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_DescargarPorLocalizador_SPFESDK_Modelo_SolicitudFacturas_">DescargarPorLocalizador</a>. Cada descarga admite hasta 100 referencias. Cuando el resultado incluya XmlOriginal, conviene conservar esos bytes junto al registro descargado.</p>
 <h3 id="buscar-por-intervalo">Buscar por intervalo</h3>
 <pre><code class="lang-csharp">var filtro = pre.CrearFiltro();
 filtro.Rol = &quot;Destinatario&quot;;
@@ -384,8 +794,9 @@ var pagina = await pre.ConsultarPorFiltroAsync(filtro);
 var cursor = pagina.SECUENCE_ID;
 var proxima = pagina.SiguienteConsultaUtc;
 </code></pre>
-<p>Use las fechas de expedición para buscar por fecha de factura y las de presentación para buscar por incorporación al servicio. Guarde el cursor como texto exactamente con el nombre SECUENCE_ID. Si hay continuación, persista los resultados de la página, conserve los criterios y asigne el cursor a filtro.SECUENCE_ID antes de la siguiente llamada.</p>
-<p>Ambos métodos de consulta comparten en el gestor una reserva de una hora por sujeto y rol cuando se puede identificar el mismo sujeto en ambos. Si no puede deducirse de una consulta por identificador, se usa el presentador. Programe la siguiente ejecución según SiguienteConsultaUtc y coordine externamente la frecuencia por sujeto y rol cuando no pueda deducirse o haya varios procesos. La cadencia efectiva de las continuaciones requiere contraste en PRE.</p>
+<p><strong>API</strong> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_CrearFiltro">CrearFiltro</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.FiltroFacturas.html">FiltroFacturas</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ConsultarPorFiltroAsync_SPFESDK_Modelo_FiltroFacturas_System_Threading_CancellationToken_">ConsultarPorFiltroAsync</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ResultadoOperacion.html">ResultadoOperacion</a></p>
+<p>Se utilizan las fechas de expedición para buscar por fecha de factura y las de presentación para buscar por incorporación al servicio. El cursor se guarda como texto con el nombre exacto <code>SECUENCE_ID</code>. Si hay continuación, se deben guardar los resultados de la página, conservar los criterios y asignar el cursor a filtro.SECUENCE_ID antes de la siguiente llamada.</p>
+<p>Ambos métodos de consulta comparten en el gestor una reserva de una hora por sujeto y rol cuando se puede identificar el mismo sujeto en ambos. Si no puede deducirse de una consulta por identificador, se usa el presentador. Conviene programar la siguiente ejecución según SiguienteConsultaUtc y coordinar externamente la frecuencia por sujeto y rol cuando no pueda deducirse o haya varios procesos. La cadencia efectiva de las continuaciones requiere contraste en PRE.</p>
 <h2 id="8-eventos-comerciales-y-de-pago">8. Eventos comerciales y de pago</h2>
 <h3 id="elegir-quién-comunica-el-hecho">Elegir quién comunica el hecho</h3>
 <table>
@@ -399,44 +810,46 @@ var proxima = pagina.SiguienteConsultaUtc;
 <tbody>
 <tr>
 <td>Destinatario</td>
-<td>ComunicarEstadosDestinatario</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ComunicarEstadosDestinatario_SPFESDK_Modelo_SolicitudFacturas_">ComunicarEstadosDestinatario</a></td>
 <td>PAYMENT y CANCELPAYMENT</td>
 </tr>
 <tr>
 <td>Destinatario</td>
-<td>ComunicarEstadosDestinatario</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ComunicarEstadosDestinatario_SPFESDK_Modelo_SolicitudFacturas_">ComunicarEstadosDestinatario</a></td>
 <td>REJECTION y CANCELREJECTION</td>
 </tr>
 <tr>
 <td>Emisor</td>
-<td>ComunicarEstadosEmisor</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ComunicarEstadosEmisor_SPFESDK_Modelo_SolicitudFacturas_">ComunicarEstadosEmisor</a></td>
 <td>SETTLEMENT y CANCELSETTLEMENT</td>
 </tr>
 <tr>
 <td>Emisor</td>
-<td>ComunicarEstadosEmisor</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ComunicarEstadosEmisor_SPFESDK_Modelo_SolicitudFacturas_">ComunicarEstadosEmisor</a></td>
 <td>DEFAULT y CANCELDEFAULT</td>
 </tr>
 </tbody>
 </table>
-<p>El comprador comunica el pago y el proveedor comunica el cobro. El rechazo comercial de una factura recibida también es distinto de un rechazo técnico de la remisión. Para un rechazo comercial indique una fecha efectiva posterior a la expedición, el código de motivo aplicable y su descripción.</p>
+<p>El comprador comunica el pago completo. El proveedor puede comunicar voluntariamente el cobro o el impago. En el capítulo 1 se detallan <a href="#qui%C3%A9n-comunica-el-pago">los plazos y las excepciones</a>. El rechazo comercial de una factura recibida también es distinto de un rechazo técnico de la remisión. Para un rechazo comercial se deben indicar una fecha efectiva posterior a la expedición, el código de motivo aplicable y su descripción.</p>
 <h3 id="preparar-el-pago-del-destinatario">Preparar el pago del destinatario</h3>
 <pre><code class="lang-csharp">var pago = pre.CrearSolicitud();
 pago.Rol = &quot;Destinatario&quot;;
 var evento = pre.CrearReferencia();
 evento.Identidad = identidadRecibida;
-evento.CodigoEvento = &quot;PAYMENT&quot;;
+evento.CodigoEvento = EventoFactura.Pago;
 evento.FechaEfectiva = fechaPago;
 evento.Vencimiento = vencimiento;
 evento.FechaRecepcion = fechaRecepcion;
 pago.Add(evento);
 var respuestaPago = await pre.ComunicarEstadosDestinatarioAsync(pago);
 </code></pre>
-<p>El fragmento presupone una identidad completa y fechas civiles. Complete los datos específicos de la factura según el caso. Revise el resultado individual antes de registrar el evento como comunicado. Si se informó un pago por error, comunique CANCELPAYMENT, compruebe la admisión y prepare una solicitud nueva con el pago correcto.</p>
-<p>Para construir una ApplicationResponse elija una fuente por solicitud. Puede añadir referencias, asignar Documento desde .NET o proporcionar XmlCompleto. La combinación de fuentes provoca una excepción.</p>
+<p><strong>API</strong> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_CrearSolicitud">CrearSolicitud</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.SolicitudFacturas.html">SolicitudFacturas</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_CrearReferencia">CrearReferencia</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ReferenciaSolicitud.html">ReferenciaSolicitud</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.IdentidadFactura.html">IdentidadFactura</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.SolicitudFacturas.html#SPFESDK_Modelo_SolicitudFacturas_Add_SPFESDK_Modelo_ReferenciaSolicitud_">SolicitudFacturas.Add</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ComunicarEstadosDestinatarioAsync_SPFESDK_Modelo_SolicitudFacturas_System_Threading_CancellationToken_">ComunicarEstadosDestinatarioAsync</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ResultadoOperacion.html">ResultadoOperacion</a></p>
+<p>El fragmento presupone una identidad completa y fechas civiles. Se completan los datos específicos de la factura según el caso. Se debe revisar el resultado individual antes de registrar el evento como comunicado. Si se informó un pago por error, se comunica CANCELPAYMENT, se comprueba la admisión y se prepara una solicitud nueva con el pago correcto.</p>
+<p>Para un rechazo, usar <code>evento.CodigoEvento = EventoFactura.Rechazo</code> y <code>evento.CodigoMotivo = MotivoRechazo.Comercial</code> si esa es la causa. Completar la descripción en <code>evento.Motivo</code>. En un pago de una factura previamente rectificada, usar <code>evento.IndicadorFacturaPago = IndicadorPago.FacturaRectificada</code> cuando proceda.</p>
+<p>Para construir una <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.ApplicationResponse.html">ApplicationResponse</a> se elige una fuente por solicitud. Se pueden añadir referencias, asignar Documento desde .NET o proporcionar XmlCompleto. La combinación de fuentes provoca una excepción.</p>
 <h2 id="9-correcciones-y-bajas">9. Correcciones y bajas</h2>
 <h3 id="copia-rechazada">Copia rechazada</h3>
-<p>Si el original es correcto y el fallo está en la copia UBL, conserve la identidad del original, corrija la proyección y marque la copia con EsCopia igual a true. Utilice el resultado individual rechazado de la remisión.</p>
+<p>Si el original es correcto y el fallo está en la copia UBL, se conserva la identidad del original, se corrige la proyección y se marca la copia con EsCopia igual a true. Se utiliza el resultado individual rechazado de la remisión.</p>
 <pre><code class="lang-csharp">var nueva = FlujosFactura.PrepararCopiaCorregida(
     SupuestoCorreccion.ProyeccionCopiaFiel,
     original.Documento, copia.Documento, rechazo);
@@ -447,17 +860,33 @@ if (comprobacion.EsValida)
     Console.WriteLine(envio.MessageId);
 }
 </code></pre>
-<p>Si el defecto afecta al original, resuelva primero la corrección en el sistema emisor. Para el supuesto DefectoFacturaOriginal proporcione el original vigente corregido y su copia fiel. El método prepara la remesa. La emisión del original en su circuito corresponde a la aplicación.</p>
+<p><strong>API</strong> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.FlujosFactura.html#SPFESDK_Modelo_FlujosFactura_PrepararCopiaCorregida_SPFESDK_Modelo_SupuestoCorreccion_SPFESDK_Contracts_Invoice_SPFESDK_Contracts_Invoice_SPFESDK_Modelo_ResultadoFactura_">FlujosFactura.PrepararCopiaCorregida</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.SupuestoCorreccion.html">SupuestoCorreccion</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Factura.html">Factura</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.Invoice.html">Invoice</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ResultadoFactura.html">ResultadoFactura</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.RemesaFacturas.html#SPFESDK_Modelo_RemesaFacturas_Item_System_Int32_">RemesaFacturas.Item</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ValidarFactura_SPFESDK_Modelo_Factura_">ValidarFactura</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.ResultadoValidacion.html">ResultadoValidacion</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_RemitirFacturasAsync_SPFESDK_Modelo_RemesaFacturas_System_Threading_CancellationToken_">RemitirFacturasAsync</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ResultadoOperacion.html">ResultadoOperacion</a></p>
+<p>Si el defecto afecta al original, primero se debe corregir la factura en el sistema emisor. Para el supuesto DefectoFacturaOriginal se aportan el original vigente corregido y su copia fiel. El método prepara la remesa. La emisión del original en su circuito corresponde a la aplicación.</p>
 <h3 id="cambio-de-circuito-tras-una-baja">Cambio de circuito tras una baja</h3>
-<p>Prepare una SolicitudFacturas con una referencia que identifique la factura, la FechaEfectiva y el Motivo. Llame a AnularFacturas. Conserve el resultado de cada baja. Si se admite la baja correspondiente, utilice <code>FlujosFactura.PrepararOriginalTrasBaja(original.Documento, baja)</code> con el indicador de copia expresamente falso.</p>
-<p>El método comprueba la operación, la admisión y la identidad. Si el resultado falta, concilie antes de continuar. Guarde el justificante de la baja y el de la nueva remisión por separado. Cancelar un evento comercial sigue el procedimiento del capítulo anterior.</p>
+<p>Se prepara una <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.SolicitudFacturas.html">SolicitudFacturas</a> con una referencia que identifique la factura, la FechaEfectiva y el Motivo. Se llama a <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_AnularFacturas_SPFESDK_Modelo_SolicitudFacturas_">AnularFacturas</a>. Se conserva el resultado de cada baja. Si se admite la baja correspondiente, se utiliza <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.FlujosFactura.html">FlujosFactura</a>.<a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.FlujosFactura.html#SPFESDK_Modelo_FlujosFactura_PrepararOriginalTrasBaja_SPFESDK_Contracts_Invoice_SPFESDK_Modelo_ResultadoFactura_">PrepararOriginalTrasBaja</a>(original.Documento, baja) con el indicador de copia expresamente falso.</p>
+<p>El método comprueba la operación, la admisión y la identidad. Si el resultado falta, se debe conciliar antes de continuar. Se guardan el justificante de la baja y el de la nueva remisión por separado. Cancelar un evento comercial sigue el procedimiento del capítulo anterior.</p>
 <h2 id="10-vb6-y-visual-foxpro">10. VB6 y Visual FoxPro</h2>
+<h3 id="constantes-de-los-catálogos">Constantes de los catálogos</h3>
+<p>VB6 obtiene los nombres y los valores numéricos de los enumerados al referenciar <code>SPFESDK.tlb</code>. Retirar el módulo de constantes de texto de la versión preliminar. Visual FoxPro usa <code>CatalogosSPFE.h</code>, generado desde la misma TLB. La constante de régimen general vale 1 y el SDK escribe <code>01</code> en el XML. Las constantes numéricas de COM no son los códigos de transmisión. Véanse <code>ejemplos/VB6</code> y <code>ejemplos/FoxPro</code>.</p>
+<p>Antes de instalar la nueva distribución, desinstalar la anterior desde su carpeta si ya estaba registrada. El cambio de espacios de nombres modifica los identificadores de las interfaces COM generadas automáticamente. Actualizar la referencia a la TLB en VB6 y recompilar los clientes de enlace temprano. En Visual FoxPro sustituir el fichero de cabecera y recompilar. Los ProgID explícitos se mantienen. La referencia COM regenerada ya no incluye <code>NifRepresentado</code>. Usar <code>NifPresentador</code> y <code>Representacion</code> en el gestor y los datos del sujeto en las referencias o en <code>FiltroFacturas.Nif</code> según la consulta.</p>
+<pre><code class="lang-vb">' VB6 con referencia a SPFESDK.tlb
+factura.Tipo = TipoFacturaSPFE_Ordinaria
+linea.Impuesto = TipoImpuesto_IVA
+linea.Regimen = ClaveRegimen_General
+linea.Categoria = CategoriaFiscal_Sujeta
+</code></pre>
+<pre><code class="lang-foxpro">#INCLUDE CatalogosSPFE.h
+loFactura.Tipo = SPFE_TipoFacturaSPFE_Ordinaria
+loLinea.Impuesto = SPFE_TipoImpuesto_IVA
+loLinea.Regimen = SPFE_ClaveRegimen_General
+loLinea.Categoria = SPFE_CategoriaFiscal_Sujeta
+</code></pre>
 <h3 id="registro-de-la-distribución-x86">Registro de la distribución x86</h3>
-<p>Copie el paquete COM a una ruta estable en Windows con .NET Framework 4.7.2 o posterior compatible. Ejecute en PowerShell desde la carpeta que contiene la DLL, la TLB y los scripts. El registro conserva la ruta de instalación.</p>
+<p>Se copia el paquete COM a una ruta estable en Windows con .NET Framework 4.7.2 o posterior compatible. Los comandos se ejecutan en PowerShell desde la carpeta que contiene la DLL, la TLB y los scripts. El registro conserva la ruta de instalación.</p>
 <pre><code class="lang-powershell">./Instalar-COM.ps1 -Ambito Usuario
 ./Prueba-COM.ps1
 </code></pre>
-<p>El proceso cliente debe ser de 32 bits, incluso en Windows de 64 bits. Para retirar el componente use <code>./Desinstalar-COM.ps1 -Ambito Usuario</code> antes de eliminar los archivos. En VB6 puede agregar la referencia SPFESDK 1.0 a SPFESDK.tlb o usar el ProgID como en este ejemplo.</p>
+<p>El proceso cliente debe ser de 32 bits, incluso en Windows de 64 bits. Para retirar el componente se ejecuta <code>./Desinstalar-COM.ps1 -Ambito Usuario</code> antes de eliminar los archivos. En VB6 se puede agregar la referencia SPFESDK 1.0 a SPFESDK.tlb o usar el ProgID como en este ejemplo.</p>
 <h3 id="vb6-con-enlace-tardío">VB6 con enlace tardío</h3>
 <pre><code class="lang-vb">Dim gestor As Object, factura As Object, v As Object
 Dim i As Long
@@ -474,6 +903,7 @@ Fallo:
 Debug.Print Hex$(Err.Number), Err.Description
 If Not gestor Is Nothing Then gestor.Cerrar
 </code></pre>
+<p><strong>API</strong> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html">SPFEManager</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_LeerFacturaXml_System_String_">LeerFacturaXml</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Factura.html">Factura</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ValidarFactura_SPFESDK_Modelo_Factura_">ValidarFactura</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.ResultadoValidacion.html">ResultadoValidacion</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.DiagnosticosValidacion.html#SPFESDK_Validation_DiagnosticosValidacion_Item_System_Int32_">DiagnosticosValidacion.Item</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.DiagnosticoValidacion.html">DiagnosticoValidacion</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_Cerrar">Cerrar</a></p>
 <h3 id="visual-foxpro">Visual FoxPro</h3>
 <pre><code class="lang-foxpro">LOCAL gestor, factura, v, i
 gestor = CREATEOBJECT(&quot;SPFESDK.SPFEManager&quot;)
@@ -487,8 +917,184 @@ FINALLY
     gestor.Cerrar()
 ENDTRY
 </code></pre>
-<p>Ambos fragmentos reciben xmlFactura como cadena. Mantenga cantidades e importes en texto con punto decimal. Si falla la invocación revise Err.Number y Err.Description en VB6 o AERROR() en FoxPro. Si la llamada devuelve un resultado, examine sus diagnósticos y admisiones. La prueba con VBScript x86 cubre Automation. La ejecución en los dos entornos nativos queda por verificar.</p>
+<p><strong>API</strong> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html">SPFEManager</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_LeerFacturaXml_System_String_">LeerFacturaXml</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Factura.html">Factura</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ValidarFactura_SPFESDK_Modelo_Factura_">ValidarFactura</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.ResultadoValidacion.html">ResultadoValidacion</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.DiagnosticosValidacion.html#SPFESDK_Validation_DiagnosticosValidacion_Item_System_Int32_">DiagnosticosValidacion.Item</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.DiagnosticoValidacion.html">DiagnosticoValidacion</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_Cerrar">Cerrar</a></p>
+<p>Ambos fragmentos reciben xmlFactura como cadena. Se mantienen cantidades e importes en texto con punto decimal. Si falla la invocación, conviene revisar Err.Number y Err.Description en VB6 o AERROR() en FoxPro. Si la llamada devuelve un resultado, se revisan sus diagnósticos y admisiones. La prueba con VBScript x86 cubre Automation. La ejecución en los dos entornos nativos queda por verificar.</p>
 <h2 id="11-integración-con-verifactu">11. Integración con VERI*FACTU</h2>
+<h3 id="cuadros-de-equivalencias">Cuadros de equivalencias</h3>
+<p><strong>La SPFE tiene listas de códigos propias.</strong> El perfil español restringe los valores del XML UBL mediante las listas y reglas del <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2026-20587#ai">anexo I publicado en el BOE</a>. Las tablas siguientes relacionan esas listas con el alta de VERI*FACTU y explican las decisiones del adaptador 0.5.0. Son una guía de conversión para el ERP. La admisión de una factura depende también de su ámbito y de las reglas de negocio.</p>
+<p>Los cuadros muestran los literales del XML. En el SDK se asignan los <a href="#cat%C3%A1logos-tipados">enumerados</a> correspondientes a cada propiedad. Que el programa compile o que el XML supere el XSD de UBL no garantiza que la combinación esté permitida. Conservar los ceros iniciales y validar el documento completo.</p>
+<h4 id="tipo-de-factura-y-rectificación">Tipo de factura y rectificación</h4>
+<p>El dato <code>ClaveTipoFacturaType</code> se reparte entre el tipo de documento (BT-3, lista L1, <code>cbc:InvoiceTypeCode</code>) y, para las rectificativas, la causa (BT-ES-27, lista L2.A). También importa quién expide la factura.</p>
+<table>
+<thead>
+<tr>
+<th>VERI*FACTU</th>
+<th>SPFE · <code>Factura.Tipo</code></th>
+<th>Causa y condiciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>F1</code></td>
+<td><code>380</code> o <code>389</code> si expide el destinatario</td>
+<td>Comprobar el ámbito y la identificación del comprador, también en simplificadas cualificadas.</td>
+</tr>
+<tr>
+<td><code>F2</code></td>
+<td>Sin conversión directa</td>
+<td>Revisar la factura original, el ámbito y los datos del destinatario. El adaptador bloquea la conversión.</td>
+</tr>
+<tr>
+<td><code>F3</code></td>
+<td><code>388</code></td>
+<td>Referenciar las simplificadas sustituidas. El adaptador deja sin resolver la expedición por el destinatario.</td>
+</tr>
+<tr>
+<td><code>R1</code></td>
+<td><code>384</code> o <code>471</code> si expide el destinatario</td>
+<td><code>R1</code> por error fundado en derecho o por el art. 80.Uno, Dos o Seis de la LIVA.</td>
+</tr>
+<tr>
+<td><code>R2</code></td>
+<td><code>384</code> o <code>471</code> si expide el destinatario</td>
+<td><code>R2</code> por el art. 80.Tres.</td>
+</tr>
+<tr>
+<td><code>R3</code></td>
+<td><code>384</code> o <code>471</code> si expide el destinatario</td>
+<td><code>R3</code> por el art. 80.Cuatro.</td>
+</tr>
+<tr>
+<td><code>R4</code></td>
+<td><code>384</code> o <code>471</code> si expide el destinatario</td>
+<td><code>R4</code> para las demás causas.</td>
+</tr>
+<tr>
+<td><code>R5</code></td>
+<td>Sin conversión directa</td>
+<td>L2.A carece de <code>R5</code>. Rectificar una simplificada no identifica la causa. Revisar el ámbito y recuperar la causa real antes de clasificarla.</td>
+</tr>
+</tbody>
+</table>
+<p>Para <code>384</code> y <code>471</code>, la causa y la modalidad se consignan por separado en grupos <code>cac:AdditionalDocumentReference</code> (BG-24), identificados por los sufijos <code>RECT:TIPO</code> y <code>RECT:MODALIDAD</code>. Cada código va en <code>cbc:DocumentTypeCode</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code>ClaveTipoRectificativaType</code></th>
+<th>SPFE · BT-ES-28 (L2.B)</th>
+<th>Importes rectificados (L2.C)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>S</code></td>
+<td><code>S</code> por sustitución</td>
+<td>Informar en <code>RECT:IMPORTES</code> de la base y cuota originales y, cuando proceda, del recargo (<code>Base</code>, <code>Cuota</code>, <code>CuotaRecargo</code>).</td>
+</tr>
+<tr>
+<td><code>I</code></td>
+<td><code>I</code> por diferencias</td>
+<td>Omitir los grupos <code>RECT:IMPORTES</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Por ejemplo, una <code>R2</code> por diferencias expedida por el vendedor se representa con <strong>tres datos</strong>: tipo <code>384</code>, causa <code>R2</code> y modalidad <code>I</code>. Comprobar <code>TipoRectificativaSpecified</code> antes de leer el enumerado de origen. La sustitución de simplificadas (<code>F3</code>) es un supuesto distinto de la modalidad rectificativa <code>S</code>.</p>
+<h4 id="impuesto-y-clave-de-régimen">Impuesto y clave de régimen</h4>
+<p>Para convertir <code>IdOperacionesTrascendenciaTributariaType</code> (<code>ClaveRegimen</code>), identificar primero el impuesto. En cada línea, el grupo BG-32 usa la propiedad <code>urn:aeat:names:specification:schema:lin:REGI</code> (BT-160), su valor de dos dígitos (BT-161) y el calificador del impuesto (BT-ES-24).</p>
+<table>
+<thead>
+<tr>
+<th>Impuesto de origen</th>
+<th><code>LineaFactura.Impuesto</code></th>
+<th>Lista SPFE</th>
+<th>Valores admitidos en <code>LineaFactura.Regimen</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01</code></td>
+<td><code>IVA</code></td>
+<td>L3A</td>
+<td><code>01</code>, <code>02</code>, <code>03</code>, <code>04</code>, <code>05</code>, <code>06</code>, <code>07</code>, <code>08</code>, <code>09</code>, <code>11</code>, <code>14</code>, <code>15</code></td>
+</tr>
+<tr>
+<td><code>03</code></td>
+<td><code>IGIC</code></td>
+<td>L3B</td>
+<td><code>01</code>, <code>02</code>, <code>03</code>, <code>04</code>, <code>05</code>, <code>06</code>, <code>07</code>, <code>08</code>, <code>09</code>, <code>11</code>, <code>14</code>, <code>15</code>, <code>17</code>, <code>18</code>, <code>19</code></td>
+</tr>
+<tr>
+<td><code>02</code></td>
+<td><code>IPSI</code></td>
+<td>L3C</td>
+<td><code>01</code>, <code>08</code>, <code>11</code>, <code>19</code>, <code>20</code></td>
+</tr>
+<tr>
+<td><code>05</code> (otros)</td>
+<td>Sin asignación automática</td>
+<td>—</td>
+<td>Identificar el tributo y su tratamiento antes de convertir.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Una misma clave puede cambiar de significado.</strong> Por ejemplo, <code>18</code> de IVA en VERI*FACTU no figura en L3A. En L3B, <code>18</code> identifica al pequeño empresario o profesional del IGIC. Para el recargo de equivalencia de IVA hay que estudiar la categoría <code>N</code>, el desglose del recargo y la clave de régimen aplicable. El adaptador bloquea las claves ausentes de la lista correspondiente y pide confirmación para <code>08</code> y <code>19</code> de IPSI.</p>
+<h4 id="operaciones-sujetas-no-sujetas-y-exentas">Operaciones sujetas, no sujetas y exentas</h4>
+<p>La lista L4 clasifica la operación. En el SDK se indica en <code>LineaFactura.Categoria</code> (BT-151, <code>cac:ClassifiedTaxCategory/cbc:ID</code>). Comprobar también la categoría del desglose (BT-118) y el motivo cuando proceda.</p>
+<table>
+<thead>
+<tr>
+<th>Calificación o exención de origen</th>
+<th>Categoría SPFE</th>
+<th>Criterio de selección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>S1</code> con IVA ordinario</td>
+<td><code>S</code> o <code>Z</code></td>
+<td><code>S</code> para el tipo ordinario aplicable. <code>Z</code> cuando corresponda el tipo cero. Un porcentaje ausente no equivale a cero.</td>
+</tr>
+<tr>
+<td><code>S1</code> con régimen especial de IVA</td>
+<td><code>F</code>, <code>D</code> o <code>N</code></td>
+<td><code>F</code> para bienes usados y supuestos afines, <code>D</code> para agencias de viajes y <code>N</code> para grupos de entidades en nivel avanzado o recargo de equivalencia.</td>
+</tr>
+<tr>
+<td>Operación sujeta a IGIC o IPSI</td>
+<td><code>L</code> o <code>M</code></td>
+<td><code>L</code> para IGIC y <code>M</code> para IPSI. Revisar el impuesto y el tipo de cada línea.</td>
+</tr>
+<tr>
+<td><code>S2</code> con IVA</td>
+<td><code>AE</code></td>
+<td>Inversión del sujeto pasivo. Comprobar identificación de las partes y motivo.</td>
+</tr>
+<tr>
+<td><code>N1</code> de IVA</td>
+<td><code>O</code></td>
+<td>No sujeción por los artículos 7 o 14 de la LIVA u otros supuestos. Omitir el porcentaje. Comprobar si procede <code>VATEX-ES-N1</code>.</td>
+</tr>
+<tr>
+<td><code>N2</code> de IVA</td>
+<td><code>O</code></td>
+<td>No sujeción por reglas de localización. Omitir el porcentaje. Comprobar si procede <code>VATEX-ES-N2</code>.</td>
+</tr>
+<tr>
+<td><code>E1</code> a <code>E8</code>, según impuesto</td>
+<td>Sin traducción única</td>
+<td>Para IVA, considerar <code>E</code> en exenciones y <code>G</code> en exportaciones cuando corresponda. Identificar el impuesto y el fundamento de la exención. El adaptador requiere categoría y motivo aportados por la factura comercial.</td>
+</tr>
+</tbody>
+</table>
+<p>El motivo puede expresarse mediante texto (BT-120, <code>cbc:TaxExemptionReason</code>) o código (BT-121, <code>cbc:TaxExemptionReasonCode</code>) según la regla aplicable. <strong>Tipo cero, exención y no sujeción son situaciones distintas</strong>, aunque en las tres la cuota resulte cero.</p>
+<p>Por ejemplo, para una <code>F1</code> expedida por el vendedor con una línea de IVA en régimen general, calificación <code>S1</code> y tipo del 21 %, la clasificación en el SDK queda así.</p>
+<pre><code class="lang-csharp">factura.Tipo = TipoFacturaSPFE.Ordinaria;
+linea.Impuesto = TipoImpuesto.IVA;
+linea.Regimen = ClaveRegimen.General;
+linea.Categoria = CategoriaFiscal.Sujeta;
+linea.Porcentaje = &quot;21&quot;;
+</code></pre>
+<h3 id="conversión-con-el-adaptador">Conversión con el adaptador</h3>
 <p>Un registro de alta aporta datos fiscales. Para construir la factura electrónica se necesitan además los datos comerciales, incluidas las líneas y las partes. El adaptador toma una copia de la factura comercial y registra la procedencia de los campos.</p>
 <pre><code class="lang-csharp">// Requiere using SPFESDK.Verifactu;
 var datos = new DatosComercialesVerifactu {
@@ -506,7 +1112,8 @@ if (conversion.PuedeRemitirse &amp;&amp; conversion.Validacion.EsValida)
     loteConvertido.Add(conversion.Factura);
 }
 </code></pre>
-<p>La elección de ámbito, expedidor y finalidad corresponde al caso ilustrado. Aporte el desglose por línea si la relación fiscal es ambigua. Revise Procedencia y VersionEquivalencias para reconstruir el resultado. Una incidencia NoComparable indica que falta una comparación posible. Las demás clases de incidencia bloquean la conversión. El ejemplo termina con la preparación de la remesa.</p>
+<p><strong>API</strong> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Verifactu.DatosComercialesVerifactu.html">DatosComercialesVerifactu</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Verifactu.AmbitoConversionSpfe.html">AmbitoConversionSpfe</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Verifactu.ExpedidorFactura.html">ExpedidorFactura</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Verifactu.FinalidadConversionSpfe.html">FinalidadConversionSpfe</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Verifactu.AdaptadorVerifactu.html">AdaptadorVerifactu</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Verifactu.AdaptadorVerifactu.html#SPFESDK_Verifactu_AdaptadorVerifactu_Convertir_VerifactuSDK_DTO_Alta_RegistroFacturacionAltaType_SPFESDK_Verifactu_DatosComercialesVerifactu_">AdaptadorVerifactu.Convertir</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Verifactu.ResultadoConversionVerifactu.html">ResultadoConversionVerifactu</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Verifactu.IncidenciaConversion.html">IncidenciaConversion</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.ResultadoValidacion.html">ResultadoValidacion</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_CrearRemesa">CrearRemesa</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.RemesaFacturas.html#SPFESDK_Modelo_RemesaFacturas_Add_SPFESDK_Modelo_Factura_">RemesaFacturas.Add</a></p>
+<p>La elección de ámbito, expedidor y finalidad corresponde al caso ilustrado. Se debe aportar el desglose por línea si la relación fiscal es ambigua. Se pueden consultar Procedencia y VersionEquivalencias para reconstruir el resultado. Una incidencia NoComparable indica que falta una comparación posible. Las demás clases de incidencia bloquean la conversión. El ejemplo termina con la preparación de la remesa.</p>
 <h2 id="12-diagnóstico-y-control-de-versión">12. Diagnóstico y control de versión</h2>
 <table>
 <thead>
@@ -542,12 +1149,12 @@ if (conversion.PuedeRemitirse &amp;&amp; conversion.Validacion.EsValida)
 </tr>
 </tbody>
 </table>
-<p>Para reproducir una incidencia guarde la versión del paquete y las constantes VersionEsquema, VersionPerfil y VersionReglas de ValidadorSpfe. Adjunte el código de error y una reproducción con datos ficticios. Excluya certificados, contraseñas y documentos reales de los ejemplos de soporte.</p>
+<p>Para reproducir una incidencia conviene registrar la versión del SDK y las constantes VersionEsquema, VersionPerfil y VersionReglas de <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.ValidadorSpfe.html">ValidadorSpfe</a>. Se deben adjuntar el código de error y una reproducción con datos ficticios. Se excluyen certificados, contraseñas y documentos reales de los ejemplos de soporte.</p>
 <h2 id="13-guía-de-clases">13. Guía de clases</h2>
-<p>Esta relación resume los objetos y sus funciones. Para las firmas completas y los espacios de nombres, consulte la <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.html">referencia de clases</a>.</p>
+<p>Esta relación resume los objetos y sus funciones. Para las firmas completas y los espacios de nombres, se puede consultar la <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.html">referencia de clases</a>.</p>
 <h3 id="punto-de-entrada">Punto de entrada</h3>
-<p>SPFEManager conserva configuración, certificado y reservas de consulta. Utiliza una instancia por contexto de presentación y evita cambiar la identidad durante una operación. En .NET libera los recursos con <code>using</code>. En COM usa <code>Cerrar()</code>. El tiempo de espera predeterminado es de 100 segundos.</p>
-<p>Cada operación tiene una versión síncrona y otra con sufijo Async que acepta CancellationToken en .NET. Las fábricas del manager permiten construir los objetos desde Automation. Para comprobar qué miembros están disponibles en VB6 o FoxPro consulta el inventario COM.</p>
+<p><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html">SPFEManager</a> conserva configuración, certificado y reservas de consulta. Conviene utilizar una instancia por contexto de presentación y mantener la misma identidad durante toda la operación. En .NET se liberan los recursos con <code>using</code>. En COM se llama a <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_Cerrar">Cerrar</a>(). El tiempo de espera predeterminado es de 100 segundos.</p>
+<p>Cada operación tiene una versión síncrona y otra con sufijo Async que acepta CancellationToken en .NET. Las fábricas del gestor permiten construir los objetos desde Automation. Para comprobar qué miembros están disponibles en VB6 o FoxPro se consulta el inventario COM.</p>
 <h3 id="facturación">Facturación</h3>
 <table>
 <thead>
@@ -558,34 +1165,34 @@ if (conversion.PuedeRemitirse &amp;&amp; conversion.Validacion.EsValida)
 </thead>
 <tbody>
 <tr>
-<td>Factura</td>
-<td>Representa un documento. <code>Documento</code> da acceso al Invoice completo en .NET. <code>TieneIndicadorCopia</code> distingue un valor falso explícito de la ausencia del indicador. <code>OmitirIndicadorCopia()</code> elimina el elemento.</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Factura.html">Factura</a></td>
+<td>Representa un documento. <code>Documento</code> da acceso al <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.Invoice.html">Invoice</a> completo en .NET. <code>TieneIndicadorCopia</code> distingue un valor falso explícito de la ausencia del indicador. <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Factura.html#SPFESDK_Modelo_Factura_OmitirIndicadorCopia">OmitirIndicadorCopia</a>() elimina el elemento.</td>
 </tr>
 <tr>
-<td>ParteFactura</td>
-<td>Identificación y domicilio. Completa una instancia para el emisor y otra para el comprador antes de asignarlas.</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ParteFactura.html">ParteFactura</a></td>
+<td>Identificación y domicilio. Se completa una instancia para el emisor y otra para el comprador antes de asignarlas.</td>
 </tr>
 <tr>
-<td>LineaFactura</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.LineaFactura.html">LineaFactura</a></td>
 <td>Cantidad, unidad, precio, impuesto, régimen, categoría y porcentaje. El neto se consulta tras calcular los totales.</td>
 </tr>
 <tr>
-<td>LineasFactura</td>
-<td>Añade líneas con Add. Usa Item(1) para recuperar la primera.</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.LineasFactura.html">LineasFactura</a></td>
+<td>Las líneas se añaden con <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.LineasFactura.html#SPFESDK_Modelo_LineasFactura_Add_SPFESDK_Modelo_LineaFactura_">Add</a>. Se utiliza <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.LineasFactura.html#SPFESDK_Modelo_LineasFactura_Item_System_Int32_">Item</a>(1) para recuperar la primera.</td>
 </tr>
 <tr>
-<td>RemesaFacturas</td>
-<td>Agrupa las facturas para remisión. Comprueba los resultados por documento.</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.RemesaFacturas.html">RemesaFacturas</a></td>
+<td>Agrupa las facturas para remisión. Los resultados se comprueban por documento.</td>
 </tr>
 <tr>
-<td>FlujosFactura</td>
-<td>Prepara una copia corregida según SupuestoCorreccion o un original tras comprobar la baja. Devuelve una remesa que el integrador envía explícitamente.</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.FlujosFactura.html">FlujosFactura</a></td>
+<td>Prepara una copia corregida según <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.SupuestoCorreccion.html">SupuestoCorreccion</a> o un original tras comprobar la baja. Devuelve una remesa que el integrador envía explícitamente.</td>
 </tr>
 </tbody>
 </table>
 <h3 id="solicitudes">Solicitudes</h3>
-<p>SolicitudFacturas agrupa objetos ReferenciaSolicitud. En cada uno, IdentidadFactura identifica al emisor y al documento o contiene el localizador. Los datos de evento y motivo pertenecen a la referencia. El rol pertenece a la solicitud. Como alternativa al montaje por referencias, se puede proporcionar el contenido XML en XmlCompleto.</p>
-<p>FiltroFacturas se utiliza en la consulta por intervalos. Las fechas de expedición son fechas civiles. Las de presentación incluyen hora y zona. El cursor es texto. Para campos adicionales usa EstablecerPropiedad con el literal del servicio.</p>
+<p><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.SolicitudFacturas.html">SolicitudFacturas</a> agrupa objetos <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ReferenciaSolicitud.html">ReferenciaSolicitud</a>. En cada uno, <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.IdentidadFactura.html">IdentidadFactura</a> identifica al emisor y al documento o contiene el localizador. Los datos de evento y motivo pertenecen a la referencia. El rol pertenece a la solicitud. Como alternativa al montaje por referencias, se puede proporcionar el contenido XML en XmlCompleto.</p>
+<p><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.FiltroFacturas.html">FiltroFacturas</a> se utiliza en la consulta por intervalos. Las fechas de expedición son fechas civiles. Las de presentación incluyen hora y zona. El cursor es texto. Para campos adicionales se utiliza <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.FiltroFacturas.html#SPFESDK_Modelo_FiltroFacturas_EstablecerPropiedad_System_String_System_String_">EstablecerPropiedad</a> con el literal del servicio.</p>
 <h3 id="validación-y-resultados">Validación y resultados</h3>
 <table>
 <thead>
@@ -596,32 +1203,32 @@ if (conversion.PuedeRemitirse &amp;&amp; conversion.Validacion.EsValida)
 </thead>
 <tbody>
 <tr>
-<td>ValidadorSpfe y CatalogosValidacion</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.ValidadorSpfe.html">ValidadorSpfe</a> y <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.CatalogosValidacion.html">CatalogosValidacion</a></td>
 <td>Para validar documentos localmente y consultar los catálogos incluidos en la biblioteca.</td>
 </tr>
 <tr>
-<td>ResultadoValidacion</td>
-<td>Comprueba EsValida y recorre DiagnosticosValidacion. Conserva el código y mensaje de cada DiagnosticoValidacion.</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.ResultadoValidacion.html">ResultadoValidacion</a></td>
+<td>Se comprueba EsValida y se recorre <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.DiagnosticosValidacion.html">DiagnosticosValidacion</a>. Se conservan el código y el mensaje de cada <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Validation.DiagnosticoValidacion.html">DiagnosticoValidacion</a>.</td>
 </tr>
 <tr>
-<td>ResultadoOperacion</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ResultadoOperacion.html">ResultadoOperacion</a></td>
 <td>Estado global, correlación, diagnósticos y cursor. RequiereConciliacion detecta resultados de admisión desconocida.</td>
 </tr>
 <tr>
-<td>ResultadosFactura</td>
-<td>Colección de resultados individuales. Comprueba Count antes de Item(1).</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ResultadosFactura.html">ResultadosFactura</a></td>
+<td>Colección de resultados individuales. Se comprueba Count antes de llamar a <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ResultadosFactura.html#SPFESDK_Modelo_ResultadosFactura_Item_System_Int32_">Item</a>(1).</td>
 </tr>
 <tr>
-<td>ResultadoFactura</td>
-<td>Admisión, identidad, CSV y estados comerciales. En descargas distingue XmlOriginal, que contiene bytes, de Xml, que serializa la factura.</td>
+<td><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.ResultadoFactura.html">ResultadoFactura</a></td>
+<td>Admisión, identidad, CSV y estados comerciales. En las descargas se distingue XmlOriginal, que contiene bytes, de Xml, que serializa la factura.</td>
 </tr>
 </tbody>
 </table>
 <h3 id="xml-y-transporte">XML y transporte</h3>
-<p>UblXml convierte entre XML y las tres raíces Invoice, ApplicationResponse y DocumentStatus. UblNamespaces reúne los espacios de nombres. Al consultar un tipo derivado en el índice UBL, sigue la clase base para localizar Value y sus atributos heredados.</p>
-<p>El manager utiliza SpfeHttpTransport. Para pruebas implementa ISPFETransport y pásalo al constructor. Recibirás una SpfeWireRequest con la operación y devolverás una SpfeWireResponse. Distingue fallos SOAP, errores ebMS y errores de protocolo.</p>
+<p><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.UblXml.html">UblXml</a> convierte entre XML y las tres raíces <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.Invoice.html">Invoice</a>, <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.ApplicationResponse.html">ApplicationResponse</a> y <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.DocumentStatus.html">DocumentStatus</a>. <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.UblNamespaces.html">UblNamespaces</a> reúne los espacios de nombres. En los tipos derivados del índice UBL, la clase base documenta Value y sus atributos heredados.</p>
+<p>El gestor utiliza <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Transport.SpfeHttpTransport.html">SpfeHttpTransport</a>. Para las pruebas se puede implementar <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Transport.ISPFETransport.html">ISPFETransport</a> y pasar la instancia al constructor. La implementación recibe una <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Transport.SpfeWireRequest.html">SpfeWireRequest</a> con la operación y devuelve una <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Transport.SpfeWireResponse.html">SpfeWireResponse</a>. Se distinguen fallos SOAP, errores ebMS y errores de protocolo.</p>
 <h3 id="adaptador-opcional-verifactu">Adaptador opcional VERI*FACTU</h3>
-<p>AdaptadorVerifactu.Convertir recibe un registro de alta y DatosComercialesVerifactu. Indica ámbito, expedidor y finalidad. En ResultadoConversionVerifactu revisa PuedeRemitirse, Validacion e Incidencias. Procedencia permite rastrear el origen de cada dato convertido. CertificadosSifCommon permite configurar el manager con un certificado existente.</p>
+<p><a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Verifactu.AdaptadorVerifactu.html">AdaptadorVerifactu</a>.<a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Verifactu.AdaptadorVerifactu.html#SPFESDK_Verifactu_AdaptadorVerifactu_Convertir_VerifactuSDK_DTO_Alta_RegistroFacturacionAltaType_SPFESDK_Verifactu_DatosComercialesVerifactu_">Convertir</a> recibe un registro de alta y <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Verifactu.DatosComercialesVerifactu.html">DatosComercialesVerifactu</a>. Se indican el ámbito, el expedidor y la finalidad. En <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Verifactu.ResultadoConversionVerifactu.html">ResultadoConversionVerifactu</a> se revisan PuedeRemitirse, Validacion e Incidencias. Procedencia permite rastrear el origen de cada dato convertido. <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Verifactu.CertificadosSifCommon.html">CertificadosSifCommon</a> permite configurar el gestor con un certificado existente.</p>
 <h2 id="14-historial-de-cambios">14. Historial de cambios</h2>
 <table>
 <thead>
@@ -632,6 +1239,11 @@ if (conversion.PuedeRemitirse &amp;&amp; conversion.Validacion.EsValida)
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>22 de diciembre de 2026</td>
+<td>0.5.0</td>
+<td>Detalla el perfil UBL y la validación local, el calendario y la instalación desde el ZIP. Incorpora enlaces a la API en los ejemplos.</td>
+</tr>
 <tr>
 <td>21 de diciembre de 2026</td>
 <td>0.5.0</td>

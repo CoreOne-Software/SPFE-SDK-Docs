@@ -2,13 +2,13 @@
 <html lang="es">
   <head>
     <meta charset="utf-8">
-      <title>Clase SolicitudFacturas
+      <title>Clase LineasFactura
  | SPFE SDK </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Clase SolicitudFacturas
+      <meta name="title" content="Clase LineasFactura
  | SPFE SDK ">
       
-      <meta name="description" content="Solicitud construida con referencias o con una &#250;nica ApplicationResponse mediante Documento o XmlCompleto. Las tres opciones son excluyentes.">
+      <meta name="description" content="L&#237;neas en el orden de la factura. Usa Item(1) para recuperar la primera.">
       <link rel="icon" href="../logo.svg">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -86,29 +86,29 @@
           <nav id="breadcrumb"></nav>
         </div>
 
-        <article data-uid="SPFESDK.SolicitudFacturas">
+        <article data-uid="SPFESDK.Modelo.LineasFactura">
 
 
 
-  <h1 id="SPFESDK_SolicitudFacturas" data-uid="SPFESDK.SolicitudFacturas" class="text-break">
-Clase SolicitudFacturas
+  <h1 id="SPFESDK_Modelo_LineasFactura" data-uid="SPFESDK.Modelo.LineasFactura" class="text-break">
+Clase LineasFactura
   
   </h1>
 
   <div class="facts text-secondary">
-    <dl><dt>Espacio de nombres</dt><dd><a class="xref" href="SPFESDK.html">SPFESDK</a></dd></dl>
+    <dl><dt>Espacio de nombres</dt><dd><a class="xref" href="SPFESDK.html">SPFESDK</a>.<a class="xref" href="SPFESDK.Modelo.html">Modelo</a></dd></dl>
   <dl><dt>Ensamblado</dt><dd>SPFESDK.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Solicitud construida con referencias o con una única ApplicationResponse mediante Documento o XmlCompleto. Las tres opciones son excluyentes.</p>
+  <div class="markdown summary"><p>Líneas en el orden de la factura. Usa Item(1) para recuperar la primera.</p>
 </div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[ComVisible(true)]
-[Guid(&quot;A29D68A9-B9CB-4ABB-8944-ABCD4BF085FF&quot;)]
+[Guid(&quot;E764D7CF-4B08-4198-A6D5-BCED47A139FB&quot;)]
 [ClassInterface(ClassInterfaceType.AutoDual)]
-public sealed class SolicitudFacturas : IEnumerable&lt;ReferenciaSolicitud&gt;, IEnumerable</code></pre>
+public sealed class LineasFactura : IEnumerable&lt;LineaFactura&gt;, IEnumerable</code></pre>
   </div>
 
 
@@ -118,14 +118,14 @@ public sealed class SolicitudFacturas : IEnumerable&lt;ReferenciaSolicitud&gt;, 
     <dt>Herencia</dt>
     <dd>
       <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
-      <div><span class="xref">SolicitudFacturas</span></div>
+      <div><span class="xref">LineasFactura</span></div>
     </dd>
   </dl>
 
   <dl class="typelist implements">
     <dt>Implementa</dt>
     <dd>
-      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="SPFESDK.ReferenciaSolicitud.html">ReferenciaSolicitud</a>&gt;</div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="SPFESDK.Modelo.LineaFactura.html">LineaFactura</a>&gt;</div>
       <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerable">IEnumerable</a></div>
     </dd>
   </dl>
@@ -163,19 +163,19 @@ public sealed class SolicitudFacturas : IEnumerable&lt;ReferenciaSolicitud&gt;, 
 </h2>
 
 
-  <a id="SPFESDK_SolicitudFacturas__ctor_" data-uid="SPFESDK.SolicitudFacturas.#ctor*"></a>
+  <a id="SPFESDK_Modelo_LineasFactura__ctor_" data-uid="SPFESDK.Modelo.LineasFactura.#ctor*"></a>
 
-  <h3 id="SPFESDK_SolicitudFacturas__ctor" data-uid="SPFESDK.SolicitudFacturas.#ctor">
-  SolicitudFacturas()
+  <h3 id="SPFESDK_Modelo_LineasFactura__ctor" data-uid="SPFESDK.Modelo.LineasFactura.#ctor">
+  LineasFactura()
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Crea una instancia de SolicitudFacturas.</p>
+  <div class="markdown level1 summary"><p>Crea una instancia de LineasFactura.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public SolicitudFacturas()</code></pre>
+    <pre><code class="lang-csharp hljs">public LineasFactura()</code></pre>
   </div>
 
 
@@ -194,9 +194,9 @@ public sealed class SolicitudFacturas : IEnumerable&lt;ReferenciaSolicitud&gt;, 
 </h2>
 
 
-  <a id="SPFESDK_SolicitudFacturas_Count_" data-uid="SPFESDK.SolicitudFacturas.Count*"></a>
+  <a id="SPFESDK_Modelo_LineasFactura_Count_" data-uid="SPFESDK.Modelo.LineasFactura.Count*"></a>
 
-  <h3 id="SPFESDK_SolicitudFacturas_Count" data-uid="SPFESDK.SolicitudFacturas.Count">
+  <h3 id="SPFESDK_Modelo_LineasFactura_Count" data-uid="SPFESDK.Modelo.LineasFactura.Count">
   Count
   
   </h3>
@@ -226,189 +226,28 @@ public sealed class SolicitudFacturas : IEnumerable&lt;ReferenciaSolicitud&gt;, 
 
 
 
-  <a id="SPFESDK_SolicitudFacturas_Documento_" data-uid="SPFESDK.SolicitudFacturas.Documento*"></a>
-
-  <h3 id="SPFESDK_SolicitudFacturas_Documento" data-uid="SPFESDK.SolicitudFacturas.Documento">
-  Documento
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Solicitud ApplicationResponse construida en .NET como alternativa al texto XML o a las referencias.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[ComVisible(false)]
-public ApplicationResponse Documento { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Valor de la propiedad</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="SPFESDK.Contracts.ApplicationResponse.html">ApplicationResponse</a></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="SPFESDK_SolicitudFacturas_Fecha_" data-uid="SPFESDK.SolicitudFacturas.Fecha*"></a>
-
-  <h3 id="SPFESDK_SolicitudFacturas_Fecha" data-uid="SPFESDK.SolicitudFacturas.Fecha">
-  Fecha
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Fecha de la solicitud en formato yyyy-MM-dd. Si se omite, el gestor utiliza su reloj.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string Fecha { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Valor de la propiedad</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="SPFESDK_SolicitudFacturas_Id_" data-uid="SPFESDK.SolicitudFacturas.Id*"></a>
-
-  <h3 id="SPFESDK_SolicitudFacturas_Id" data-uid="SPFESDK.SolicitudFacturas.Id">
-  Id
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Identificador del documento de solicitud. Si se omite, el gestor lo genera.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string Id { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Valor de la propiedad</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="SPFESDK_SolicitudFacturas_Rol_" data-uid="SPFESDK.SolicitudFacturas.Rol*"></a>
-
-  <h3 id="SPFESDK_SolicitudFacturas_Rol" data-uid="SPFESDK.SolicitudFacturas.Rol">
-  Rol
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Rol de la parte en la consulta o descarga.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string Rol { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Valor de la propiedad</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="SPFESDK_SolicitudFacturas_XmlCompleto_" data-uid="SPFESDK.SolicitudFacturas.XmlCompleto*"></a>
-
-  <h3 id="SPFESDK_SolicitudFacturas_XmlCompleto" data-uid="SPFESDK.SolicitudFacturas.XmlCompleto">
-  XmlCompleto
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Texto XML de la solicitud ApplicationResponse. Deja Documento y las referencias vacíos al usarlo.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string XmlCompleto { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Valor de la propiedad</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
   <h2 class="section" id="methods">M&#233;todos
 </h2>
 
 
-  <a id="SPFESDK_SolicitudFacturas_Add_" data-uid="SPFESDK.SolicitudFacturas.Add*"></a>
+  <a id="SPFESDK_Modelo_LineasFactura_Add_" data-uid="SPFESDK.Modelo.LineasFactura.Add*"></a>
 
-  <h3 id="SPFESDK_SolicitudFacturas_Add_SPFESDK_ReferenciaSolicitud_" data-uid="SPFESDK.SolicitudFacturas.Add(SPFESDK.ReferenciaSolicitud)">
-  Add(ReferenciaSolicitud)
+  <h3 id="SPFESDK_Modelo_LineasFactura_Add_SPFESDK_Modelo_LineaFactura_" data-uid="SPFESDK.Modelo.LineasFactura.Add(SPFESDK.Modelo.LineaFactura)">
+  Add(LineaFactura)
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Incorpora una referencia a la solicitud construida por elementos.</p>
+  <div class="markdown level1 summary"><p>Añade la línea al final de la factura.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Add(ReferenciaSolicitud referencia)</code></pre>
+    <pre><code class="lang-csharp hljs">public void Add(LineaFactura linea)</code></pre>
   </div>
 
   <h4 class="section">Par&#225;metros</h4>
   <dl class="parameters">
-    <dt><code>referencia</code> <a class="xref" href="SPFESDK.ReferenciaSolicitud.html">ReferenciaSolicitud</a></dt>
+    <dt><code>linea</code> <a class="xref" href="SPFESDK.Modelo.LineaFactura.html">LineaFactura</a></dt>
     <dd></dd>
   </dl>
 
@@ -423,9 +262,9 @@ public ApplicationResponse Documento { get; set; }</code></pre>
 
 
 
-  <a id="SPFESDK_SolicitudFacturas_GetEnumerator_" data-uid="SPFESDK.SolicitudFacturas.GetEnumerator*"></a>
+  <a id="SPFESDK_Modelo_LineasFactura_GetEnumerator_" data-uid="SPFESDK.Modelo.LineasFactura.GetEnumerator*"></a>
 
-  <h3 id="SPFESDK_SolicitudFacturas_GetEnumerator" data-uid="SPFESDK.SolicitudFacturas.GetEnumerator">
+  <h3 id="SPFESDK_Modelo_LineasFactura_GetEnumerator" data-uid="SPFESDK.Modelo.LineasFactura.GetEnumerator">
   GetEnumerator()
   
   </h3>
@@ -436,13 +275,13 @@ public ApplicationResponse Documento { get; set; }</code></pre>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[ComVisible(false)]
-public IEnumerator&lt;ReferenciaSolicitud&gt; GetEnumerator()</code></pre>
+public IEnumerator&lt;LineaFactura&gt; GetEnumerator()</code></pre>
   </div>
 
 
   <h4 class="section">Devuelve</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerator-1">IEnumerator</a>&lt;<a class="xref" href="SPFESDK.ReferenciaSolicitud.html">ReferenciaSolicitud</a>&gt;</dt>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerator-1">IEnumerator</a>&lt;<a class="xref" href="SPFESDK.Modelo.LineaFactura.html">LineaFactura</a>&gt;</dt>
     <dd></dd>
   </dl>
 
@@ -456,9 +295,9 @@ public IEnumerator&lt;ReferenciaSolicitud&gt; GetEnumerator()</code></pre>
 
 
 
-  <a id="SPFESDK_SolicitudFacturas_Item_" data-uid="SPFESDK.SolicitudFacturas.Item*"></a>
+  <a id="SPFESDK_Modelo_LineasFactura_Item_" data-uid="SPFESDK.Modelo.LineasFactura.Item*"></a>
 
-  <h3 id="SPFESDK_SolicitudFacturas_Item_System_Int32_" data-uid="SPFESDK.SolicitudFacturas.Item(System.Int32)">
+  <h3 id="SPFESDK_Modelo_LineasFactura_Item_System_Int32_" data-uid="SPFESDK.Modelo.LineasFactura.Item(System.Int32)">
   Item(int)
   
   </h3>
@@ -468,7 +307,7 @@ public IEnumerator&lt;ReferenciaSolicitud&gt; GetEnumerator()</code></pre>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ReferenciaSolicitud Item(int posicion)</code></pre>
+    <pre><code class="lang-csharp hljs">public LineaFactura Item(int posicion)</code></pre>
   </div>
 
   <h4 class="section">Par&#225;metros</h4>
@@ -480,7 +319,7 @@ public IEnumerator&lt;ReferenciaSolicitud&gt; GetEnumerator()</code></pre>
 
   <h4 class="section">Devuelve</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="SPFESDK.ReferenciaSolicitud.html">ReferenciaSolicitud</a></dt>
+    <dt><a class="xref" href="SPFESDK.Modelo.LineaFactura.html">LineaFactura</a></dt>
     <dd></dd>
   </dl>
 

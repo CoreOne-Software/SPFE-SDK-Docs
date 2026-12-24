@@ -2,13 +2,13 @@
 <html lang="es">
   <head>
     <meta charset="utf-8">
-      <title>Enumeración SupuestoCorreccion
+      <title>Enumeración MotivoRechazo
  | SPFE SDK </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Enumeración SupuestoCorreccion
+      <meta name="title" content="Enumeración MotivoRechazo
  | SPFE SDK ">
       
-      <meta name="description" content="Distingue un error de proyecci&#243;n de la copia de un defecto en el original.">
+      <meta name="description" content="SPFE &#183; Anexo II, L1.">
       <link rel="icon" href="../logo.svg">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -86,27 +86,29 @@
           <nav id="breadcrumb"></nav>
         </div>
 
-        <article data-uid="SPFESDK.SupuestoCorreccion">
+        <article data-uid="SPFESDK.Modelo.Catalogos.MotivoRechazo">
 
 
 
 
-  <h1 id="SPFESDK_SupuestoCorreccion" data-uid="SPFESDK.SupuestoCorreccion" class="text-break">
-Enumeración SupuestoCorreccion
+  <h1 id="SPFESDK_Modelo_Catalogos_MotivoRechazo" data-uid="SPFESDK.Modelo.Catalogos.MotivoRechazo" class="text-break">
+Enumeración MotivoRechazo
   
   </h1>
 
   <div class="facts text-secondary">
-    <dl><dt>Espacio de nombres</dt><dd><a class="xref" href="SPFESDK.html">SPFESDK</a></dd></dl>
+    <dl><dt>Espacio de nombres</dt><dd><a class="xref" href="SPFESDK.html">SPFESDK</a>.<a class="xref" href="SPFESDK.Modelo.html">Modelo</a>.<a class="xref" href="SPFESDK.Modelo.Catalogos.html">Catalogos</a></dd></dl>
   <dl><dt>Ensamblado</dt><dd>SPFESDK.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Distingue un error de proyección de la copia de un defecto en el original.</p>
+  <div class="markdown summary"><p>SPFE · Anexo II, L1.</p>
 </div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public enum SupuestoCorreccion</code></pre>
+    <pre><code class="lang-csharp hljs">[ComVisible(true)]
+[Guid(&quot;307d8fd5-1c67-45c7-9b06-762bd43cb384&quot;)]
+public enum MotivoRechazo</code></pre>
   </div>
 
 
@@ -116,17 +118,28 @@ Enumeración SupuestoCorreccion
 
 
 
+  <dl class="typelist extensionMethods">
+    <dt>M&#233;todos de extensi&#243;n</dt>
+    <dd>
+  <div>
+      <a class="xref" href="SPFESDK.Modelo.Catalogos.CodigosSpfe.html#SPFESDK_Modelo_Catalogos_CodigosSpfe_Codigo__1___0_">CodigosSpfe.Codigo&lt;T&gt;(T)</a>
+  </div>
+  </dd></dl>
 
   <h2 id="fields">Campos
 </h2>
   <dl class="parameters">
-    <dt id="SPFESDK_SupuestoCorreccion_DefectoFacturaOriginal"><code>DefectoFacturaOriginal = 2</code></dt>
+    <dt id="SPFESDK_Modelo_Catalogos_MotivoRechazo_Comercial"><code>Comercial = 1</code></dt>
   
-  <dd><p>El defecto afecta al original. Prepara la copia a partir del original corregido.</p>
+  <dd><p>01 · Rechazo comercial.</p>
 </dd>
-    <dt id="SPFESDK_SupuestoCorreccion_ProyeccionCopiaFiel"><code>ProyeccionCopiaFiel = 1</code></dt>
+    <dt id="SPFESDK_Modelo_Catalogos_MotivoRechazo_ConsumoParticularONoAfecto"><code>ConsumoParticularONoAfecto = 2</code></dt>
   
-  <dd><p>El defecto afecta a la copia. Conserva la identidad del original vigente.</p>
+  <dd><p>02 · Consumo particular o ajeno a la actividad.</p>
+</dd>
+    <dt id="SPFESDK_Modelo_Catalogos_MotivoRechazo_SinInformar"><code>SinInformar = 0</code></dt>
+  
+  <dd><p>Campo ausente. No se serializa como código XML.</p>
 </dd>
   </dl>
 

@@ -2,13 +2,13 @@
 <html lang="es">
   <head>
     <meta charset="utf-8">
-      <title>Clase FlujosFactura
+      <title>Clase IdentidadFactura
  | SPFE SDK </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Clase FlujosFactura
+      <meta name="title" content="Clase IdentidadFactura
  | SPFE SDK ">
       
-      <meta name="description" content="Prepara remesas de correcci&#243;n y cambio de circuito tras contrastar el resultado individual previo. La aplicaci&#243;n decide cu&#225;ndo remitirlas.">
+      <meta name="description" content="Identifica la factura por NIF del emisor, serie, n&#250;mero y fecha de expedici&#243;n, o por localizador en la descarga correspondiente.">
       <link rel="icon" href="../logo.svg">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -86,26 +86,29 @@
           <nav id="breadcrumb"></nav>
         </div>
 
-        <article data-uid="SPFESDK.FlujosFactura">
+        <article data-uid="SPFESDK.Modelo.IdentidadFactura">
 
 
 
-  <h1 id="SPFESDK_FlujosFactura" data-uid="SPFESDK.FlujosFactura" class="text-break">
-Clase FlujosFactura
+  <h1 id="SPFESDK_Modelo_IdentidadFactura" data-uid="SPFESDK.Modelo.IdentidadFactura" class="text-break">
+Clase IdentidadFactura
   
   </h1>
 
   <div class="facts text-secondary">
-    <dl><dt>Espacio de nombres</dt><dd><a class="xref" href="SPFESDK.html">SPFESDK</a></dd></dl>
+    <dl><dt>Espacio de nombres</dt><dd><a class="xref" href="SPFESDK.html">SPFESDK</a>.<a class="xref" href="SPFESDK.Modelo.html">Modelo</a></dd></dl>
   <dl><dt>Ensamblado</dt><dd>SPFESDK.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Prepara remesas de corrección y cambio de circuito tras contrastar el resultado individual previo. La aplicación decide cuándo remitirlas.</p>
+  <div class="markdown summary"><p>Identifica la factura por NIF del emisor, serie, número y fecha de expedición, o por localizador en la descarga correspondiente.</p>
 </div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static class FlujosFactura</code></pre>
+    <pre><code class="lang-csharp hljs">[ComVisible(true)]
+[Guid(&quot;0200FE93-37B1-4D26-ACDE-6A0A461CFC5D&quot;)]
+[ClassInterface(ClassInterfaceType.AutoDual)]
+public sealed class IdentidadFactura</code></pre>
   </div>
 
 
@@ -115,7 +118,7 @@ Clase FlujosFactura
     <dt>Herencia</dt>
     <dd>
       <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
-      <div><span class="xref">FlujosFactura</span></div>
+      <div><span class="xref">IdentidadFactura</span></div>
     </dd>
   </dl>
 
@@ -126,9 +129,6 @@ Clase FlujosFactura
     <dd>
     <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
-    </div>
-    <div>
-      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
     </div>
     <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
@@ -152,42 +152,25 @@ Clase FlujosFactura
 
 
 
-  <h2 class="section" id="methods">M&#233;todos
+  <h2 class="section" id="constructors">Constructores
 </h2>
 
 
-  <a id="SPFESDK_FlujosFactura_PrepararCopiaCorregida_" data-uid="SPFESDK.FlujosFactura.PrepararCopiaCorregida*"></a>
+  <a id="SPFESDK_Modelo_IdentidadFactura__ctor_" data-uid="SPFESDK.Modelo.IdentidadFactura.#ctor*"></a>
 
-  <h3 id="SPFESDK_FlujosFactura_PrepararCopiaCorregida_SPFESDK_SupuestoCorreccion_SPFESDK_Contracts_Invoice_SPFESDK_Contracts_Invoice_SPFESDK_ResultadoFactura_" data-uid="SPFESDK.FlujosFactura.PrepararCopiaCorregida(SPFESDK.SupuestoCorreccion,SPFESDK.Contracts.Invoice,SPFESDK.Contracts.Invoice,SPFESDK.ResultadoFactura)">
-  PrepararCopiaCorregida(SupuestoCorreccion, Invoice, Invoice, ResultadoFactura)
+  <h3 id="SPFESDK_Modelo_IdentidadFactura__ctor" data-uid="SPFESDK.Modelo.IdentidadFactura.#ctor">
+  IdentidadFactura()
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Prepara la copia para SPFE. En el supuesto relativo al original, la aplicación emite el original corregido en su circuito.</p>
+  <div class="markdown level1 summary"><p>Crea una instancia de IdentidadFactura.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static RemesaFacturas PrepararCopiaCorregida(SupuestoCorreccion supuesto, Invoice originalVigente, Invoice copiaCorregida, ResultadoFactura rechazo)</code></pre>
+    <pre><code class="lang-csharp hljs">public IdentidadFactura()</code></pre>
   </div>
 
-  <h4 class="section">Par&#225;metros</h4>
-  <dl class="parameters">
-    <dt><code>supuesto</code> <a class="xref" href="SPFESDK.SupuestoCorreccion.html">SupuestoCorreccion</a></dt>
-    <dd></dd>
-    <dt><code>originalVigente</code> <a class="xref" href="SPFESDK.Contracts.Invoice.html">Invoice</a></dt>
-    <dd></dd>
-    <dt><code>copiaCorregida</code> <a class="xref" href="SPFESDK.Contracts.Invoice.html">Invoice</a></dt>
-    <dd></dd>
-    <dt><code>rechazo</code> <a class="xref" href="SPFESDK.ResultadoFactura.html">ResultadoFactura</a></dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Devuelve</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="SPFESDK.RemesaFacturas.html">RemesaFacturas</a></dt>
-    <dd></dd>
-  </dl>
 
 
 
@@ -199,39 +182,163 @@ Clase FlujosFactura
 
 
 
-  <a id="SPFESDK_FlujosFactura_PrepararOriginalTrasBaja_" data-uid="SPFESDK.FlujosFactura.PrepararOriginalTrasBaja*"></a>
 
-  <h3 id="SPFESDK_FlujosFactura_PrepararOriginalTrasBaja_SPFESDK_Contracts_Invoice_SPFESDK_ResultadoFactura_" data-uid="SPFESDK.FlujosFactura.PrepararOriginalTrasBaja(SPFESDK.Contracts.Invoice,SPFESDK.ResultadoFactura)">
-  PrepararOriginalTrasBaja(Invoice, ResultadoFactura)
+  <h2 class="section" id="properties">Propiedades
+</h2>
+
+
+  <a id="SPFESDK_Modelo_IdentidadFactura_Expedicion_" data-uid="SPFESDK.Modelo.IdentidadFactura.Expedicion*"></a>
+
+  <h3 id="SPFESDK_Modelo_IdentidadFactura_Expedicion" data-uid="SPFESDK.Modelo.IdentidadFactura.Expedicion">
+  Expedicion
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Comprueba la baja aceptada y su identidad antes de preparar la remesa del original.</p>
+  <div class="markdown level1 summary"><p>Fecha de expedición en formato yyyy-MM-dd.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static RemesaFacturas PrepararOriginalTrasBaja(Invoice original, ResultadoFactura baja)</code></pre>
+    <pre><code class="lang-csharp hljs">public string Expedicion { get; set; }</code></pre>
   </div>
 
-  <h4 class="section">Par&#225;metros</h4>
-  <dl class="parameters">
-    <dt><code>original</code> <a class="xref" href="SPFESDK.Contracts.Invoice.html">Invoice</a></dt>
-    <dd><p>Factura original con CopyIndicator establecido en false.</p>
-</dd>
-    <dt><code>baja</code> <a class="xref" href="SPFESDK.ResultadoFactura.html">ResultadoFactura</a></dt>
-    <dd><p>Resultado individual de la baja aceptada para la misma identidad.</p>
-</dd>
-  </dl>
 
-  <h4 class="section">Devuelve</h4>
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="SPFESDK.RemesaFacturas.html">RemesaFacturas</a></dt>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd></dd>
   </dl>
 
 
 
+
+
+
+
+
+  <a id="SPFESDK_Modelo_IdentidadFactura_Localizador_" data-uid="SPFESDK.Modelo.IdentidadFactura.Localizador*"></a>
+
+  <h3 id="SPFESDK_Modelo_IdentidadFactura_Localizador" data-uid="SPFESDK.Modelo.IdentidadFactura.Localizador">
+  Localizador
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identificador asignado por SPFE para descargar por localizador.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Localizador { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Modelo_IdentidadFactura_NifEmisor_" data-uid="SPFESDK.Modelo.IdentidadFactura.NifEmisor*"></a>
+
+  <h3 id="SPFESDK_Modelo_IdentidadFactura_NifEmisor" data-uid="SPFESDK.Modelo.IdentidadFactura.NifEmisor">
+  NifEmisor
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identificación fiscal del emisor de la factura.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string NifEmisor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Modelo_IdentidadFactura_NombreEmisor_" data-uid="SPFESDK.Modelo.IdentidadFactura.NombreEmisor*"></a>
+
+  <h3 id="SPFESDK_Modelo_IdentidadFactura_NombreEmisor" data-uid="SPFESDK.Modelo.IdentidadFactura.NombreEmisor">
+  NombreEmisor
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Nombre o razón social del emisor.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string NombreEmisor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="SPFESDK_Modelo_IdentidadFactura_SerieNumero_" data-uid="SPFESDK.Modelo.IdentidadFactura.SerieNumero*"></a>
+
+  <h3 id="SPFESDK_Modelo_IdentidadFactura_SerieNumero" data-uid="SPFESDK.Modelo.IdentidadFactura.SerieNumero">
+  SerieNumero
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Serie y número tal como se identifican en el documento.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string SerieNumero { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Valor de la propiedad</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
 
 
 
