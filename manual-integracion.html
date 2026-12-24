@@ -541,9 +541,9 @@ return r.Resultados.Item(1).Admision == &quot;ACEPTADA&quot; ? 0 : 3;
 <p>Las listas españolas proceden de los <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2026-20587#ai">anexos I y II</a>. Los códigos de moneda, país, unidad y otras listas internacionales referenciadas por UBL se siguen proporcionando como texto. Las reglas de compatibilidad entre campos se comprueban al validar la factura.</p>
 <h4 id="lectura-y-escritura-de-códigos">Lectura y escritura de códigos</h4>
 <p>Usar <code>Codigo()</code> para obtener el literal XML. <code>ToString()</code> devuelve el nombre de C# y convertir a entero puede eliminar ceros iniciales. Para L7, L8 y L10, <code>Identificador()</code> añade el prefijo URN que exige el campo UBL.</p>
-<pre><code class="lang-csharp">string clave = ClaveRegimen.General.Codigo();                       // &quot;01&quot;
+<pre><code class="lang-csharp">string clave = ClaveRegimen.General.Codigo();                    // &quot;01&quot;
 string causa = CausaRectificacion.Articulo80Tres.Codigo();       // &quot;R2&quot;
-string modalidad = ModalidadRectificacion.Diferencias.Codigo(); // &quot;I&quot;
+string modalidad = ModalidadRectificacion.Diferencias.Codigo();  // &quot;I&quot;
 string id = DocumentoJustificativo.CausaRectificacion.Identificador();
 // urn:aeat:names:specification:schema:RECT:TIPO
 
@@ -608,7 +608,10 @@ var diagnostico = m.ValidarFactura(invoice);
 byte[] salida = UblXml.WriteBytes(invoice, preserveOriginal: true);
 </code></pre>
 <p><strong>API</strong> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.Invoice.html">Invoice</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.UblXml.html#SPFESDK_Contracts_UblXml_ReadInvoice_System_Byte___">UblXml.ReadInvoice</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Modelo.Factura.html#SPFESDK_Modelo_Factura__ctor_SPFESDK_Contracts_Invoice_">Factura(Invoice)</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.SPFEManager.html#SPFESDK_SPFEManager_ValidarFactura_SPFESDK_Contracts_Invoice_">ValidarFactura</a> · <a href="https://coreone-software.github.io/SPFE-SDK-Docs/api/SPFESDK.Contracts.UblXml.html#SPFESDK_Contracts_UblXml_WriteBytes_SPFESDK_Contracts_Invoice_System_Boolean_">UblXml.WriteBytes</a></p>
-<p>Para conservar la representación original, conviene importar el XML como una secuencia de bytes. Una conversión previa a texto puede perder información de codificación. Si el XML está firmado y se altera su proyección, se debe regenerar y firmar el documento en origen antes de volver a importarlo. La detección de una firma XML no acredita su validez. El certificado del gestor autentica la conexión TLS.</p>
+<p>Para conservar la representación original, conviene importar el XML como una secuencia de bytes. Una conversión previa a texto puede perder información de codificación.</p>
+<p><strong>Firma y certificado en la remisión directa a la SPFE</strong>. La factura UBL enviada mediante el servicio web no requiere una firma electrónica embebida. La AEAT también admite facturas firmadas. El certificado del gestor autentica al presentador en la conexión TLS. La autorización y, en su caso, la representación deben ser válidas para la operación. Véase la pregunta 1.4 de las <a href="https://www3.agenciatributaria.gob.es/Sede/ayuda/consultas-informaticas/presentacion-declaraciones-ayuda-tecnica/factura-electronica.html">preguntas técnicas frecuentes de la AEAT</a>.</p>
+<p><strong>Facturas emitidas mediante plataformas privadas</strong>. Las facturas emitidas por estas plataformas deben llevar firma electrónica avanzada, según el <a href="https://www.boe.es/eli/es/rd/2026/03/25/238/con/20260331">artículo 7.3 del Real Decreto 238/2026</a>. La AEAT aclara que la copia fiel en UBL remitida a la SPFE no tiene que incorporar una firma embebida.</p>
+<p><strong>Importación de un XML firmado</strong>. El SDK puede recibir un documento que ya contenga una firma XML. La detección de esa firma no acredita su validez. Si se altera la proyección del documento firmado, el SDK impide volver a emitirlo como si conservase la firma. Cuando se requiera mantener una firma válida, se debe preparar y firmar de nuevo el documento en origen antes de importarlo.</p>
 <h3 id="elegir-el-nivel-de-comprobación">Elegir el nivel de comprobación</h3>
 <table>
 <thead>
@@ -1245,13 +1248,13 @@ if (conversion.PuedeRemitirse &amp;&amp; conversion.Validacion.EsValida)
 <td>Detalla el perfil UBL y la validación local, el calendario y la instalación desde el ZIP. Incorpora enlaces a la API en los ejemplos.</td>
 </tr>
 <tr>
-<td>21 de diciembre de 2026</td>
-<td>0.5.0</td>
+<td>25 de noviembre de 2026</td>
+<td>0.4.0</td>
 <td>Consolida el manual de integración, la guía técnica y la guía de clases; alinea la versión con los paquetes e incorpora el manual a DocFX.</td>
 </tr>
 <tr>
-<td>16 de diciembre de 2026</td>
-<td>0.5</td>
+<td>01 de noviembre de 2026</td>
+<td>0.3.0</td>
 <td>Primera edición de la guía: fachada Automation, contratos UBL 2.5, validación local, nueve operaciones, simulación de remisión y adaptador opcional.</td>
 </tr>
 </tbody>
